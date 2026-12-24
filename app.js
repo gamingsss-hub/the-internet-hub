@@ -1,86 +1,64 @@
-"use strict";
+// VYRO shared scripts
+document.addEventListener("DOMContentLoaded", () => {
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-const searchInput = document.getElementById("searchInput");
-const searchForm = document.getElementById("searchForm");
-const featureCards = [...document.querySelectorAll(".feature-card")];
-const emptyState = document.getElementById("emptyState");
-const toast = document.getElementById("toast");
+  // Reality Check demo form
+  const realityForm = document.getElementById("realityForm");
+  if (realityForm) {
+    realityForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const place = document.getElementById("realityPlace").value.trim();
+      const update = document.getElementById("realityUpdate").value.trim();
+      const result = document.getElementById("realityResult");
 
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-  window.clearTimeout(showToast.timer);
-  showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2400);
-}
+      if (!place || !update) {
+        result.textContent = "Please enter both a place and an update.";
+        return;
+      }
 
-function runSearch(value) {
-  const query = value.trim().toLowerCase();
-  let visible = 0;
-  featureCards.forEach(card => {
-    const text = (card.innerText + " " + (card.dataset.searchable || "")).toLowerCase();
-    const match = !query || text.includes(query);
-    card.hidden = !match;
-    if (match) visible++;
-  });
-  emptyState.style.display = visible ? "none" : "block";
-  document.getElementById("explore").scrollIntoView({ behavior: "smooth" });
-}
+      result.textContent = "Demo preview only: your update for " + place +
+        " has been displayed locally. It has not been published or verified.";
+    });
+  }
 
-searchForm.addEventListener("submit", event => {
-  event.preventDefault();
-  runSearch(searchInput.value);
-});
-
-document.getElementById("focusSearch").addEventListener("click", () => {
-  searchInput.focus();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-document.querySelectorAll("[data-search]").forEach(button => {
-  button.addEventListener("click", () => {
-    searchInput.value = button.dataset.search;
-    runSearch(button.dataset.search);
-  });
-});
-
-document.getElementById("menuToggle").addEventListener("click", event => {
-  const nav = document.getElementById("navLinks");
-  const open = nav.classList.toggle("open");
-  event.currentTarget.setAttribute("aria-expanded", String(open));
-});
-
-document.querySelectorAll("#navLinks a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.getElementById("navLinks").classList.remove("open");
-    document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
-  });
-});
-
-// Demonstration only: votes are not published or shared with other visitors.
-document.querySelectorAll(".vote-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    const choice = button.dataset.choice;
-    const result = document.getElementById("phoneResult");
-    result.textContent = `You selected ${choice}. This is a local demo vote, not a public poll.`;
-    button.parentElement.querySelectorAll("button").forEach(item => {
-      item.disabled = true;
-      item.style.opacity = item === button ? "1" : ".45";
+  // Decision Arena local demo
+  document.querySelectorAll("[data-vote]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const result = document.getElementById("voteResult");
+      if (result) {
+        result.textContent = "Demo vote selected: " + button.dataset.vote +
+          ". This vote is stored only in this page session and is not public.";
+      }
     });
   });
+
+  // Internet Detective answer reveal
+  const revealButton = document.getElementById("revealAnswer");
+  if (revealButton) {
+    revealButton.addEventListener("click", () => {
+      const answer = document.getElementById("detectiveAnswer");
+      if (answer) answer.hidden = false;
+    });
+  }
+
+  // Price Proof demo comparison
+  const priceForm = document.getElementById("priceForm");
+  if (priceForm) {
+    priceForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const product = document.getElementById("productName").value.trim();
+      const price = document.getElementById("productPrice").value.trim();
+      const source = document.getElementById("productSource").value.trim();
+      const result = document.getElementById("priceResult");
+
+      if (!product || !price || !source) {
+        result.textContent = "Please complete all fields.";
+        return;
+      }
+
+      result.textContent = "Demo entry: " + product + " — ₹" + price +
+        " (source: " + source + "). This entry is local only and has not been verified.";
+    });
+  }
 });
-
-document.getElementById("revealAnswer").addEventListener("click", event => {
-  const answer = document.getElementById("riddleAnswer");
-  answer.style.display = "block";
-  event.currentTarget.textContent = "Answer revealed";
-  event.currentTarget.disabled = true;
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-// Support direct links such as ?q=android
-const params = new URLSearchParams(window.location.search);
-if (params.has("q")) {
-  searchInput.value = params.get("q");
-  runSearch(searchInput.value);
-}
