@@ -3,139 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b16">
-  <title>VYRO — The Internet Hub</title>
-  <meta name="description" content="VYRO brings ideas, comparisons, curious mysteries and community-reported insights together in one place. Discover. Compare. Investigate. Verify.">
-  <meta name="keywords" content="VYRO, internet hub, comparisons, polls, mysteries, price insights, community updates">
-  <meta property="og:title" content="VYRO — The Internet Hub">
-  <meta property="og:description" content="Discover. Compare. Investigate. Verify.">
-  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="VYRO is your internet intelligence hub. Discover insights, compare choices, investigate claims and verify price information.">
+  <title>VYRO — The Internet Intelligence Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"WebSite",
-    "name":"VYRO — The Internet Hub",
-    "description":"Discover, compare, investigate and verify ideas and insights.",
-    "potentialAction":{
-      "@type":"SearchAction",
-      "target":"?q={search_term_string}",
-      "query-input":"required name=search_term_string"
-    }
-  }
-  </script>
 </head>
 <body>
-  <div class="top-glow"></div>
-  <header class="navbar">
-    <a class="brand" href="#" aria-label="VYRO home">
-      <span class="brand-mark">V</span>
-      <span class="brand-name">VYRO<span class="brand-dot">.</span><small>THE INTERNET HUB</small></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
-    <nav class="nav-links" id="navLinks">
-      <a href="#explore">Explore</a>
-      <a href="#trending">Trending</a>
-      <a href="#about">About</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="search-nav" id="focusSearch">⌕ Search</button>
-      <a class="join-btn" href="#explore">Explore VYRO <span>↗</span></a>
-    </div>
-  </header>
+  <div class="site-shell">
+    <header class="navbar">
+      <a class="brand" href="index.html" aria-label="VYRO home">
+        <span class="brand-mark">V</span>
+        <span>VYRO<span class="brand-dot">.</span><small>THE INTERNET HUB</small></span>
+      </a>
 
-  <main>
-    <section class="hero">
-      <div class="eyebrow"><span class="pulse"></span> ONE PLACE. MANY PERSPECTIVES.</div>
-      <h1>The internet,<br><span>in one place.</span></h1>
-      <p class="hero-copy">Discover what's happening. Put ideas head-to-head. Solve the curious. Find the signal in the noise.</p>
-      <form class="search-box" id="searchForm">
-        <span class="search-icon">⌕</span>
-        <input id="searchInput" type="search" placeholder="Search topics, comparisons, mysteries..." autocomplete="off" aria-label="Search VYRO">
-        <button type="submit">Search <span>→</span></button>
-      </form>
-      <div class="try-row"><span>Try:</span><button data-search="Android vs iPhone">Android vs iPhone</button><button data-search="Daily mystery">Daily mystery</button><button data-search="Price insights">Price insights</button></div>
-      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-    </section>
+      <nav class="nav-links">
+        <a class="active" href="index.html">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#about">About</a>
+      </nav>
 
-    <section class="stats-strip" aria-label="VYRO features">
-      <div><strong>04</strong><span>ways to explore</span></div>
-      <div><strong>∞</strong><span>perspectives</span></div>
-      <div><strong>YOU</strong><span>shape the conversation</span></div>
-    </section>
+      <a class="nav-cta" href="#explore">Explore VYRO <span>↗</span></a>
+    </header>
 
-    <section class="section" id="explore">
-      <div class="section-head">
-        <div><div class="section-kicker">EXPLORE THE HUB</div><h2>Find your <span>signal.</span></h2></div>
-        <p>Four different ways to make sense of what's around you.</p>
-      </div>
-      <div class="feature-grid" id="featureGrid">
-        <article class="feature-card card-blue" data-searchable="reality check live local updates places queues events availability">
-          <div class="card-top"><span class="feature-icon">◉</span><span class="card-number">01 / LIVE PULSE</span></div>
-          <h3>Reality Check</h3>
-          <p>Explore time-stamped community updates about places, events and everyday situations.</p>
-          <a href="#reality" class="card-link">Explore updates <span>↗</span></a>
-        </article>
-        <article class="feature-card card-purple" data-searchable="decision arena compare versus polls opinions choices">
-          <div class="card-top"><span class="feature-icon">⚖</span><span class="card-number">02 / YOUR CALL</span></div>
-          <h3>Decision Arena</h3>
-          <p>Put two ideas head-to-head and see how people weigh in.</p>
-          <a href="#decision" class="card-link">Compare ideas <span>↗</span></a>
-        </article>
-        <article class="feature-card card-cyan" data-searchable="internet detective puzzles mysteries clues riddles">
-          <div class="card-top"><span class="feature-icon">⌕</span><span class="card-number">03 / THINK DEEPER</span></div>
-          <h3>Internet Detective</h3>
-          <p>Follow clues, test your reasoning and solve bite-sized mysteries.</p>
-          <a href="#detective" class="card-link">Solve a mystery <span>↗</span></a>
-        </article>
-        <article class="feature-card card-orange" data-searchable="price proof price reports compare deals shopping costs">
-          <div class="card-top"><span class="feature-icon">₹</span><span class="card-number">04 / PRICE WATCH</span></div>
-          <h3>Price Proof</h3>
-          <p>Compare reported prices and learn what people are seeing in their area.</p>
-          <a href="#price" class="card-link">Explore prices <span>↗</span></a>
-        </article>
-      </div>
-      <div class="empty-state" id="emptyState">No matching sections. Try another search.</div>
-    </section>
+    <main>
+      <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+          <div class="status-pill"><span class="status-dot"></span> YOUR INTERNET INTELLIGENCE HUB</div>
+          <h1>Make the internet<br><span class="gradient-text">make sense.</span></h1>
+          <p class="hero-description">
+            One destination to question what you see, compare what matters,
+            investigate the unknown and make smarter decisions.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#explore">Explore the platform <span>↗</span></a>
+            <a class="secondary-btn" href="#about">Discover VYRO</a>
+          </div>
+          <div class="hero-note"><span>✦</span> DISCOVER. COMPARE. INVESTIGATE. VERIFY.</div>
+        </div>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-core">V<span>Y</span></div>
+      </section>
 
-    <section class="section split-section" id="trending">
-      <div class="section-head">
-        <div><div class="section-kicker">THE CONVERSATION</div><h2>Trending <span>right now.</span></h2></div>
-        <span class="demo-label">SAMPLE PREVIEW</span>
-      </div>
-      <div class="trend-list">
-        <article class="trend-item" id="reality">
-          <div class="trend-icon blue-bg">◉</div><div class="trend-main"><span class="trend-type">REALITY CHECK · EXAMPLE</span><h3>How busy is your favourite café on weekends?</h3><p>Community update concept · Local reports would appear here.</p></div><span class="trend-arrow">↗</span>
-        </article>
-        <article class="trend-item" id="decision">
-          <div class="trend-icon purple-bg">⚖</div><div class="trend-main"><span class="trend-type">DECISION ARENA · DEMO POLL</span><h3>Android or iPhone?</h3><p>Choose your side in this local demo poll.</p><div class="vote-row"><button class="vote-btn" data-poll="phone" data-choice="Android">Android</button><button class="vote-btn" data-poll="phone" data-choice="iPhone">iPhone</button></div><div class="poll-result" id="phoneResult" aria-live="polite">Demo votes are stored only in this browser session.</div></div><span class="trend-arrow">↗</span>
-        </article>
-        <article class="trend-item" id="detective">
-          <div class="trend-icon cyan-bg">⌕</div><div class="trend-main"><span class="trend-type">INTERNET DETECTIVE · DAILY RIDDLE</span><h3>I have cities but no houses, forests but no trees, and rivers but no water. What am I?</h3><button class="reveal-btn" id="revealAnswer">Reveal answer</button><p class="answer" id="riddleAnswer">A map. Keep an eye out for more puzzles.</p></div><span class="trend-arrow">↗</span>
-        </article>
-        <article class="trend-item" id="price">
-          <div class="trend-icon orange-bg">₹</div><div class="trend-main"><span class="trend-type">PRICE PROOF · EXAMPLE</span><h3>Compare everyday prices with context.</h3><p>Example only — verified community price reports are not connected yet.</p></div><span class="trend-arrow">↗</span>
-        </article>
-      </div>
-    </section>
+      <section class="section" id="explore">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">THE VYRO EXPERIENCE</span>
+            <h2>Explore what matters.</h2>
+            <p>Four powerful ways to explore information and think smarter.</p>
+          </div>
+          <span class="section-count">01 — 04</span>
+        </div>
 
-    <section class="cta-section" id="about">
-      <div class="cta-glow"></div><div class="section-kicker">WELCOME TO VYRO</div>
-      <h2>Less noise.<br><span>More perspective.</span></h2>
-      <p>A growing hub for curiosity, comparisons and useful community knowledge.</p>
-      <a href="#explore" class="join-btn cta-btn">Explore the hub <span>↗</span></a>
-    </section>
-  </main>
+        <div class="feature-grid">
+          <a class="feature-card card-blue" href="reality-check.html">
+            <div class="card-top"><span class="feature-icon">◉</span><span class="card-index">01</span></div>
+            <div class="card-content">
+              <span class="card-label">REAL-WORLD INSIGHTS</span>
+              <h3>Reality Check</h3>
+              <p>Explore reported updates, community observations and real-world information.</p>
+            </div>
+            <div class="card-bottom"><span>Explore feature</span><span class="arrow">↗</span></div>
+          </a>
 
-  <footer class="footer">
-    <a class="brand footer-brand" href="#"><span class="brand-mark">V</span><span class="brand-name">VYRO<span class="brand-dot">.</span><small>THE INTERNET HUB</small></span></a>
-    <p>Discover. Compare. Investigate. Verify.</p>
-    <span class="copyright">© <span id="year"></span> VYRO. Built for curious minds.</span>
-  </footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+          <a class="feature-card card-purple" href="decision-arena.html">
+            <div class="card-top"><span class="feature-icon">⚖</span><span class="card-index">02</span></div>
+            <div class="card-content">
+              <span class="card-label">SMART COMPARISONS</span>
+              <h3>Decision Arena</h3>
+              <p>Put two choices side by side and explore the reasons behind each one.</p>
+            </div>
+            <div class="card-bottom"><span>Explore feature</span><span class="arrow">↗</span></div>
+          </a>
+
+          <a class="feature-card card-cyan" href="internet-detective.html">
+            <div class="card-top"><span class="feature-icon">⌕</span><span class="card-index">03</span></div>
+            <div class="card-content">
+              <span class="card-label">CURIOSITY & LOGIC</span>
+              <h3>Internet Detective</h3>
+              <p>Challenge your thinking with clues, puzzles, logic and online mysteries.</p>
+            </div>
+            <div class="card-bottom"><span>Explore feature</span><span class="arrow">↗</span></div>
+          </a>
+
+          <a class="feature-card card-orange" href="price-proof.html">
+            <div class="card-top"><span class="feature-icon">◇</span><span class="card-index">04</span></div>
+            <div class="card-content">
+              <span class="card-label">PRICE TRANSPARENCY</span>
+              <h3>Price Proof</h3>
+              <p>Compare submitted price information with dates, sources and product details.</p>
+            </div>
+            <div class="card-bottom"><span>Explore feature</span><span class="arrow">↗</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="manifesto" id="about">
+        <div class="manifesto-symbol">V.</div>
+        <div>
+          <span class="section-kicker">THE VYRO STANDARD</span>
+          <h2>Curiosity deserves<br><span class="gradient-text">better tools.</span></h2>
+          <p>VYRO is designed around a simple idea: information should be easier to explore, compare and question. We are building a place where curiosity meets clarity.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">V</span><span>VYRO<span class="brand-dot">.</span><small>THE INTERNET HUB</small></span></a>
+      <p>Discover. Compare. Investigate. Verify.</p>
+      <span class="copyright">© <span id="year"></span> VYRO. All rights reserved.</span>
+    </footer>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
