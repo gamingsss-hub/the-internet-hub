@@ -1,6 +1,9 @@
-const container = document.getElementById("storyContainer");
 
-function storyEscape(value = "") {
+/* =====================================
+   VYRO — DAILY STORY ENGINE
+===================================== */
+
+function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -10,7 +13,21 @@ function storyEscape(value = "") {
   })[char]);
 }
 
-function storyDate(value) {
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      return "";
+    }
+
+    return url.href;
+  } catch {
+    return "";
+  }
+}
+
+function formatDate(value) {
   if (!value) return "Date unavailable";
 
   const date = new Date(value);
@@ -26,126 +43,170 @@ function storyDate(value) {
   });
 }
 
-function validStoryURL(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" ? url.href : "";
-  } catch {
-    return "";
-  }
+/* ---------- MOBILE NAVIGATION ---------- */
+
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.querySelector(".nav-links");
+
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+
+    menuBtn.setAttribute(
+      "aria-expanded",
+      navLinks.classList.contains("active")
+    );
+  });
 }
 
+/* ---------- STORY ERROR ---------- */
+
+function showStoryError() {
+  const page = document.querySelector(".story-page");
+
+  if (!page) return;
+
+  page.innerHTML = `
+    <section class="story-error">
+      <div class="story-label">
+        VYRO / DAILY INTELLIGENCE
+      </div>
+
+      <h1>Story Not Found<span style="color:#e50914">.</span></h1>
+
+      <p>
+        This story may have expired or the link may be invalid.
+        Return to Reality Check to explore available updates.
+      </p>
+
+      <a href="reality-check.html#daily" class="btn-primary">
+        BACK TO DAILY UPDATES
+      </a>
+    </section>
+  `;
+}
+
+/* ---------- STORY IMAGE ---------- */
+
+function showStoryImage(imageURL) {
+  const container = document.getElementById("storyImageContainer");
+
+  if (!container) return;
+
+  const image = safeURL(imageURL);
+
+  if (!image) return;
+
+  const img = document.createElement("img");
+
+  img.src = image;
+  img.alt = "Story image";
+  img.loading = "eager";
+  img.referrerPolicy = "no-referrer";
+
+  img.addEventListener("error", () => {
+    img.remove();
+  });
+
+  container.appendChild(img);
+}
+
+/* ---------- STORY CONTENT ---------- */
+
 async function loadStory() {
+  const params = new URLSearchParams(window.location.search);
+  const storyIndex = params.get("story");
+
+  const index = Number(storyIndex);
+
+  if (
+    storyIndex === null ||
+    !Number.isInteger(index) ||
+    index < 0
+  ) {
+    showStoryError();
+    return;
+  }
+
   try {
-    const params = new URLSearchParams(window.location.search);
-    const storyIndex = Number(params.get("story"));
-
-    if (!Number.isInteger(storyIndex) || storyIndex < 0) {
-      throw new Error("Invalid story address.");
-    }
-
     const response = await fetch(
-      "daily-content.json?v=" + Date.now(),
-      { cache: "no-store" }
+      `daily-content.json?v=${Date.now()}`
     );
 
-    if (!response.ok) throw new Error("Could not load daily content.");
-
-    const data = await response.json();
-    const item = data.items?.[storyIndex];
-
-    if (!item) throw new Error("This story is no longer available.");
-
-    const title = storyEscape(item.title || "Untitled discovery");
-    const category = storyEscape(item.category || "DISCOVERY");
-    const summary = storyEscape(item.summary || "No summary is available.");
-    const date = storyEscape(storyDate(item.date));
-    const source = validStoryURL(item.source_url);
-
-    let publisher = "Original publisher";
-
-    if (source) {
-      publisher = new URL(source).hostname.replace(/^www\./, "");
+    if (!response.ok) {
+      throw new Error("Could not load stories.");
     }
 
-    const image = validStoryURL(item.image_url);
+    const data = await response.json();
+
+    const items = Array.isArray(data)
+      ? data
+      : Array.isArray(data.items)
+        ? data.items
+        : [];
+
+    const uniqueItems = [];
+    const seen = new Set();
+
+    items.forEach(item => {
+      const title = String(item.title || "").trim();
+      const source = safeURL(item.source_url);
+
+      if (!title || !source) return;
+
+      const key = title.toLowerCase();
+
+      if (seen.has(key)) return;
+
+      seen.add(key);
+      uniqueItems.push(item);
+    });
+
+    const story = uniqueItems[index];
+
+    if (!story) {
+      showStoryError();
+      return;
+    }
+
+    const title = String(story.title || "").trim();
+    const summary = String(story.summary || "").trim();
+    const category = String(story.category || "Discovery");
+    const sourceURL = safeURL(story.source_url);
+
+    if (!title || !sourceURL) {
+      showStoryError();
+      return;
+    }
 
     document.title = `${title} | VYRO`;
 
-    container.innerHTML = `
-      <div class="story-meta">${category} · ${date}</div>
+    document.getElementById("storyTitle").textContent = title;
 
-      <h1 class="story-title">${title}</h1>
+    document.getElementById("storyCategory").textContent =
+      category.toUpperCase();
 
-      <div class="story-byline">
-        PUBLIC INFORMATION · SOURCE: ${storyEscape(publisher)}
-      </div>
+    document.getElementById("storyDate").textContent =
+      formatDate(story.date);
 
-      <div class="story-visual">
-        <div class="story-visual-fallback">
-          <strong>VYRO.</strong>
-          <span>${category}</span>
-        </div>
+    document.getElementById("storySource").textContent =
+      story.source || "Public information";
 
-        ${
-          image
-            ? `<img src="${storyEscape(image)}"
-                    alt="${title}"
-                    onerror="this.style.display='none'">`
-            : ""
-        }
-      </div>
+    document.getElementById("storySummary").textContent =
+      summary || "No additional summary is available for this update.";
 
-      <article class="story-content">
-        <h2>Discovery Overview</h2>
+    const originalSource = document.getElementById("originalSource");
 
-        <p>${summary}</p>
+    originalSource.href = sourceURL;
 
-        <p>
-          This discovery has been collected from a public information
-          source. Visit the original publisher for the complete article,
-          additional context and any later corrections.
-        </p>
-      </article>
-
-      <section class="story-source">
-        <small>ORIGINAL PUBLICATION</small>
-        <h3>${storyEscape(publisher)}</h3>
-
-        <p>
-          This story is presented on VYRO as a short discovery summary.
-          The original publisher retains its own article and media.
-        </p>
-
-        ${
-          source
-            ? `<a href="${storyEscape(source)}"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  READ ORIGINAL SOURCE ↗
-               </a>`
-            : `<p>Original source link is unavailable.</p>`
-        }
-      </section>
-
-      <p class="story-disclaimer">
-        VYRO is an independent discovery platform. This page is an
-        informational summary, not the complete original article or an
-        independent verification of every claim.
-      </p>
-    `;
+    showStoryImage(story.image_url);
 
   } catch (error) {
-    container.innerHTML = `
-      <h1 class="story-title">Story unavailable</h1>
-      <p class="story-content">
-        ${storyEscape(error.message)}
-      </p>
-      <a class="btn-primary" href="reality-check.html#daily">
-        BACK TO DAILY DISCOVERIES
-      </a>
-    `;
+    console.error("VYRO Story:", error);
+    showStoryError();
   }
 }
 
-loadStory();
+/* ---------- INITIALIZE ---------- */
+
+document.addEventListener("DOMContentLoaded", loadStory);
