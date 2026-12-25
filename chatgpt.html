@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ChatGPT — AI Tool Profile | VYRO</title>
+  <meta name="description" content="Explore ChatGPT by OpenAI. Discover its capabilities, popular use cases, strengths and limitations in this VYRO AI tool profile.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://gamingsss-hub.github.io/the-internet-hub/chatgpt.html">
+
+  <meta property="og:title" content="ChatGPT — AI Tool Profile | VYRO">
+  <meta property="og:description" content="Explore ChatGPT, its capabilities and practical use cases.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gamingsss-hub.github.io/the-internet-hub/chatgpt.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/ai.css">
+
+  <style>
+    :root {
+      --profile-bg: #080808;
+      --profile-panel: #141414;
+      --profile-border: rgba(255,255,255,.11);
+      --profile-red: #e50914;
+      --profile-muted: #aaa;
+    }
+
+    body {
+      background: var(--profile-bg);
+      color: #fff;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .profile-page {
+      width: min(1120px, 92%);
+      margin: auto;
+      padding: 65px 0 90px;
+    }
+
+    .profile-breadcrumb {
+      color: var(--profile-muted);
+      font-size: 13px;
+      margin-bottom: 30px;
+    }
+
+    .profile-breadcrumb a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .profile-hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 35px;
+      padding: 55px;
+      border: 1px solid var(--profile-border);
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at 90% 10%, rgba(40,170,130,.18), transparent 42%),
+        linear-gradient(135deg, #191d1b, #101010 65%);
+    }
+
+    .profile-eyebrow {
+      color: #75d9ad;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .profile-hero h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1;
+      margin: 16px 0;
+    }
+
+    .profile-hero p {
+      color: #c4c4c4;
+      max-width: 620px;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .profile-logo {
+      width: 125px;
+      height: 125px;
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      background: #202522;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+
+    .profile-logo img {
+      width: 72px;
+      height: 72px;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 28px;
+    }
+
+    .profile-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 22px;
+      border-radius: 9px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: .25s ease;
+    }
+
+    .profile-button.primary {
+      background: var(--profile-red);
+      color: #fff;
+    }
+
+    .profile-button.secondary {
+      border: 1px solid var(--profile-border);
+      color: #fff;
+    }
+
+    .profile-button:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.15);
+    }
+
+    .profile-section {
+      margin-top: 55px;
+    }
+
+    .profile-section h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      margin-bottom: 20px;
+    }
+
+    .profile-section > p {
+      color: #bbb;
+      line-height: 1.85;
+      max-width: 850px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .profile-card {
+      padding: 24px;
+      background: var(--profile-panel);
+      border: 1px solid var(--profile-border);
+      border-radius: 16px;
+    }
+
+    .profile-card .card-icon {
+      font-size: 25px;
+      margin-bottom: 16px;
+    }
+
+    .profile-card h3 {
+      font-family: "Outfit", sans-serif;
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .profile-card p {
+      color: var(--profile-muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .profile-note {
+      padding: 25px;
+      background: rgba(229,9,20,.07);
+      border: 1px solid rgba(229,9,20,.25);
+      border-radius: 15px;
+      color: #ddd;
+      line-height: 1.8;
+    }
+
+    .profile-note strong {
+      color: #fff;
+    }
+
+    .profile-footer {
+      border-top: 1px solid var(--profile-border);
+      padding: 25px 4%;
+      text-align: center;
+      color: #888;
+      font-size: 13px;
+    }
+
+    .profile-footer a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    @media(max-width: 700px) {
+      .profile-page {
+        padding-top: 38px;
+      }
+
+      .profile-hero {
+        grid-template-columns: 1fr;
+        padding: 30px 24px;
+      }
+
+      .profile-logo {
+        width: 85px;
+        height: 85px;
+        grid-row: 1;
+      }
+
+      .profile-logo img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-hero p {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="profile-page">
+
+    <div class="profile-breadcrumb">
+      <a href="index.html">Home</a> /
+      <a href="ai.html">AI Discovery</a> /
+      ChatGPT
+    </div>
+
+    <!-- HERO -->
+    <section class="profile-hero">
+
+      <div>
+        <div class="profile-eyebrow">AI TOOL PROFILE · CHAT ASSISTANT</div>
+
+        <h1>ChatGPT</h1>
+
+        <p>
+          An AI assistant developed by OpenAI that can help people
+          explore ideas, understand topics, write, learn, analyse
+          information and work through everyday tasks.
+        </p>
+
+        <div class="profile-actions">
+          <a
+            class="profile-button primary"
+            href="https://chatgpt.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit ChatGPT ↗
+          </a>
+
+          <a class="profile-button secondary" href="ai.html">
+            ← Back to AI Hub
+          </a>
+        </div>
+      </div>
+
+      <div class="profile-logo">
+        <img
+          src="https://cdn.simpleicons.org/openai/FFFFFF"
+          alt="OpenAI logo"
+          width="72"
+          height="72"
+        >
+      </div>
+
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="profile-section">
+      <h2>01 — Overview</h2>
+
+      <p>
+        ChatGPT is a conversational AI product from OpenAI. Users
+        interact with it through natural language prompts. Depending
+        on the available model, plan and enabled features, it can
+        assist with different kinds of text, reasoning, learning and
+        creative tasks.
+      </p>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="profile-section">
+      <h2>02 — What can you do with ChatGPT?</h2>
+
+      <div class="profile-grid">
+
+        <article class="profile-card">
+          <div class="card-icon">💬</div>
+          <h3>Ask Questions</h3>
+          <p>
+            Explore concepts, get explanations and ask follow-up
+            questions in a conversational format.
+          </p>
+        </article>
+
+        <article class="profile-card">
+          <div class="card-icon">✍️</div>
+          <h3>Writing Assistance</h3>
+          <p>
+            Draft, organise, rewrite and improve everyday writing,
+            notes and other text.
+          </p>
+        </article>
+
+        <article class="profile-card">
+          <div class="card-icon">📚</div>
+          <h3>Learning Support</h3>
+          <p>
+            Understand difficult topics, practise concepts and
+            work through educational questions.
+          </p>
+        </article>
+
+        <article class="profile-card">
+          <div class="card-icon">💻</div>
+          <h3>Coding Help</h3>
+          <p>
+            Explore programming concepts, review code and
+            troubleshoot common development problems.
+          </p>
+        </article>
+
+        <article class="profile-card">
+          <div class="card-icon">🧠</div>
+          <h3>Idea Exploration</h3>
+          <p>
+            Brainstorm projects, compare approaches and organise
+            ideas into practical plans.
+          </p>
+        </article>
+
+        <article class="profile-card">
+          <div class="card-icon">📊</div>
+          <h3>Information Analysis</h3>
+          <p>
+            Depending on available features, analyse supplied
+            information and help identify useful patterns.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section class="profile-section">
+      <h2>03 — Popular Use Cases</h2>
+
+      <div class="profile-grid">
+
+        <article class="profile-card">
+          <h3>For Students</h3>
+          <p>
+            Topic explanations, revision support, practice questions
+            and help understanding study material.
+          </p>
+        </article>
+
+        <article class="profile-card">
+          <h3>For Creators</h3>
+          <p>
+            Content ideas, outlines, brainstorming and editing
+            assistance.
+          </p>
+        </article>
+
+        <article class="profile-card">
+          <h3>For Developers</h3>
+          <p>
+            Programming explanations, code examples and
+            debugging guidance.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LIMITATIONS -->
+    <section class="profile-section">
+      <h2>04 — Things to Keep in Mind</h2>
+
+      <div class="profile-note">
+        <strong>AI can make mistakes.</strong>
+        <p>
+          ChatGPT responses are not guaranteed to be accurate or
+          up to date. Verify important information using reliable
+          sources. Avoid sharing passwords, private documents or
+          sensitive personal information. Do not treat AI output
+          as a substitute for qualified professional advice.
+        </p>
+      </div>
+    </section>
+
+    <!-- OFFICIAL LINKS -->
+    <section class="profile-section">
+      <h2>05 — Official Resources</h2>
+
+      <div class="profile-grid">
+
+        <article class="profile-card">
+          <h3>ChatGPT</h3>
+          <p>Open the official ChatGPT website.</p>
+          <p>
+            <a href="https://chatgpt.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+              chatgpt.com ↗
+            </a>
+          </p>
+        </article>
+
+        <article class="profile-card">
+          <h3>OpenAI</h3>
+          <p>Explore the organisation behind ChatGPT.</p>
+          <p>
+            <a href="https://openai.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+              openai.com ↗
+            </a>
+          </p>
+        </article>
+
+        <article class="profile-card">
+          <h3>Help Centre</h3>
+          <p>Find official product guidance and support.</p>
+          <p>
+            <a href="https://help.openai.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+              help.openai.com ↗
+            </a>
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="profile-footer">
+    © <span id="profileYear"></span> VYRO.
+    Discover technology. Explore possibilities.
+    <br><br>
+    <a href="ai.html">AI Discovery Hub</a>
+    ·
+    <a href="index.html">Home</a>
+    <br><br>
+    VYRO is an independent discovery platform and is not
+    affiliated with or endorsed by OpenAI.
+  </footer>
+
+  <script>
+    document.getElementById("profileYear").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
