@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
+<meta name="description" content="Explore public reports, featured investigations, evidence and sources with VYRO Reality Check.">
 <title>VYRO Reality Check | Internet Intelligence</title>
-<meta name="description" content="Explore public reports, investigate claims and examine evidence with VYRO Reality Check.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,169 +16,293 @@
 
 <style>
 :root{
-  --red:#e50914;
-  --red2:#b20710;
-  --bg:#080808;
-  --panel:#151515;
-  --panel2:#1b1b1b;
-  --muted:#a3a3a3;
-  --white:#fff;
-  --border:#292929;
-  --green:#43d99a;
+ --red:#e50914;
+ --red2:#b20710;
+ --bg:#080808;
+ --panel:#141414;
+ --panel2:#1b1b1b;
+ --muted:#a3a3a3;
+ --white:#fff;
+ --border:#292929;
+ --green:#43d99a;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:var(--bg);color:white;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body{
+ background:var(--bg);
+ color:white;
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{
+ outline:2px solid var(--red);
+ outline-offset:3px;
+}
 .navbar{
  position:fixed;top:0;left:0;width:100%;z-index:100;
  display:flex;align-items:center;justify-content:space-between;
- padding:17px 5.5%;background:linear-gradient(180deg,#000f,#0005);
- transition:.3s
+ padding:16px 5.5%;
+ background:linear-gradient(180deg,#000f,#0005);
+ transition:.3s;
 }
-.navbar.scrolled{background:#080808f5;backdrop-filter:blur(16px);box-shadow:0 5px 25px #0008}
-.logo{font-family:'Manrope',sans-serif;font-size:29px;font-weight:900;letter-spacing:2px;color:var(--red)}
+.navbar.scrolled{
+ background:#080808f5;
+ backdrop-filter:blur(16px);
+ box-shadow:0 5px 25px #0008;
+ border-bottom:1px solid #222;
+}
+.logo{
+ font-family:'Manrope',sans-serif;
+ font-size:29px;font-weight:900;
+ letter-spacing:2px;color:var(--red);
+}
 .logo span{color:white}
-.nav-links{display:flex;align-items:center;gap:27px;font-size:13px;color:#ddd}
+.nav-links{
+ display:flex;align-items:center;gap:25px;
+ font-size:13px;color:#ddd;
+}
+.nav-links a{transition:.2s}
 .nav-links a:hover{color:var(--red)}
-.nav-right{display:flex;align-items:center;gap:14px}
-.search-box{display:flex;align-items:center;background:#111;border:1px solid #444;border-radius:5px;padding:8px 12px;gap:8px}
-.search-box input{width:145px;background:none;border:0;outline:0;color:white;font-size:12px}
-.search-box button{border:0;background:none;color:white;font-size:18px}
-.profile{width:33px;height:33px;border-radius:5px;background:linear-gradient(135deg,#e50914,#570000);display:grid;place-items:center;font-weight:800}
-.menu-btn{display:none;background:none;border:0;color:white;font-size:24px}
-
+.nav-right{display:flex;align-items:center;gap:13px}
+.search-box{
+ display:flex;align-items:center;
+ background:#111;border:1px solid #444;
+ border-radius:5px;padding:8px 12px;gap:8px;
+}
+.search-box input{
+ width:145px;background:none;border:0;
+ outline:0;color:white;font-size:12px;
+}
+.search-box button{
+ border:0;background:none;color:white;font-size:18px;
+}
+.profile{
+ width:33px;height:33px;border-radius:5px;
+ background:linear-gradient(135deg,#e50914,#570000);
+ display:grid;place-items:center;font-weight:800;
+}
+.menu-btn{
+ display:none;background:none;border:0;
+ color:white;font-size:24px;
+}
 .hero{
- min-height:690px;height:86vh;max-height:850px;position:relative;
- display:flex;align-items:center;padding:110px 7% 80px;
+ min-height:690px;height:86vh;max-height:850px;
+ position:relative;display:flex;align-items:center;
+ padding:110px 7% 80px;
  background:
  linear-gradient(90deg,#080808 0%,#080808e0 28%,#08080840 75%),
  linear-gradient(0deg,#080808 0%,transparent 40%),
- url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=90') center/cover
+ url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=90') center/cover;
 }
-.hero-content{max-width:650px;position:relative;z-index:2}
-.eyebrow{display:flex;align-items:center;gap:9px;color:#ddd;font-size:12px;font-weight:800;letter-spacing:4px;margin-bottom:20px}
+.hero-content{max-width:680px;position:relative;z-index:2}
+.eyebrow{
+ display:flex;align-items:center;gap:9px;
+ color:#ddd;font-size:12px;font-weight:800;
+ letter-spacing:4px;margin-bottom:20px;
+}
 .eyebrow span{color:var(--red);font-size:20px}
-.hero h1{font-family:'Manrope',sans-serif;font-size:clamp(46px,7vw,88px);line-height:.98;font-weight:900;letter-spacing:-4px;margin-bottom:22px}
+.hero h1{
+ font-family:'Manrope',sans-serif;
+ font-size:clamp(46px,7vw,88px);
+ line-height:.98;font-weight:900;
+ letter-spacing:-4px;margin-bottom:22px;
+}
 .hero h1 span{color:var(--red)}
-.hero-description{color:#ddd;line-height:1.8;max-width:520px;font-size:15px;margin-bottom:25px}
-.hero-meta{display:flex;align-items:center;gap:12px;margin-bottom:25px;font-size:12px;color:#ddd;flex-wrap:wrap}
+.hero-description{
+ color:#ddd;line-height:1.8;
+ max-width:540px;font-size:15px;margin-bottom:25px;
+}
+.hero-meta{
+ display:flex;align-items:center;gap:12px;
+ margin-bottom:25px;font-size:12px;
+ color:#ddd;flex-wrap:wrap;
+}
 .meta-tag{border:1px solid #777;padding:4px 8px;border-radius:3px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 .primary-btn,.secondary-btn{
- padding:13px 23px;border:0;border-radius:4px;font-weight:800;font-size:14px;
- display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s
+ padding:13px 23px;border:0;border-radius:4px;
+ font-weight:800;font-size:13px;
+ display:inline-flex;align-items:center;
+ justify-content:center;gap:9px;transition:.2s;
 }
 .primary-btn{background:var(--red);color:white}
 .primary-btn:hover{background:#ff1823;transform:translateY(-2px)}
 .primary-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .secondary-btn{background:#646464a6;color:white;backdrop-filter:blur(8px)}
 .secondary-btn:hover{background:#555}
-.live-indicator{position:absolute;right:6%;bottom:100px;display:flex;align-items:center;gap:9px;color:#eee;font-size:12px;background:#0008;padding:10px 15px;border-radius:4px;backdrop-filter:blur(8px)}
-.live-dot{height:8px;width:8px;border-radius:50%;background:#e50914;box-shadow:0 0 12px #e50914}
-
+.live-indicator{
+ position:absolute;right:6%;bottom:100px;
+ display:flex;align-items:center;gap:9px;
+ color:#eee;font-size:11px;background:#0009;
+ padding:10px 15px;border-radius:4px;
+ backdrop-filter:blur(8px);
+}
+.live-dot{
+ height:8px;width:8px;border-radius:50%;
+ background:#e50914;box-shadow:0 0 12px #e50914;
+}
 .page-content{padding:0 5.5% 70px;position:relative;margin-top:-30px;z-index:3}
-.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:55px}
-.trust-card{background:linear-gradient(135deg,#191919,#101010);border:1px solid var(--border);border-radius:8px;padding:19px;display:flex;align-items:center;gap:14px}
-.trust-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:8px;background:#e5091422;color:#ff2630;font-size:21px;flex-shrink:0}
+.trust-strip{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin-bottom:55px;
+}
+.trust-card{
+ background:linear-gradient(135deg,#191919,#101010);
+ border:1px solid var(--border);border-radius:8px;
+ padding:19px;display:flex;align-items:center;gap:14px;
+}
+.trust-icon{
+ width:43px;height:43px;display:grid;place-items:center;
+ border-radius:8px;background:#e5091422;
+ color:#ff2630;font-size:21px;flex-shrink:0;
+}
 .trust-card h3{font-size:13px;margin-bottom:5px}
 .trust-card p{font-size:11px;color:var(--muted)}
-.section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}
-.section-heading h2{font-family:'Manrope',sans-serif;font-size:22px;font-weight:800}
+.section-heading{
+ display:flex;justify-content:space-between;
+ align-items:end;gap:15px;margin-bottom:19px;
+}
+.section-heading h2{
+ font-family:'Manrope',sans-serif;font-size:23px;font-weight:800;
+}
 .section-heading p{color:var(--muted);font-size:12px;margin-top:5px}
 .see-all{color:#ff4650;font-size:12px;font-weight:700;white-space:nowrap}
+.row-section{margin-bottom:52px}
 .category-list{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:30px}
-.category-btn{background:#191919;color:#ddd;border:1px solid #333;border-radius:30px;padding:9px 16px;font-size:12px;transition:.2s}
-.category-btn:hover,.category-btn.active{background:var(--red);border-color:var(--red);color:white}
-.row-section{margin-bottom:48px}
-.poster-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-
-.poster{
- position:relative;min-width:0;height:250px;border-radius:7px;overflow:hidden;
- background:#202020;cursor:pointer;transition:transform .3s,box-shadow .3s;
- display:block;color:white
+.category-btn{
+ background:#191919;color:#ddd;border:1px solid #333;
+ border-radius:30px;padding:9px 16px;font-size:12px;transition:.2s;
 }
-.poster:hover{transform:scale(1.035);z-index:4;box-shadow:0 12px 35px #000b}
-.poster img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.poster:hover img{transform:scale(1.09)}
-.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000 0%,transparent 80%);pointer-events:none}
-.poster-content{position:absolute;z-index:2;bottom:0;left:0;right:0;padding:16px}
-.poster-category{display:inline-block;background:var(--red);color:white;font-size:9px;font-weight:800;padding:5px 8px;border-radius:3px;margin-bottom:9px;text-transform:uppercase}
-.poster h3{font-size:17px;font-weight:800;margin-bottom:6px;line-height:1.3}
-.poster p{font-size:10px;color:#ccc;line-height:1.5}
-.poster-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.category-btn:hover,.category-btn.active{
+ background:var(--red);border-color:var(--red);color:white;
+}
+.poster-row{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+}
+.poster{
+ position:relative;min-width:0;height:260px;
+ border-radius:7px;overflow:hidden;background:#202020;
+ cursor:pointer;transition:transform .3s,box-shadow .3s;
+ display:block;color:white;
+}
+.poster:hover{
+ transform:translateY(-5px);z-index:4;
+ box-shadow:0 12px 35px #000b;
+}
+.poster img{
+ width:100%;height:100%;object-fit:cover;
+ transition:transform .5s;
+}
+.poster:hover img{transform:scale(1.08)}
+.poster::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#000 0%,#0007 35%,transparent 85%);
+ pointer-events:none;
+}
+.poster-content{
+ position:absolute;z-index:2;bottom:0;left:0;right:0;padding:16px;
+}
+.poster-category{
+ display:inline-block;background:var(--red);color:white;
+ font-size:9px;font-weight:800;padding:5px 8px;
+ border-radius:3px;margin-bottom:9px;text-transform:uppercase;
+}
+.poster h3{font-size:16px;font-weight:800;margin-bottom:6px;line-height:1.35}
+.poster p{font-size:10px;color:#ccc;line-height:1.6}
+.poster-bottom{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-top:12px;gap:8px;
+}
 .poster-bottom span{font-size:10px;color:#ddd;line-height:1.5}
-.poster-bottom .arrow{background:white;color:black;width:29px;height:29px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:800}
+.poster-bottom .arrow{
+ background:white;color:black;width:29px;height:29px;
+ flex-shrink:0;border-radius:50%;display:grid;
+ place-items:center;font-size:16px;font-weight:800;
+}
+.poster:hover .arrow{background:var(--red);color:white}
 .report-poster:focus-visible{outline:2px solid white;outline-offset:4px}
-.report-poster:hover .arrow{background:var(--red);color:white}
-
-.report-banner{border-radius:10px;padding:38px;margin:50px 0;background:linear-gradient(90deg,#230306,#70070d 60%,#210306);border:1px solid #6d1c20;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.report-banner h2{font-family:'Manrope',sans-serif;font-size:29px;margin-bottom:9px}
+.report-banner{
+ border-radius:10px;padding:38px;margin:50px 0;
+ background:linear-gradient(90deg,#230306,#70070d 60%,#210306);
+ border:1px solid #6d1c20;
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.report-banner h2{font-family:'Manrope',sans-serif;font-size:28px;margin-bottom:9px}
 .report-banner p{color:#ddd;font-size:13px;line-height:1.7;max-width:550px}
 .report-banner .primary-btn{white-space:nowrap}
-.empty-state{grid-column:1/-1;padding:35px;text-align:center;border:1px dashed #444;border-radius:8px;color:#aaa}
+.empty-state{
+ grid-column:1/-1;padding:35px;text-align:center;
+ border:1px dashed #444;border-radius:8px;color:#aaa;
+}
 .empty-state h3{color:white;margin-bottom:8px}
 .empty-state p{font-size:12px;line-height:1.7}
-
-.form-section{background:#111;border:1px solid var(--border);border-radius:10px;padding:30px;margin:45px 0}
+.loading-state{
+ grid-column:1/-1;padding:30px;text-align:center;
+ color:#aaa;background:#121212;border:1px solid #292929;border-radius:8px;
+ font-size:13px;
+}
+.form-section{
+ background:#111;border:1px solid var(--border);
+ border-radius:10px;padding:30px;margin:45px 0;
+}
 .form-section h2{font-family:'Manrope',sans-serif;font-size:24px;margin-bottom:8px}
 .form-section>p{color:var(--muted);font-size:13px;margin-bottom:24px;line-height:1.7}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
 .field{display:flex;flex-direction:column;gap:8px}
 .field.full{grid-column:1/-1}
 .field label{font-size:12px;font-weight:700;color:#ddd}
-.field input,.field select,.field textarea{width:100%;background:#080808;border:1px solid #393939;border-radius:5px;color:white;padding:13px;outline:none;font-size:13px}
+.field input,.field select,.field textarea{
+ width:100%;background:#080808;border:1px solid #393939;
+ border-radius:5px;color:white;padding:13px;outline:none;font-size:13px;
+}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}
 .field textarea{min-height:115px;resize:vertical}
 .field option{background:#111}
-.form-note{color:#888;font-size:11px;line-height:1.6;margin:16px 0}
+.form-note{color:#888;font-size:11px;line-height:1.7;margin:16px 0}
 .form-message{margin-top:15px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
 .form-message.success{color:#65d994}
 .form-message.error{color:#ff7777}
-
 .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0 60px}
 .how-card{background:#151515;border:1px solid #282828;border-radius:8px;padding:23px}
 .how-number{color:var(--red);font-family:'Manrope',sans-serif;font-size:30px;font-weight:900;margin-bottom:13px}
 .how-card h3{font-size:15px;margin-bottom:8px}
 .how-card p{font-size:12px;color:#aaa;line-height:1.7}
-
 .footer{border-top:1px solid #292929;padding:35px 5.5%;background:#050505}
 .footer-top{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;margin-bottom:25px}
 .footer p{color:#777;font-size:11px;line-height:1.8;max-width:480px}
 .footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#aaa}
 .footer-links a:hover{color:white}
-.footer-bottom{border-top:1px solid #222;padding-top:20px;color:#666;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-
-.modal{display:none;position:fixed;inset:0;z-index:300;background:#000d;backdrop-filter:blur(9px);padding:20px;overflow-y:auto;align-items:center;justify-content:center}
-.modal.open{display:flex}
-.modal-box{width:min(680px,100%);background:#151515;border:1px solid #393939;border-radius:10px;overflow:hidden;position:relative;animation:modalIn .25s ease}
-@keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.modal-image{width:100%;height:260px;object-fit:cover;display:block}
-.modal-body{padding:25px}
-.modal-body h2{font-family:'Manrope',sans-serif;font-size:25px;margin:12px 0}
-.modal-body p{color:#bbb;font-size:13px;line-height:1.8}
-.modal-close{position:absolute;top:12px;right:12px;background:#000b;color:white;border:0;border-radius:50%;width:35px;height:35px;font-size:20px;z-index:2}
-.modal-info{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.modal-info span{background:#252525;border-radius:4px;padding:7px 10px;font-size:10px;color:#ddd}
-.source-link{display:inline-block;margin-top:18px;color:#ff515a;font-size:12px;font-weight:700}
-
-.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#222;border:1px solid #444;color:white;padding:13px 20px;border-radius:7px;font-size:12px;z-index:500;opacity:0;pointer-events:none;transition:.3s;width:max-content;max-width:90%;text-align:center}
+.footer-bottom{
+ border-top:1px solid #222;padding-top:20px;color:#666;
+ font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+}
+.toast{
+ position:fixed;bottom:25px;left:50%;
+ transform:translate(-50%,20px);background:#222;
+ border:1px solid #444;color:white;padding:13px 20px;
+ border-radius:7px;font-size:12px;z-index:500;opacity:0;
+ pointer-events:none;transition:.3s;width:max-content;
+ max-width:90%;text-align:center;
+}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-
 @media(max-width:900px){
  .poster-row{grid-template-columns:repeat(2,minmax(0,1fr))}
- .poster{height:230px}
+ .poster{height:240px}
  .nav-links{gap:15px}
  .search-box input{width:95px}
 }
 @media(max-width:650px){
  .navbar{padding:13px 5%}
  .logo{font-size:24px}
- .nav-links{display:none;position:absolute;top:60px;left:0;width:100%;padding:20px;background:#101010;flex-direction:column;align-items:flex-start;border-bottom:1px solid #333}
+ .nav-links{
+  display:none;position:absolute;top:60px;left:0;width:100%;
+  padding:20px;background:#101010;flex-direction:column;
+  align-items:flex-start;border-bottom:1px solid #333;
+ }
  .nav-links.show{display:flex}
  .menu-btn{display:block}
  .search-box{padding:7px}
@@ -191,10 +315,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .page-content{padding:0 5% 50px}
  .trust-strip{grid-template-columns:1fr;gap:9px;margin-bottom:38px}
  .trust-card{padding:13px}
- .section-heading h2{font-size:18px}
+ .section-heading h2{font-size:19px}
  .poster-row{gap:10px}
- .poster{height:205px}
- .poster-content{padding:10px}
+ .poster{height:215px}
+ .poster-content{padding:11px}
  .poster h3{font-size:13px}
  .poster p{font-size:9px}
  .poster-category{font-size:8px}
@@ -204,12 +328,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .form-grid{grid-template-columns:1fr}
  .field.full{grid-column:auto}
  .how-grid{grid-template-columns:1fr}
- .modal-image{height:190px}
- .modal-body{padding:18px}
 }
 @media(max-width:370px){
  .search-box input{width:65px}
- .poster{height:180px}
+ .poster{height:190px}
 }
 </style>
 </head>
@@ -217,780 +339,706 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <body>
 
 <header class="navbar" id="navbar">
-  <a href="index.html" class="logo">VYRO<span>.</span></a>
+ <a href="index.html" class="logo">VYRO<span>.</span></a>
 
-  <nav class="nav-links" id="navLinks">
-    <a href="index.html">Home</a>
-    <a href="#discover">Discover</a>
-    <a href="#reports">Reports</a>
-    <a href="#submit">Submit Report</a>
-    <a href="decision-arena.html">Decision Arena</a>
-  </nav>
+ <nav class="nav-links" id="navLinks">
+  <a href="index.html">Home</a>
+  <a href="#discover">Discover</a>
+  <a href="#featured">Investigations</a>
+  <a href="#reports">Reports</a>
+  <a href="#submit">Submit Report</a>
+  <a href="decision-arena.html">Decision Arena</a>
+ </nav>
 
-  <div class="nav-right">
-    <div class="search-box">
-      <input id="searchInput" type="search" placeholder="Search reports..." aria-label="Search reports">
-      <button id="searchButton" aria-label="Search">⌕</button>
-    </div>
-    <div class="profile">V</div>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+ <div class="nav-right">
+  <div class="search-box">
+   <input id="searchInput" type="search" placeholder="Search reports..." aria-label="Search reports">
+   <button id="searchButton" aria-label="Search">⌕</button>
   </div>
+  <div class="profile">V</div>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+ </div>
 </header>
 
 <section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow"><span>V</span> VYRO ORIGINAL EXPERIENCE</div>
-    <h1>THE TRUTH<br>IS OUT <span>THERE.</span></h1>
-    <p class="hero-description">
-      The internet is full of claims, stories and information.
-      Explore reports, examine sources and separate evidence
-      from speculation with VYRO Reality Check.
-    </p>
-    <div class="hero-meta">
-      <span class="meta-tag">REALITY CHECK</span>
-      <span>Explore the evidence</span>
-      <span>•</span>
-      <span>VYRO INTELLIGENCE</span>
-    </div>
-    <div class="hero-actions">
-      <a href="#discover" class="primary-btn">▶ Explore Reports</a>
-      <a href="#how" class="secondary-btn">ⓘ How It Works</a>
-    </div>
+ <div class="hero-content">
+  <div class="eyebrow"><span>V</span> VYRO ORIGINAL EXPERIENCE</div>
+  <h1>THE TRUTH<br>IS OUT <span>THERE.</span></h1>
+  <p class="hero-description">
+   The internet is full of claims, stories and information.
+   Explore reports, examine sources and separate evidence
+   from speculation with VYRO Reality Check.
+  </p>
+  <div class="hero-meta">
+   <span class="meta-tag">REALITY CHECK</span>
+   <span>Explore the evidence</span>
+   <span>•</span>
+   <span>VYRO INTELLIGENCE</span>
   </div>
+  <div class="hero-actions">
+   <a href="#reports" class="primary-btn">▶ Explore Reports</a>
+   <a href="#how" class="secondary-btn">ⓘ How It Works</a>
+  </div>
+ </div>
 
-  <div class="live-indicator">
-    <span class="live-dot"></span>
-    <span id="connectionStatus">CONNECTING TO DATABASE...</span>
-  </div>
+ <div class="live-indicator">
+  <span class="live-dot"></span>
+  <span id="connectionStatus">CONNECTING TO DATABASE...</span>
+ </div>
 </section>
 
 <main class="page-content">
 
-  <section class="trust-strip">
-    <div class="trust-card">
-      <div class="trust-icon">⌕</div>
-      <div><h3>Investigate Claims</h3><p>Explore information and supporting sources.</p></div>
-    </div>
-    <div class="trust-card">
-      <div class="trust-icon">◈</div>
-      <div><h3>Evidence Matters</h3><p>Look for credible sources before believing claims.</p></div>
-    </div>
-    <div class="trust-card">
-      <div class="trust-icon">↻</div>
-      <div><h3>Live Updates</h3><p>Realtime updates when the database is connected.</p></div>
-    </div>
-  </section>
+ <section class="trust-strip">
+  <div class="trust-card">
+   <div class="trust-icon">⌕</div>
+   <div><h3>Investigate Claims</h3><p>Explore information and supporting sources.</p></div>
+  </div>
+  <div class="trust-card">
+   <div class="trust-icon">◈</div>
+   <div><h3>Evidence Matters</h3><p>Look for credible sources before believing claims.</p></div>
+  </div>
+  <div class="trust-card">
+   <div class="trust-icon">↻</div>
+   <div><h3>Live Updates</h3><p>New approved reports appear after review.</p></div>
+  </div>
+ </section>
 
-  <section id="discover">
-    <div class="section-heading">
-      <div><h2>Explore the Internet</h2><p>Discover reports by topic and category.</p></div>
-      <a href="#reports" class="see-all">VIEW REPORTS →</a>
-    </div>
+ <section id="discover" class="row-section">
+  <div class="section-heading">
+   <div>
+    <h2>Explore the Internet</h2>
+    <p>Discover public reports by topic and category.</p>
+   </div>
+   <a href="#reports" class="see-all">VIEW REPORTS →</a>
+  </div>
 
-    <div class="category-list" id="categoryList">
-      <button class="category-btn active" data-category="All">All</button>
-      <button class="category-btn" data-category="Technology">Technology</button>
-      <button class="category-btn" data-category="Science">Science</button>
-      <button class="category-btn" data-category="Social Media">Social Media</button>
-      <button class="category-btn" data-category="News">News</button>
-      <button class="category-btn" data-category="Consumer">Consumer</button>
-      <button class="category-btn" data-category="Other">Other</button>
-    </div>
-  </section>
+  <div class="category-list" id="categoryList">
+   <button class="category-btn active" data-category="All">All</button>
+   <button class="category-btn" data-category="Technology">Technology</button>
+   <button class="category-btn" data-category="Science">Science</button>
+   <button class="category-btn" data-category="Social Media">Social Media</button>
+   <button class="category-btn" data-category="News">News</button>
+   <button class="category-btn" data-category="Consumer">Consumer</button>
+   <button class="category-btn" data-category="Other">Other</button>
+  </div>
+ </section>
 
-  <section class="row-section">
-    <div class="section-heading">
-      <div><h2>Featured Investigations</h2><p>Interesting topics to explore.</p></div>
-      <span class="see-all">VYRO PICKS</span>
-    </div>
-    <div class="poster-row" id="featuredRow"></div>
-  </section>
+ <section class="row-section" id="featured">
+  <div class="section-heading">
+   <div>
+    <h2>Featured Investigations</h2>
+    <p>Explore detailed topic guides, questions and public sources.</p>
+   </div>
+   <span class="see-all">VYRO PICKS</span>
+  </div>
+  <div class="poster-row" id="featuredRow">
+   <div class="loading-state">Loading featured investigations...</div>
+  </div>
+ </section>
 
-  <section class="row-section" id="reports">
-    <div class="section-heading">
-      <div><h2>Latest Public Reports</h2><p id="reportSubtitle">Loading public reports...</p></div>
-      <span class="see-all" id="reportCount">0 REPORTS</span>
-    </div>
-    <div class="poster-row" id="reportsRow"></div>
-  </section>
+ <section class="row-section" id="reports">
+  <div class="section-heading">
+   <div>
+    <h2>Latest Public Reports</h2>
+    <p id="reportSubtitle">Loading approved public reports...</p>
+   </div>
+   <span class="see-all" id="reportCount">0 REPORTS</span>
+  </div>
+  <div class="poster-row" id="reportsRow">
+   <div class="loading-state">Connecting to public report database...</div>
+  </div>
+ </section>
 
-  <section class="report-banner">
-    <div>
-      <h2>Have Something Worth Investigating?</h2>
-      <p>Share a public claim or observation. Reports are submitted for review and are not automatically treated as verified facts.</p>
-    </div>
-    <a href="#submit" class="primary-btn">＋ Submit a Report</a>
-  </section>
+ <section class="report-banner">
+  <div>
+   <h2>Have Something Worth Investigating?</h2>
+   <p>Share a public claim or observation. Reports are submitted for review and are not automatically treated as verified facts.</p>
+  </div>
+  <a href="#submit" class="primary-btn">＋ Submit a Report</a>
+ </section>
 
-  <section class="form-section" id="submit">
-    <h2>Submit a Public Report</h2>
-    <p>Help the community investigate information responsibly. Do not include private information, personal contact details or anyone's exact home address.</p>
+ <section class="form-section" id="submit">
+  <h2>Submit a Public Report</h2>
+  <p>Help the community investigate information responsibly. Do not include private information, personal contact details or anyone's exact home address.</p>
 
-    <form id="reportForm">
-      <div class="form-grid">
-        <div class="field">
-          <label for="title">Report Title *</label>
-          <input id="title" maxlength="80" required placeholder="Enter a clear report title">
-        </div>
-
-        <div class="field">
-          <label for="category">Category *</label>
-          <select id="category" required>
-            <option value="">Select category</option>
-            <option>Technology</option>
-            <option>Science</option>
-            <option>Social Media</option>
-            <option>News</option>
-            <option>Consumer</option>
-            <option>Other</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="location">General Location *</label>
-          <input id="location" maxlength="80" required placeholder="Example: Palampur, Himachal Pradesh">
-        </div>
-
-        <div class="field">
-          <label for="observationDate">Observation Date *</label>
-          <input id="observationDate" type="date" required>
-        </div>
-
-        <div class="field full">
-          <label for="description">What did you observe? *</label>
-          <textarea id="description" minlength="10" maxlength="1000" required placeholder="Describe the claim or observation. Explain what needs to be investigated."></textarea>
-        </div>
-
-        <div class="field full">
-          <label for="sourceUrl">Public Source URL (optional)</label>
-          <input id="sourceUrl" type="url" placeholder="https://example.com/article">
-        </div>
-      </div>
-
-      <p class="form-note">
-        By submitting, you understand that your report may be reviewed before publication.
-        Never submit private or sensitive personal information. A submitted report is not automatically verified.
-      </p>
-
-      <button type="submit" class="primary-btn" id="submitButton">Submit for Review →</button>
-      <div class="form-message" id="formMessage" aria-live="polite"></div>
-    </form>
-  </section>
-
-  <section id="how">
-    <div class="section-heading">
-      <div><h2>How VYRO Works</h2><p>Information should be investigated, not blindly trusted.</p></div>
+  <form id="reportForm">
+   <div class="form-grid">
+    <div class="field">
+     <label for="title">Report Title *</label>
+     <input id="title" maxlength="80" required placeholder="Enter a clear report title">
     </div>
 
-    <div class="how-grid">
-      <div class="how-card">
-        <div class="how-number">01</div>
-        <h3>Discover</h3>
-        <p>Find a public claim, report or piece of information that needs investigation.</p>
-      </div>
-      <div class="how-card">
-        <div class="how-number">02</div>
-        <h3>Examine</h3>
-        <p>Check sources, dates, context and supporting evidence before drawing conclusions.</p>
-      </div>
-      <div class="how-card">
-        <div class="how-number">03</div>
-        <h3>Review</h3>
-        <p>Reports can be reviewed by moderators. Approval alone does not prove a claim is true.</p>
-      </div>
+    <div class="field">
+     <label for="category">Category *</label>
+     <select id="category" required>
+      <option value="">Select category</option>
+      <option>Technology</option>
+      <option>Science</option>
+      <option>Social Media</option>
+      <option>News</option>
+      <option>Consumer</option>
+      <option>Other</option>
+     </select>
     </div>
-  </section>
+
+    <div class="field">
+     <label for="location">General Location *</label>
+     <input id="location" maxlength="80" required placeholder="Example: Palampur, Himachal Pradesh">
+    </div>
+
+    <div class="field">
+     <label for="observationDate">Observation Date *</label>
+     <input id="observationDate" type="date" required>
+    </div>
+
+    <div class="field full">
+     <label for="description">What did you observe? *</label>
+     <textarea id="description" minlength="10" maxlength="1000" required placeholder="Describe the claim or observation. Explain what needs to be investigated."></textarea>
+    </div>
+
+    <div class="field full">
+     <label for="sourceUrl">Public Source URL (optional)</label>
+     <input id="sourceUrl" type="url" maxlength="2000" placeholder="https://example.com/article">
+    </div>
+   </div>
+
+   <p class="form-note">
+    By submitting, you understand that your report may be reviewed before publication.
+    Never submit private or sensitive personal information. A submitted report is not automatically verified.
+   </p>
+
+   <button type="submit" class="primary-btn" id="submitButton">Submit for Review →</button>
+   <div class="form-message" id="formMessage" aria-live="polite"></div>
+  </form>
+ </section>
+
+ <section id="how">
+  <div class="section-heading">
+   <div>
+    <h2>How VYRO Works</h2>
+    <p>Information should be investigated, not blindly trusted.</p>
+   </div>
+  </div>
+
+  <div class="how-grid">
+   <div class="how-card">
+    <div class="how-number">01</div>
+    <h3>Discover</h3>
+    <p>Find a public claim, report or piece of information that needs investigation.</p>
+   </div>
+   <div class="how-card">
+    <div class="how-number">02</div>
+    <h3>Examine</h3>
+    <p>Check sources, dates, context and supporting evidence before drawing conclusions.</p>
+   </div>
+   <div class="how-card">
+    <div class="how-number">03</div>
+    <h3>Review</h3>
+    <p>Reports can be reviewed by moderators. Approval alone does not prove a claim is true.</p>
+   </div>
+  </div>
+ </section>
 
 </main>
 
 <footer class="footer">
-  <div class="footer-top">
-    <div>
-      <a href="index.html" class="logo">VYRO<span>.</span></a>
-      <p style="margin-top:12px">VYRO — The Internet Intelligence Hub.<br>Discover. Compare. Investigate. Verify.</p>
-    </div>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="decision-arena.html">Decision Arena</a>
-      <a href="internet-detective.html">Internet Detective</a>
-      <a href="price-proof.html">Price Proof</a>
-    </div>
+ <div class="footer-top">
+  <div>
+   <a href="index.html" class="logo">VYRO<span>.</span></a>
+   <p style="margin-top:12px">VYRO — The Internet Intelligence Hub.<br>Discover. Compare. Investigate. Verify.</p>
   </div>
-  <div class="footer-bottom">
-    <span>© 2026 VYRO. All rights reserved.</span>
-    <span>Information requires evidence. Stay curious.</span>
+  <div class="footer-links">
+   <a href="index.html">Home</a>
+   <a href="decision-arena.html">Decision Arena</a>
+   <a href="internet-detective.html">Internet Detective</a>
+   <a href="price-proof.html">Price Proof</a>
+   <a href="admin.html">Admin</a>
   </div>
+ </div>
+ <div class="footer-bottom">
+  <span>© <span id="year"></span> VYRO. All rights reserved.</span>
+  <span>Information requires evidence. Stay curious.</span>
+ </div>
 </footer>
-
-<!-- Featured topic modal only -->
-<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-box">
-    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-    <img class="modal-image" id="modalImage" src="" alt="">
-    <div class="modal-body">
-      <span class="poster-category" id="modalCategory"></span>
-      <h2 id="modalTitle"></h2>
-      <div class="modal-info" id="modalInfo"></div>
-      <p id="modalDescription"></p>
-    </div>
-  </div>
-</div>
 
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 "use strict";
 
-/* =====================================
+/* ======================================
    SUPABASE CONFIGURATION
-===================================== */
+====================================== */
 
 const SUPABASE_URL =
-  "https://qbwkaueqrilxezhtnddc.supabase.co";
+ "https://qbwkaueqrilxezhtnddc.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_Ewu9qRUPRgN2evFCelDaow_sNo4G3g4";
+ "sb_publishable_Ewu9qRUPRgN2evFCelDaow_sNo4G3g4";
 
 let db = null;
 let realtimeChannel = null;
 
 if(window.supabase){
-  db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-  );
+ db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+ );
 }
 
-/* =====================================
-   SAMPLE FEATURED TOPICS
-===================================== */
+/* ======================================
+   FEATURED INVESTIGATIONS
+====================================== */
 
 const featuredTopics = [
-  {
-    title:"Inside the World of Artificial Intelligence",
-    category:"Technology",
-    description:"Explore AI concepts, applications and the questions worth investigating.",
-    image:"https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    title:"The Digital Information Age",
-    category:"Social Media",
-    description:"Learn how information spreads across modern online platforms.",
-    image:"https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    title:"Beyond the Headlines",
-    category:"News",
-    description:"Explore why context, sources and evidence matter.",
-    image:"https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=85"
-  },
-  {
-    title:"Science Without the Noise",
-    category:"Science",
-    description:"Discover how to evaluate scientific information responsibly.",
-    image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=85"
-  }
+ {
+  title:"Inside the World of Artificial Intelligence",
+  category:"Technology",
+  description:"Explore AI concepts, applications, limitations and important questions.",
+  image:"https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85",
+  slug:"ai"
+ },
+ {
+  title:"The Digital Information Age",
+  category:"Social Media",
+  description:"Understand how online information spreads and how to evaluate it.",
+  image:"https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=900&q=85",
+  slug:"social-media"
+ },
+ {
+  title:"Beyond the Headlines",
+  category:"News",
+  description:"Explore original sources, context and responsible news evaluation.",
+  image:"https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=85",
+  slug:"news"
+ },
+ {
+  title:"Science Without the Noise",
+  category:"Science",
+  description:"Discover research, scientific evidence and responsible interpretation.",
+  image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=85",
+  slug:"science"
+ }
 ];
-
-/* Sample data is used only for featured content.
-   It is never presented as a real public submission. */
 
 let reports = [];
 let selectedCategory = "All";
 let searchTerm = "";
+let loadRequest = 0;
 
-/* =====================================
+/* ======================================
    HELPERS
-===================================== */
+====================================== */
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ })[char]);
 }
 
 function safeImage(image){
-  try{
-    const url = new URL(image);
-    if(url.protocol === "https:") return url.href;
-  }catch(error){}
-
-  return "https://placehold.co/800x500/171717/ffffff?text=VYRO";
+ try{
+  const url = new URL(image);
+  if(url.protocol === "https:") return url.href;
+ }catch(error){}
+ return "https://placehold.co/800x500/171717/ffffff?text=VYRO";
 }
 
 function formattedDate(value){
-  if(!value) return "Date unavailable";
-
-  const date = new Date(value + "T00:00:00");
-
-  if(Number.isNaN(date.getTime())) return "Date unavailable";
-
-  return date.toLocaleDateString("en-IN",{
-    day:"numeric",
-    month:"short",
-    year:"numeric"
-  });
+ if(!value) return "Date unavailable";
+ const date = new Date(value + "T00:00:00");
+ if(Number.isNaN(date.getTime())) return "Date unavailable";
+ return date.toLocaleDateString("en-IN",{
+  day:"numeric",month:"short",year:"numeric"
+ });
 }
 
 function showToast(message){
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  setTimeout(()=>{
-    toast.classList.remove("show");
-  },3000);
+ const toast = document.getElementById("toast");
+ toast.textContent = message;
+ toast.classList.add("show");
+ window.setTimeout(()=>toast.classList.remove("show"),3000);
 }
 
-/* =====================================
-   FEATURED CARDS
-===================================== */
+/* ======================================
+   FEATURED CARD RENDERING
+====================================== */
 
 function renderFeatured(){
-  const row = document.getElementById("featuredRow");
+ const row = document.getElementById("featuredRow");
 
-  row.innerHTML = featuredTopics.map((item,index)=>`
-    <article class="poster" data-feature="${index}" tabindex="0" role="button" aria-label="Explore ${escapeHTML(item.title)}">
-      <img src="${safeImage(item.image)}" alt="${escapeHTML(item.title)}" loading="lazy">
-      <div class="poster-content">
-        <span class="poster-category">${escapeHTML(item.category)}</span>
-        <h3>${escapeHTML(item.title)}</h3>
-        <p>${escapeHTML(item.description)}</p>
-        <div class="poster-bottom">
-          <span>VYRO FEATURED TOPIC</span>
-          <span class="arrow">+</span>
-        </div>
-      </div>
-    </article>
-  `).join("");
+ row.innerHTML = featuredTopics.map(item=>`
+  <a class="poster"
+     href="investigation.html?topic=${encodeURIComponent(item.slug)}"
+     aria-label="Explore ${escapeHTML(item.title)}">
 
-  row.querySelectorAll("[data-feature]").forEach(card=>{
-    const open = ()=>{
-      const item = featuredTopics[Number(card.dataset.feature)];
-      openFeaturedModal(item);
-    };
+   <img src="${safeImage(item.image)}"
+        alt="${escapeHTML(item.title)}"
+        loading="lazy">
 
-    card.addEventListener("click",open);
-    card.addEventListener("keydown",event=>{
-      if(event.key === "Enter" || event.key === " "){
-        event.preventDefault();
-        open();
-      }
-    });
-  });
+   <div class="poster-content">
+    <span class="poster-category">${escapeHTML(item.category)}</span>
+    <h3>${escapeHTML(item.title)}</h3>
+    <p>${escapeHTML(item.description)}</p>
+
+    <div class="poster-bottom">
+     <span>OPEN FULL INVESTIGATION</span>
+     <span class="arrow">↗</span>
+    </div>
+   </div>
+  </a>
+ `).join("");
 }
 
-/* =====================================
-   PUBLIC REPORT CARDS
-===================================== */
+/* ======================================
+   REPORT CARD RENDERING
+====================================== */
 
 function renderReports(){
-  const row = document.getElementById("reportsRow");
+ const row = document.getElementById("reportsRow");
 
-  const filtered = reports.filter(report=>{
-    const matchesCategory =
-      selectedCategory === "All" ||
-      report.category === selectedCategory;
+ const filtered = reports.filter(report=>{
+  const matchesCategory =
+   selectedCategory === "All" ||
+   report.category === selectedCategory;
 
-    const searchable = [
-      report.title,
-      report.category,
-      report.location,
-      report.description
-    ].join(" ").toLowerCase();
+  const searchable = [
+   report.title,
+   report.category,
+   report.location,
+   report.description
+  ].join(" ").toLowerCase();
 
-    return matchesCategory && searchable.includes(searchTerm);
-  });
+  return matchesCategory && searchable.includes(searchTerm);
+ });
 
-  document.getElementById("reportCount").textContent =
-    filtered.length + (filtered.length === 1 ? " REPORT" : " REPORTS");
+ document.getElementById("reportCount").textContent =
+  filtered.length + (filtered.length === 1 ? " REPORT" : " REPORTS");
 
-  if(filtered.length === 0){
-    row.innerHTML = `
-      <div class="empty-state">
-        <h3>${reports.length ? "No matching reports found" : "No approved public reports yet"}</h3>
-        <p>${reports.length
-          ? "Try another keyword or select a different category."
-          : "Approved public submissions will appear here after moderator review."}</p>
-      </div>
-    `;
-    return;
-  }
+ if(filtered.length === 0){
+  row.innerHTML = `
+   <div class="empty-state">
+    <h3>${reports.length ? "No matching reports found" : "No approved public reports yet"}</h3>
+    <p>${reports.length
+     ? "Try another keyword or select a different category."
+     : "Approved public submissions will appear here after moderator review."}</p>
+   </div>`;
+  return;
+ }
 
-  row.innerHTML = filtered.map(report=>{
-    const image = report.image ||
-      featuredTopics.find(item=>item.category === report.category)?.image ||
-      featuredTopics[0].image;
+ row.innerHTML = filtered.map(report=>{
+  const image =
+   featuredTopics.find(item=>item.category===report.category)?.image ||
+   featuredTopics[0].image;
 
-    const detailsURL =
-      "report-details.html?id=" + encodeURIComponent(report.id);
+  const detailsURL =
+   "report-details.html?id="+encodeURIComponent(report.id);
 
-    return `
-      <a class="poster report-poster"
-         href="${detailsURL}"
-         aria-label="View details for ${escapeHTML(report.title)}">
+  return `
+   <a class="poster report-poster"
+      href="${detailsURL}"
+      aria-label="View report ${escapeHTML(report.title)}">
 
-        <img src="${safeImage(image)}"
-             alt="${escapeHTML(report.title)}"
-             loading="lazy">
+    <img src="${safeImage(image)}"
+         alt="${escapeHTML(report.title)}"
+         loading="lazy">
 
-        <div class="poster-content">
-          <span class="poster-category">${escapeHTML(report.category)}</span>
+    <div class="poster-content">
+     <span class="poster-category">${escapeHTML(report.category)}</span>
+     <h3>${escapeHTML(report.title)}</h3>
+     <p>${escapeHTML(report.location)} · ${formattedDate(report.observation_date)}</p>
 
-          <h3>${escapeHTML(report.title)}</h3>
-
-          <p>${escapeHTML(report.location)} · ${formattedDate(report.observation_date)}</p>
-
-          <div class="poster-bottom">
-            <span>APPROVED · NOT AUTOMATICALLY VERIFIED</span>
-            <span class="arrow">↗</span>
-          </div>
-        </div>
-      </a>
-    `;
-  }).join("");
+     <div class="poster-bottom">
+      <span>APPROVED · NOT AUTOMATICALLY VERIFIED</span>
+      <span class="arrow">↗</span>
+     </div>
+    </div>
+   </a>
+  `;
+ }).join("");
 }
 
-/* =====================================
-   FEATURED TOPIC MODAL
-===================================== */
-
-function openFeaturedModal(item){
-  document.getElementById("modalImage").src =
-    safeImage(item.image);
-
-  document.getElementById("modalImage").alt = item.title;
-  document.getElementById("modalCategory").textContent = item.category;
-  document.getElementById("modalTitle").textContent = item.title;
-  document.getElementById("modalDescription").textContent = item.description;
-
-  const info = document.getElementById("modalInfo");
-  info.replaceChildren();
-
-  ["VYRO FEATURED TOPIC","Educational content","Not a verified public report"].forEach(value=>{
-    const span = document.createElement("span");
-    span.textContent = value;
-    info.appendChild(span);
-  });
-
-  document.getElementById("detailModal").classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-
-function closeModal(){
-  document.getElementById("detailModal").classList.remove("open");
-  document.body.style.overflow = "";
-}
-
-/* =====================================
+/* ======================================
    CATEGORY FILTER
-===================================== */
+====================================== */
 
 document.getElementById("categoryList").addEventListener("click",event=>{
-  const button = event.target.closest("[data-category]");
-  if(!button) return;
+ const button = event.target.closest("[data-category]");
+ if(!button) return;
 
-  document.querySelectorAll(".category-btn").forEach(item=>{
-    item.classList.remove("active");
-  });
+ document.querySelectorAll(".category-btn").forEach(item=>{
+  item.classList.remove("active");
+ });
 
-  button.classList.add("active");
-  selectedCategory = button.dataset.category;
-
-  renderReports();
+ button.classList.add("active");
+ selectedCategory = button.dataset.category;
+ renderReports();
 });
 
-/* =====================================
+/* ======================================
    SEARCH
-===================================== */
+====================================== */
 
 function applySearch(){
-  searchTerm = document.getElementById("searchInput")
-    .value.trim().toLowerCase();
+ searchTerm = document.getElementById("searchInput")
+  .value.trim().toLowerCase();
 
-  renderReports();
+ renderReports();
 
-  document.getElementById("reports").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+ document.getElementById("reports").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
 }
 
 document.getElementById("searchButton")
-  .addEventListener("click",applySearch);
+ .addEventListener("click",applySearch);
 
 document.getElementById("searchInput")
-  .addEventListener("keydown",event=>{
-    if(event.key === "Enter") applySearch();
-  });
+ .addEventListener("keydown",event=>{
+  if(event.key==="Enter") applySearch();
+ });
 
 document.getElementById("searchInput")
-  .addEventListener("input",event=>{
-    if(!event.target.value.trim()){
-      searchTerm = "";
-      renderReports();
-    }
-  });
+ .addEventListener("input",event=>{
+  if(!event.target.value.trim()){
+   searchTerm="";
+   renderReports();
+  }
+ });
 
-/* =====================================
+/* ======================================
    LOAD APPROVED REPORTS
-===================================== */
+====================================== */
 
 async function loadReports(){
-  const status = document.getElementById("connectionStatus");
-  const subtitle = document.getElementById("reportSubtitle");
+ const requestNumber = ++loadRequest;
+ const status = document.getElementById("connectionStatus");
+ const subtitle = document.getElementById("reportSubtitle");
 
-  if(!db){
-    status.textContent = "DATABASE CLIENT UNAVAILABLE";
-    subtitle.textContent = "Unable to connect to the public report database.";
-    reports = [];
-    renderReports();
-    return;
-  }
+ if(!db){
+  status.textContent="DATABASE CLIENT UNAVAILABLE";
+  subtitle.textContent="Database library could not be loaded.";
+  reports=[];
+  renderReports();
+  return;
+ }
 
-  status.textContent = "CONNECTING TO DATABASE...";
+ status.textContent="CONNECTING TO DATABASE...";
 
-  try{
-    const {data,error} = await db
-      .from("reports")
-      .select("*")
-      .eq("status","approved")
-      .order("created_at",{ascending:false});
+ try{
+  const {data,error} = await db
+   .from("reports")
+   .select("id,title,category,location,observation_date,description,created_at")
+   .eq("status","approved")
+   .order("created_at",{ascending:false});
 
-    if(error) throw error;
+  if(error) throw error;
 
-    reports = (data || []).map(item=>({
-      ...item,
-      image:
-        featuredTopics.find(topic=>topic.category === item.category)?.image ||
-        featuredTopics[0].image
-    }));
+  if(requestNumber !== loadRequest) return;
 
-    status.textContent = "DATABASE CONNECTED";
+  reports=data || [];
 
-    subtitle.textContent = reports.length
-      ? "Approved public submissions · Approval does not guarantee truth"
-      : "No approved public reports have been submitted yet.";
+  status.textContent="DATABASE CONNECTED";
 
-    renderReports();
+  subtitle.textContent=reports.length
+   ? "Approved public submissions · Approval does not guarantee truth"
+   : "No approved public reports have been submitted yet.";
 
-  }catch(error){
-    console.error("VYRO LOAD ERROR:",error);
+  renderReports();
 
-    status.textContent = "DATABASE CONNECTION ERROR";
-    subtitle.textContent = "Unable to load public reports. Please try again later.";
+ }catch(error){
+  if(requestNumber !== loadRequest) return;
 
-    reports = [];
-    renderReports();
-  }
+  console.error("VYRO LOAD ERROR:",error);
+  status.textContent="DATABASE CONNECTION ERROR";
+  subtitle.textContent="Unable to load public reports. Please try again later.";
+  reports=[];
+  renderReports();
+ }
 }
 
-/* =====================================
-   REALTIME UPDATES
-===================================== */
+/* ======================================
+   REALTIME DATABASE UPDATES
+====================================== */
 
 function connectRealtime(){
-  if(!db) return;
+ if(!db) return;
 
-  if(realtimeChannel){
-    db.removeChannel(realtimeChannel);
-  }
+ if(realtimeChannel){
+  db.removeChannel(realtimeChannel);
+ }
 
-  realtimeChannel = db
-    .channel("vyro-public-reports")
-    .on(
-      "postgres_changes",
-      {
-        event:"*",
-        schema:"public",
-        table:"reports"
-      },
-      ()=>{
-        loadReports();
-      }
-    )
-    .subscribe(status=>{
-      if(status === "SUBSCRIBED"){
-        document.getElementById("connectionStatus").textContent =
-          "LIVE DATABASE CONNECTED";
-      }
+ realtimeChannel=db
+  .channel("vyro-public-reports")
+  .on(
+   "postgres_changes",
+   {
+    event:"*",
+    schema:"public",
+    table:"reports"
+   },
+   ()=>{
+    loadReports();
+   }
+  )
+  .subscribe(status=>{
+   const connection=document.getElementById("connectionStatus");
 
-      if(status === "CHANNEL_ERROR"){
-        document.getElementById("connectionStatus").textContent =
-          "DATABASE REALTIME UNAVAILABLE";
-      }
-    });
+   if(status==="SUBSCRIBED"){
+    connection.textContent="LIVE DATABASE CONNECTED";
+   }
+
+   if(status==="CHANNEL_ERROR" || status==="TIMED_OUT"){
+    connection.textContent="DATABASE REALTIME UNAVAILABLE";
+   }
+  });
 }
 
-/* =====================================
-   SUBMIT PUBLIC REPORT
-===================================== */
+/* ======================================
+   REPORT SUBMISSION
+====================================== */
 
 document.getElementById("reportForm").addEventListener("submit",async function(event){
-  event.preventDefault();
+ event.preventDefault();
 
-  const button = document.getElementById("submitButton");
-  const message = document.getElementById("formMessage");
+ const button=document.getElementById("submitButton");
+ const message=document.getElementById("formMessage");
 
-  if(button.disabled) return;
+ if(button.disabled) return;
 
-  const title = document.getElementById("title").value.trim();
-  const category = document.getElementById("category").value;
-  const location = document.getElementById("location").value.trim();
-  const observationDate = document.getElementById("observationDate").value;
-  const description = document.getElementById("description").value.trim();
-  const sourceUrl = document.getElementById("sourceUrl").value.trim();
+ const title=document.getElementById("title").value.trim();
+ const category=document.getElementById("category").value;
+ const location=document.getElementById("location").value.trim();
+ const observationDate=document.getElementById("observationDate").value;
+ const description=document.getElementById("description").value.trim();
+ const sourceUrl=document.getElementById("sourceUrl").value.trim();
 
-  message.className = "form-message";
-  message.textContent = "";
+ message.className="form-message";
+ message.textContent="";
 
-  if(
-    title.length < 3 ||
-    title.length > 80 ||
-    !category ||
-    location.length < 1 ||
-    location.length > 80 ||
-    !observationDate ||
-    description.length < 10 ||
-    description.length > 1000
-  ){
-    message.className = "form-message error";
-    message.textContent = "Please check all required fields and try again.";
-    return;
-  }
+ if(
+  title.length<3 || title.length>80 ||
+  !category ||
+  location.length<1 || location.length>80 ||
+  !observationDate ||
+  description.length<10 || description.length>1000
+ ){
+  message.className="form-message error";
+  message.textContent="Please check all required fields and try again.";
+  return;
+ }
 
-  if(observationDate > new Date().toISOString().slice(0,10)){
-    message.className = "form-message error";
-    message.textContent = "Observation date cannot be in the future.";
-    return;
-  }
+ const selectedDate=new Date(observationDate+"T00:00:00");
+ const today=new Date();
+ today.setHours(0,0,0,0);
 
-  if(sourceUrl){
-    try{
-      const parsed = new URL(sourceUrl);
+ if(Number.isNaN(selectedDate.getTime()) || selectedDate>today){
+  message.className="form-message error";
+  message.textContent="Please enter a valid observation date that is not in the future.";
+  return;
+ }
 
-      if(!["https:","http:"].includes(parsed.protocol)){
-        throw new Error("Invalid URL");
-      }
-    }catch(error){
-      message.className = "form-message error";
-      message.textContent = "Please enter a valid public source URL.";
-      return;
-    }
-  }
-
-  if(!db){
-    message.className = "form-message error";
-    message.textContent = "Database connection is unavailable. Please refresh.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Submitting...";
-  message.textContent = "Connecting to VYRO database...";
-
-  // Database default sets status to pending.
-  // Do not send a client-controlled status.
-  // Do not chain .select() after insert.
-
-  const payload = {
-    title,
-    category,
-    location,
-    observation_date:observationDate,
-    description,
-    source_url:sourceUrl || null
-  };
-
+ if(sourceUrl){
   try{
-    const {error} = await db
-      .from("reports")
-      .insert([payload]);
-
-    if(error){
-      console.error("VYRO SUBMISSION ERROR:",error);
-
-      const details = [
-        error.message,
-        error.code ? "Code: " + error.code : "",
-        error.details ? "Details: " + error.details : "",
-        error.hint ? "Hint: " + error.hint : ""
-      ].filter(Boolean).join(" | ");
-
-      message.className = "form-message error";
-      message.textContent = "Database rejected the submission: " + details;
-
-      showToast("Report submission failed.");
-      return;
-    }
-
-    message.className = "form-message success";
-    message.textContent =
-      "Success! Your report has been submitted and is awaiting moderator review.";
-
-    document.getElementById("reportForm").reset();
-    showToast("VYRO report submitted successfully.");
-
+   const parsed=new URL(sourceUrl);
+   if(!["https:","http:"].includes(parsed.protocol)){
+    throw new Error("Invalid URL");
+   }
   }catch(error){
-    console.error("VYRO NETWORK ERROR:",error);
-
-    message.className = "form-message error";
-    message.textContent =
-      "Connection error: " + (error.message || "Unable to contact the database.");
-
-    showToast("Database connection error.");
-
-  }finally{
-    button.disabled = false;
-    button.textContent = "Submit for Review →";
+   message.className="form-message error";
+   message.textContent="Please enter a valid public source URL.";
+   return;
   }
+ }
+
+ if(!db){
+  message.className="form-message error";
+  message.textContent="Database connection is unavailable. Please refresh.";
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Submitting...";
+ message.textContent="Connecting to VYRO database...";
+
+ const payload={
+  title,
+  category,
+  location,
+  observation_date:observationDate,
+  description,
+  source_url:sourceUrl || null
+ };
+
+ try{
+  const {error}=await db
+   .from("reports")
+   .insert([payload]);
+
+  if(error) throw error;
+
+  message.className="form-message success";
+  message.textContent=
+   "Success! Your report has been submitted and is awaiting moderator review.";
+
+  document.getElementById("reportForm").reset();
+  showToast("VYRO report submitted successfully.");
+
+ }catch(error){
+  console.error("VYRO SUBMISSION ERROR:",error);
+
+  const details=[
+   error.message,
+   error.code ? "Code: "+error.code : "",
+   error.details ? "Details: "+error.details : "",
+   error.hint ? "Hint: "+error.hint : ""
+  ].filter(Boolean).join(" | ");
+
+  message.className="form-message error";
+  message.textContent="Submission failed: "+details;
+  showToast("Report submission failed.");
+
+ }finally{
+  button.disabled=false;
+  button.textContent="Submit for Review →";
+ }
 });
 
-/* =====================================
+/* ======================================
    NAVIGATION
-===================================== */
+====================================== */
 
 window.addEventListener("scroll",()=>{
-  document.getElementById("navbar")
-    .classList.toggle("scrolled",window.scrollY > 40);
+ document.getElementById("navbar")
+  .classList.toggle("scrolled",window.scrollY>40);
 });
 
 document.getElementById("menuBtn").addEventListener("click",()=>{
-  document.getElementById("navLinks").classList.toggle("show");
+ document.getElementById("navLinks").classList.toggle("show");
 });
 
 document.querySelectorAll("#navLinks a").forEach(link=>{
-  link.addEventListener("click",()=>{
-    document.getElementById("navLinks").classList.remove("show");
-  });
+ link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("show");
+ });
 });
 
-/* =====================================
-   MODAL EVENTS
-===================================== */
-
-document.getElementById("modalClose").addEventListener("click",closeModal);
-
-document.getElementById("detailModal").addEventListener("click",event=>{
-  if(event.target.id === "detailModal") closeModal();
-});
-
-document.addEventListener("keydown",event=>{
-  if(event.key === "Escape") closeModal();
-});
-
-/* =====================================
+/* ======================================
    INITIALISE
-===================================== */
+====================================== */
+
+document.getElementById("year").textContent=new Date().getFullYear();
 
 renderFeatured();
 loadReports();
 connectRealtime();
-
 </script>
+
 </body>
 </html>
