@@ -5,16 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>VYRO — Discover What's Next</title>
-  <meta name="description" content="Explore artificial intelligence, discover useful AI tools and understand the technology shaping tomorrow with VYRO.">
+  <title>VYRO — Explore What's Next</title>
+
+  <meta name="description" content="Explore artificial intelligence, science, travel, careers, world news, education, gaming, digital tools and discoveries with VYRO.">
+
   <meta name="theme-color" content="#080808">
-  <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://gamingsss-hub.github.io/the-internet-hub/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
@@ -24,28 +25,29 @@
   <!-- HEADER -->
   <header class="header" id="header">
 
-    <a href="index.html" class="brand" aria-label="VYRO Home">
-      <span class="brand-symbol">V</span>
-      <span>VYRO<span class="brand-dot">.</span></span>
+    <a href="index.html" class="logo">
+      <span class="logo-mark">V</span>
+      <span class="logo-name">VYRO<span>.</span></span>
     </a>
 
-    <nav class="navigation" id="navigation">
-      <a href="index.html" class="nav-link active">Home</a>
-      <a href="ai.html" class="nav-link">AI Discovery</a>
-      <a href="#featured" class="nav-link">Featured</a>
+    <nav class="nav" id="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="#explore">Explore</a>
+      <a href="discovery.html">Discover</a>
+      <a href="#about">About</a>
     </nav>
 
     <div class="header-actions">
-      <button class="search-button" id="searchButton" aria-label="Search VYRO">
+      <button class="search-toggle" id="searchToggle" aria-label="Open search">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
-          <path d="m16 16 5 5"></path>
+          <path d="m16 16 4 4"></path>
         </svg>
       </button>
 
-      <a href="ai.html" class="header-cta">Explore AI <span>↗</span></a>
+      <a href="#explore" class="header-cta">Explore VYRO <span>↗</span></a>
 
-      <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
         <span></span>
         <span></span>
       </button>
@@ -53,25 +55,23 @@
 
   </header>
 
-  <!-- SEARCH PANEL -->
-  <div class="search-panel" id="searchPanel" hidden>
-    <div class="search-box">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"></circle>
-        <path d="m16 16 5 5"></path>
-      </svg>
 
+  <!-- SEARCH PANEL -->
+  <div class="search-panel" id="searchPanel">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
       <input
         type="search"
         id="siteSearch"
-        placeholder="Search VYRO..."
-        aria-label="Search VYRO"
+        placeholder="Search AI, science, travel, tools..."
+        autocomplete="off"
       >
-
       <button id="closeSearch" aria-label="Close search">✕</button>
     </div>
-    <p class="search-hint">Explore AI tools and discoveries.</p>
+    <p class="search-hint">Search across VYRO's categories</p>
+    <div class="search-results" id="searchResults"></div>
   </div>
+
 
   <main>
 
@@ -79,179 +79,301 @@
     <section class="hero">
 
       <div class="hero-background"></div>
+      <div class="hero-overlay"></div>
 
       <div class="hero-content">
 
-        <div class="eyebrow">
+        <div class="hero-label">
           <span class="live-dot"></span>
-          YOUR DISCOVERY STARTS HERE
+          THE WORLD IS YOURS TO EXPLORE
         </div>
 
         <h1>
-          The world is changing.<br>
-          <span>Discover what's next.</span>
+          Everything<br>
+          worth <span>discovering.</span>
         </h1>
 
-        <p class="hero-description">
-          Explore artificial intelligence, discover powerful tools
-          and understand the ideas shaping our future.
+        <p>
+          Explore ideas, technology, science, destinations and
+          opportunities. One platform. Endless possibilities.
         </p>
 
-        <div class="hero-actions">
-          <a href="ai.html" class="primary-button">
-            <span class="play-icon">▶</span>
-            Explore AI Discovery
+        <div class="hero-buttons">
+          <a href="#explore" class="primary-button">
+            Explore VYRO <span>↗</span>
           </a>
 
-          <a href="#featured" class="secondary-button">
-            Discover VYRO <span>↓</span>
+          <a href="discovery.html" class="secondary-button">
+            Discover something new
           </a>
         </div>
 
-        <div class="hero-meta">
-          <span>01 — EXPLORE</span>
-          <span class="meta-line"></span>
-          <span>THINK BEYOND</span>
+        <div class="hero-bottom">
+          <span>01 / EXPLORE THE UNIVERSE</span>
+          <span>SCROLL TO DISCOVER ↓</span>
         </div>
 
       </div>
-
-      <div class="hero-bottom">
-        <span>VYRO ORIGINAL DISCOVERY</span>
-        <span>SCROLL TO EXPLORE ↓</span>
-      </div>
-
     </section>
 
-    <!-- FEATURED -->
-    <section class="section featured-section" id="featured">
+
+    <!-- CATEGORY INTRO -->
+    <section class="explore-section" id="explore">
 
       <div class="section-heading">
         <div>
-          <div class="section-label">START EXPLORING</div>
-          <h2>Discover <span>VYRO.</span></h2>
-          <p>Explore what's currently available on the platform.</p>
+          <span class="eyebrow">THE VYRO UNIVERSE</span>
+          <h2>Explore your world.</h2>
+          <p>
+            Different interests. Different possibilities.
+            Everything starts here.
+          </p>
         </div>
 
-        <a href="ai.html" class="text-link">
-          Explore AI Hub <span>↗</span>
-        </a>
+        <span class="section-count">10 CATEGORIES</span>
       </div>
 
-      <div class="featured-grid">
 
-        <!-- AI DISCOVERY -->
-        <a href="ai.html" class="feature-card ai-feature">
+      <!-- CATEGORY GRID -->
+      <div class="category-grid">
 
-          <div class="feature-image ai-image">
-            <div class="image-glow"></div>
-
-            <div class="ai-orbit">
-              <span class="orbit-center">AI</span>
-              <span class="orbit-node node-one">✦</span>
-              <span class="orbit-node node-two">✧</span>
-              <span class="orbit-node node-three">⌘</span>
-            </div>
-
-            <span class="feature-number">01</span>
+        <!-- AI -->
+        <a href="ai.html" class="category-card ai-card">
+          <div class="card-visual visual-ai">
+            <span class="visual-symbol">AI</span>
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit-core">✦</div>
           </div>
-
-          <div class="feature-info">
-            <div class="feature-category">TECHNOLOGY · AI</div>
-            <h3>AI Discovery</h3>
-            <p>Discover artificial intelligence tools and explore what they can do.</p>
-            <span class="card-link">Explore collection ↗</span>
+          <div class="card-info">
+            <span class="card-number">01 / TECHNOLOGY</span>
+            <h3>Artificial Intelligence</h3>
+            <p>Explore AI tools, platforms and the future of intelligence.</p>
+            <span class="card-link">Explore AI <b>↗</b></span>
           </div>
-
         </a>
 
-        <!-- CHATGPT -->
-        <a href="chatgpt.html" class="feature-card chatgpt-feature">
 
-          <div class="feature-image chatgpt-image">
+        <!-- SCIENCE -->
+        <a href="science.html" class="category-card science-card">
+          <div class="card-visual visual-science">
+            <span class="visual-symbol">✧</span>
+            <div class="science-planet"></div>
+            <div class="science-ring"></div>
+            <span class="science-star star-one">✦</span>
+            <span class="science-star star-two">✧</span>
+          </div>
+          <div class="card-info">
+            <span class="card-number">02 / KNOWLEDGE</span>
+            <h3>Science & Space</h3>
+            <p>Discover the universe, discoveries and scientific ideas.</p>
+            <span class="card-link">Explore Science <b>↗</b></span>
+          </div>
+        </a>
 
-            <div class="chatgpt-logo">
-              <img
-                src="https://cdn.simpleicons.org/openai/FFFFFF"
-                alt="OpenAI logo"
-                loading="lazy"
-                width="65"
-                height="65"
-              >
+
+        <!-- TRAVEL -->
+        <a href="travel.html" class="category-card travel-card">
+          <div class="card-visual visual-travel">
+            <span class="visual-symbol">⌖</span>
+            <div class="travel-sun"></div>
+            <div class="travel-mountain mountain-one"></div>
+            <div class="travel-mountain mountain-two"></div>
+          </div>
+          <div class="card-info">
+            <span class="card-number">03 / DESTINATIONS</span>
+            <h3>Travel & Places</h3>
+            <p>Find destinations, experiences and places worth exploring.</p>
+            <span class="card-link">Explore Travel <b>↗</b></span>
+          </div>
+        </a>
+
+
+        <!-- CAREERS -->
+        <a href="careers.html" class="category-card careers-card">
+          <div class="card-visual visual-careers">
+            <span class="visual-symbol">↗</span>
+            <div class="career-line"></div>
+            <div class="career-bar bar-one"></div>
+            <div class="career-bar bar-two"></div>
+            <div class="career-bar bar-three"></div>
+          </div>
+          <div class="card-info">
+            <span class="card-number">04 / OPPORTUNITY</span>
+            <h3>Careers & Future</h3>
+            <p>Explore skills, career paths and emerging opportunities.</p>
+            <span class="card-link">Explore Careers <b>↗</b></span>
+          </div>
+        </a>
+
+
+        <!-- WORLD -->
+        <a href="world.html" class="category-card world-card">
+          <div class="card-visual visual-world">
+            <span class="visual-symbol">◎</span>
+            <div class="world-globe">
+              <div class="globe-line"></div>
+              <div class="globe-line globe-line-two"></div>
             </div>
-
-            <span class="feature-number">02</span>
           </div>
-
-          <div class="feature-info">
-            <div class="feature-category">AI TOOL · OPENAI</div>
-            <h3>ChatGPT</h3>
-            <p>Explore the AI assistant, its capabilities and practical uses.</p>
-            <span class="card-link">View tool profile ↗</span>
+          <div class="card-info">
+            <span class="card-number">05 / GLOBAL</span>
+            <h3>World & Reality</h3>
+            <p>Understand global events, people and the changing world.</p>
+            <span class="card-link">Explore World <b>↗</b></span>
           </div>
+        </a>
 
+
+        <!-- EDUCATION -->
+        <a href="education.html" class="category-card education-card">
+          <div class="card-visual visual-education">
+            <span class="visual-symbol">✎</span>
+            <div class="education-book">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <div class="card-info">
+            <span class="card-number">06 / LEARNING</span>
+            <h3>Education & Learning</h3>
+            <p>Learn concepts, develop skills and expand your knowledge.</p>
+            <span class="card-link">Start Learning <b>↗</b></span>
+          </div>
+        </a>
+
+
+        <!-- GAMING -->
+        <a href="gaming.html" class="category-card gaming-card">
+          <div class="card-visual visual-gaming">
+            <span class="visual-symbol">⌘</span>
+            <div class="game-controller">
+              <span class="controller-cross">✚</span>
+              <span class="controller-dot">●</span>
+            </div>
+          </div>
+          <div class="card-info">
+            <span class="card-number">07 / ENTERTAINMENT</span>
+            <h3>Gaming & Play</h3>
+            <p>Explore games, gaming culture and interactive experiences.</p>
+            <span class="card-link">Explore Gaming <b>↗</b></span>
+          </div>
+        </a>
+
+
+        <!-- TOOLS -->
+        <a href="tools.html" class="category-card tools-card">
+          <div class="card-visual visual-tools">
+            <span class="visual-symbol">⌘</span>
+            <div class="tool-shape shape-one">✦</div>
+            <div class="tool-shape shape-two">+</div>
+            <div class="tool-shape shape-three">○</div>
+          </div>
+          <div class="card-info">
+            <span class="card-number">08 / PRODUCTIVITY</span>
+            <h3>Digital Tools</h3>
+            <p>Discover useful online tools that make everyday work easier.</p>
+            <span class="card-link">Explore Tools <b>↗</b></span>
+          </div>
+        </a>
+
+
+        <!-- COMPARISONS -->
+        <a href="comparisons.html" class="category-card comparisons-card">
+          <div class="card-visual visual-comparisons">
+            <span class="visual-symbol">⇄</span>
+            <div class="compare-box compare-left">A</div>
+            <div class="compare-box compare-right">B</div>
+            <div class="compare-vs">VS</div>
+          </div>
+          <div class="card-info">
+            <span class="card-number">09 / DECISIONS</span>
+            <h3>Comparisons</h3>
+            <p>Compare products, platforms and ideas before deciding.</p>
+            <span class="card-link">Compare Now <b>↗</b></span>
+          </div>
+        </a>
+
+
+        <!-- DISCOVERY -->
+        <a href="discovery.html" class="category-card discovery-card">
+          <div class="card-visual visual-discovery">
+            <span class="visual-symbol">✧</span>
+            <div class="discovery-glow"></div>
+            <div class="discovery-ring"></div>
+          </div>
+          <div class="card-info">
+            <span class="card-number">10 / CURIOSITY</span>
+            <h3>Daily Discovery</h3>
+            <p>Find interesting ideas, stories and things you never knew.</p>
+            <span class="card-link">Start Discovering <b>↗</b></span>
+          </div>
         </a>
 
       </div>
-
     </section>
 
-    <!-- ABOUT -->
-    <section class="about-section">
 
-      <div class="about-inner">
-        <div class="about-label">THE VYRO IDEA</div>
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+
+      <div class="about-content">
+        <span class="eyebrow">ABOUT VYRO</span>
 
         <h2>
-          Curiosity leads<br>
-          to <span>discovery.</span>
+          Curiosity has<br>
+          <span>no boundaries.</span>
         </h2>
 
         <p>
-          VYRO is a discovery platform built to make technology
-          and useful information easier to explore.
-          One discovery at a time.
+          VYRO brings knowledge, technology, creativity and discovery
+          together in one place. Explore what interests you.
+          Learn something new. See the world differently.
         </p>
 
-        <a href="ai.html" class="text-link">
-          Start exploring <span>↗</span>
+        <a href="discovery.html" class="primary-button">
+          Enter the world of VYRO <span>↗</span>
         </a>
       </div>
 
-      <div class="about-mark" aria-hidden="true">V</div>
+      <div class="about-art">
+        <div class="about-circle circle-one"></div>
+        <div class="about-circle circle-two"></div>
+        <div class="about-circle circle-three"></div>
+        <span class="about-v">V</span>
+      </div>
 
     </section>
 
   </main>
 
+
   <!-- FOOTER -->
   <footer class="footer">
 
-    <div class="footer-main">
+    <div class="footer-top">
 
-      <a href="index.html" class="brand footer-brand">
-        <span class="brand-symbol">V</span>
-        <span>VYRO<span class="brand-dot">.</span></span>
+      <a href="index.html" class="logo footer-logo">
+        <span class="logo-mark">V</span>
+        <span class="logo-name">VYRO<span>.</span></span>
       </a>
 
       <p>Everything worth discovering.</p>
 
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="ai.html">AI Discovery</a>
-        <a href="chatgpt.html">ChatGPT</a>
-      </div>
+      <a href="#header" class="back-top">BACK TO TOP ↑</a>
 
     </div>
 
     <div class="footer-bottom">
       <span>© <span id="currentYear"></span> VYRO. All rights reserved.</span>
-      <span>DISCOVER WHAT'S NEXT.</span>
+      <span>BUILT FOR THE CURIOUS.</span>
     </div>
 
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+
+  <script src="assets/js/main.js"></script>
 
 </body>
 </html>
