@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+
+  <title>Explore AI Tools & Technology | VYRO</title>
+  <meta name="description" content="Explore AI tools for writing, research, image creation, video, coding and productivity. Discover artificial intelligence with VYRO.">
+  <meta name="keywords" content="AI tools, artificial intelligence, AI chatbot, AI image generator, AI video tools, AI coding tools">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:title" content="VYRO AI Discovery Hub">
+  <meta property="og:description" content="Explore the world of artificial intelligence.">
+  <meta property="og:type" content="website">
+
+  <link rel="canonical" href="https://gamingsss-hub.github.io/the-internet-hub/ai.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/ai.css">
+  <script src="assets/js/ai.js" defer></script>
+</head>
+
+<body>
+
+  <!-- PAGE LOADER -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-logo">VYRO<span>.</span></div>
+    <div class="loader-line"></div>
+    <p>PREPARING DISCOVERY</p>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container">
+
+      <a href="index.html" class="brand">
+        VYRO<span>.</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="ai.html" class="active">AI Discovery</a>
+        <a href="science.html">Science</a>
+        <a href="travel.html">Travel</a>
+        <a href="jobs.html">Careers</a>
+        <a href="world.html">World</a>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-button" id="headerSearchBtn" aria-label="Open search">
+          ⌕
+        </button>
+
+        <a href="#ai-directory" class="nav-cta">
+          EXPLORE AI ↗
+        </a>
+
+        <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-window">
+      <button class="search-close" id="searchClose" aria-label="Close search">✕</button>
+      <span class="section-kicker">VYRO GLOBAL SEARCH</span>
+      <h2>What are you looking for?</h2>
+
+      <div class="global-search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="globalSearch"
+          placeholder="Search AI tools, categories, topics..."
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="search-suggestions">
+        <span>POPULAR:</span>
+        <button type="button" data-search="chatbot">Chatbots</button>
+        <button type="button" data-search="image">AI Images</button>
+        <button type="button" data-search="coding">Coding</button>
+        <button type="button" data-search="video">Video</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="ai-hero">
+
+      <div class="hero-background"></div>
+      <div class="hero-grid"></div>
+
+      <div class="hero-content">
+
+        <div class="hero-label">
+          <span class="live-dot"></span>
+          THE ARTIFICIAL INTELLIGENCE UNIVERSE
+        </div>
+
+        <h1>
+          EXPLORE THE<br>
+          WORLD OF <span>AI.</span>
+        </h1>
+
+        <p>
+          Discover powerful AI tools, explore emerging technology,
+          compare digital solutions and understand the future of intelligence.
+        </p>
+
+        <div class="hero-search">
+          <span>⌕</span>
+          <input
+            type="search"
+            id="heroSearch"
+            placeholder="What do you want AI to help you with?"
+            autocomplete="off"
+          >
+          <button type="button" id="heroSearchButton">DISCOVER ↗</button>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#ai-directory" class="primary-button">EXPLORE AI TOOLS ↗</a>
+          <a href="#learn-ai" class="secondary-button">LEARN ABOUT AI</a>
+        </div>
+
+        <div class="hero-meta">
+          <span>AI DISCOVERY</span>
+          <span>•</span>
+          <span>TOOLS & TECHNOLOGY</span>
+          <span>•</span>
+          <span>GLOBAL DIRECTORY</span>
+        </div>
+
+      </div>
+
+      <div class="hero-side-label">DISCOVER / INNOVATE / UNDERSTAND</div>
+
+    </section>
+
+    <!-- INTRO STRIP -->
+    <section class="intro-strip container">
+      <div>
+        <span class="section-kicker">WELCOME TO VYRO AI</span>
+        <h2>One universe. Endless possibilities.</h2>
+      </div>
+
+      <p>
+        From everyday AI assistants to advanced creative technology,
+        discover digital tools and learn how they work.
+      </p>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section container" id="categories">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">01 / EXPLORE BY CATEGORY</span>
+          <h2>Find Your AI Universe</h2>
+          <p>Explore tools based on what you want to accomplish.</p>
+        </div>
+        <span class="heading-decoration">AI / 001</span>
+      </div>
+
+      <div class="category-grid">
+
+        <a href="#ai-directory" class="category-card" data-category="chatbot" data-search="chatbot assistant conversation">
+          <div class="category-icon">◉</div>
+          <h3>AI Chatbots</h3>
+          <p>Conversations, ideas and AI assistance.</p>
+          <span>EXPLORE ↗</span>
+        </a>
+
+        <a href="#ai-directory" class="category-card" data-category="image" data-search="image art design photo generator">
+          <div class="category-icon">✧</div>
+          <h3>AI Image Tools</h3>
+          <p>Explore AI-powered image creation and editing.</p>
+          <span>EXPLORE ↗</span>
+        </a>
+
+        <a href="#ai-directory" class="category-card" data-category="video" data-search="video animation editing">
+          <div class="category-icon">▷</div>
+          <h3>AI Video Tools</h3>
+          <p>Video generation and creative workflows.</p>
+          <span>EXPLORE ↗</span>
+        </a>
+
+        <a href="#ai-directory" class="category-card" data-category="coding" data-search="coding programming developer software">
+          <div class="category-icon">⌘</div>
+          <h3>AI Coding</h3>
+          <p>Explore coding and developer assistants.</p>
+          <span>EXPLORE ↗</span>
+        </a>
+
+        <a href="#ai-directory" class="category-card" data-category="writing" data-search="writing content grammar text">
+          <div class="category-icon">Aa</div>
+          <h3>AI Writing</h3>
+          <p>Writing, editing and content assistance.</p>
+          <span>EXPLORE ↗</span>
+        </a>
+
+        <a href="#ai-directory" class="category-card" data-category="audio" data-search="audio voice music speech">
+          <div class="category-icon">♫</div>
+          <h3>AI Audio</h3>
+          <p>Voice, speech and audio technology.</p>
+          <span>EXPLORE ↗</span>
+        </a>
+
+        <a href="#ai-directory" class="category-card" data-category="research" data-search="research search knowledge analysis">
+          <div class="category-icon">⌕</div>
+          <h3>AI Research</h3>
+          <p>Research and information discovery.</p>
+          <span>EXPLORE ↗</span>
+        </a>
+
+        <a href="#ai-directory" class="category-card" data-category="productivity" data-search="productivity planning automation">
+          <div class="category-icon">◈</div>
+          <h3>AI Productivity</h3>
+          <p>Planning, workflows and everyday tasks.</p>
+          <span>EXPLORE ↗</span>
+        </a>
+
+        <a href="#ai-directory" class="category-card" data-category="design" data-search="design presentation graphics">
+          <div class="category-icon">▧</div>
+          <h3>AI Design</h3>
+          <p>Creative design and presentation tools.</p>
+          <span>EXPLORE ↗</span>
+        </a>
+
+        <a href="#ai-directory" class="category-card" data-category="education" data-search="education students learning">
+          <div class="category-icon">⌂</div>
+          <h3>AI for Students</h3>
+          <p>Learning and educational assistance.</p>
+          <span>EXPLORE ↗</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- FEATURED BANNER -->
+    <section class="container">
+      <div class="featured-banner">
+
+        <div class="featured-banner-bg"></div>
+
+        <div class="featured-banner-content">
+          <span class="section-kicker">VYRO SPECIAL / FEATURED DISCOVERY</span>
+          <h2>THE NEXT ERA<br>IS INTELLIGENT.</h2>
+          <p>
+            Artificial intelligence is changing how people create,
+            learn and solve problems. Understand the technology behind it.
+          </p>
+          <a href="#learn-ai" class="primary-button">DISCOVER AI TECHNOLOGY ↗</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AI DIRECTORY -->
+    <section class="section container" id="ai-directory">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">02 / DISCOVER TOOLS</span>
+          <h2>Explore AI Tools</h2>
+          <p>Browse selected AI platforms and their official websites.</p>
+        </div>
+        <span class="heading-decoration">DIRECTORY / 002</span>
+      </div>
+
+      <div class="directory-controls">
+
+        <div class="directory-search">
+          <span>⌕</span>
+          <input type="search" id="toolSearch" placeholder="Search tools or features...">
+        </div>
+
+        <div class="filter-list" id="filterList">
+          <button class="filter-button active" data-filter="all">ALL TOOLS</button>
+          <button class="filter-button" data-filter="chatbot">CHATBOTS</button>
+          <button class="filter-button" data-filter="research">RESEARCH</button>
+          <button class="filter-button" data-filter="design">DESIGN</button>
+          <button class="filter-button" data-filter="coding">CODING</button>
+          <button class="filter-button" data-filter="productivity">PRODUCTIVITY</button>
+        </div>
+
+      </div>
+
+      <div class="tool-grid" id="toolGrid">
+
+        <article class="tool-card" data-category="chatbot" data-search="chatgpt chatbot writing research assistant">
+          <div class="tool-card-top">
+            <div class="tool-logo logo-chatgpt">C</div>
+            <span class="tool-label">AI ASSISTANT</span>
+          </div>
+          <h3>ChatGPT</h3>
+          <p>Explore an AI assistant for conversations, learning, writing and ideas.</p>
+          <div class="tool-card-footer">
+            <span>Official website</span>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">VISIT ↗</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="chatbot" data-search="gemini google chatbot assistant">
+          <div class="tool-card-top">
+            <div class="tool-logo logo-gemini">G</div>
+            <span class="tool-label">AI ASSISTANT</span>
+          </div>
+          <h3>Google Gemini</h3>
+          <p>Explore Google's AI assistant and its capabilities.</p>
+          <div class="tool-card-footer">
+            <span>Official website</span>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">VISIT ↗</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="chatbot" data-search="claude anthropic writing assistant">
+          <div class="tool-card-top">
+            <div class="tool-logo logo-claude">A</div>
+            <span class="tool-label">AI ASSISTANT</span>
+          </div>
+          <h3>Claude</h3>
+          <p>Explore an AI assistant for writing, analysis and problem-solving.</p>
+          <div class="tool-card-footer">
+            <span>Official website</span>
+            <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">VISIT ↗</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="research" data-search="perplexity research search answers">
+          <div class="tool-card-top">
+            <div class="tool-logo logo-perplexity">P</div>
+            <span class="tool-label">RESEARCH</span>
+          </div>
+          <h3>Perplexity</h3>
+          <p>Explore AI-powered search and research experiences.</p>
+          <div class="tool-card-footer">
+            <span>Official website</span>
+            <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">VISIT ↗</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="design" data-search="canva design graphics presentations">
+          <div class="tool-card-top">
+            <div class="tool-logo logo-canva">C</div>
+            <span class="tool-label">DESIGN</span>
+          </div>
+          <h3>Canva</h3>
+          <p>Explore visual design and AI-powered creative features.</p>
+          <div class="tool-card-footer">
+            <span>Official website</span>
+            <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">VISIT ↗</a>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="coding" data-search="github copilot coding developer programming">
+          <div class="tool-card-top">
+            <div class="tool-logo logo-copilot">⌘</div>
+            <span class="tool-label">CODING</span>
+          </div>
+          <h3>GitHub Copilot</h3>
+          <p>Explore AI-assisted software development.</p>
+          <div class="tool-card-footer">
+            <span>Official website</span>
+            <a href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer">VISIT ↗</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>No matching tools found</h3>
+        <p>Try another name or category.</p>
+        <button type="button" id="resetFilters">RESET SEARCH</button>
+      </div>
+
+      <p class="directory-disclaimer">
+        Tool descriptions are introductory summaries. Features, availability and pricing
+        may change; always check the provider's official website.
+      </p>
+
+    </section>
+
+    <!-- COMPARE -->
+    <section class="section container" id="compare-ai">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">03 / MAKE INFORMED CHOICES</span>
+          <h2>Compare AI Platforms</h2>
+          <p>Understand different platforms before choosing a tool.</p>
+        </div>
+      </div>
+
+      <div class="compare-panel">
+        <div class="compare-item">
+          <span class="compare-number">01</span>
+          <div>
+            <h3>Purpose</h3>
+            <p>What task is the platform designed to help with?</p>
+          </div>
+        </div>
+
+        <div class="compare-item">
+          <span class="compare-number">02</span>
+          <div>
+            <h3>Capabilities</h3>
+            <p>Which features and workflows does it support?</p>
+          </div>
+        </div>
+
+        <div class="compare-item">
+          <span class="compare-number">03</span>
+          <div>
+            <h3>Access & Pricing</h3>
+            <p>Check free access, paid plans and usage limits.</p>
+          </div>
+        </div>
+
+        <div class="compare-item">
+          <span class="compare-number">04</span>
+          <div>
+            <h3>Privacy</h3>
+            <p>Review the provider's data and privacy policies.</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="comparisons.html" class="text-link">OPEN VYRO COMPARISON HUB ↗</a>
+
+    </section>
+
+    <!-- LEARN AI -->
+    <section class="section container" id="learn-ai">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">04 / UNDERSTAND THE TECHNOLOGY</span>
+          <h2>Learn About Artificial Intelligence</h2>
+          <p>Start with the fundamentals and explore more complex ideas.</p>
+        </div>
+      </div>
+
+      <div class="learning-grid">
+
+        <a href="#ai-basics" class="learning-card">
+          <div class="learning-image image-basics">
+            <span>01</span>
+          </div>
+          <div class="learning-info">
+            <span>THE BASICS</span>
+            <h3>What is Artificial Intelligence?</h3>
+            <p>Understand what AI means and where it is used.</p>
+            <b>READ GUIDE ↗</b>
+          </div>
+        </a>
+
+        <a href="#machine-learning" class="learning-card">
+          <div class="learning-image image-machine">
+            <span>02</span>
+          </div>
+          <div class="learning-info">
+            <span>TECHNOLOGY</span>
+            <h3>Machine Learning Explained</h3>
+            <p>Explore how computers learn patterns from data.</p>
+            <b>READ GUIDE ↗</b>
+          </div>
+        </a>
+
+        <a href="#neural-networks" class="learning-card">
+          <div class="learning-image image-neural">
+            <span>03</span>
+          </div>
+          <div class="learning-info">
+            <span>DEEP LEARNING</span>
+            <h3>Neural Networks</h3>
+            <p>Discover the systems behind many modern AI models.</p>
+            <b>READ GUIDE ↗</b>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="learning-details">
+
+        <article id="ai-basics">
+          <span class="section-kicker">AI FUNDAMENTALS</span>
+          <h3>What is Artificial Intelligence?</h3>
+          <p>
+            Artificial Intelligence is a field of computing focused on building
+            systems that perform tasks such as recognizing patterns, processing
+            language, making predictions and generating content.
+          </p>
+        </article>
+
+        <article id="machine-learning">
+          <span class="section-kicker">MACHINE LEARNING</span>
+          <h3>How does Machine Learning work?</h3>
+          <p>
+            Machine Learning uses data and algorithms to identify patterns
+            and improve performance on particular tasks.
+          </p>
+        </article>
+
+        <article id="neural-networks">
+          <span class="section-kicker">NEURAL NETWORKS</span>
+          <h3>What are Neural Networks?</h3>
+          <p>
+            Neural networks are computational models made of connected
+            processing units. They can learn complex patterns from examples.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- RESPONSIBLE AI -->
+    <section class="container">
+      <div class="responsible-banner">
+        <div>
+          <span class="section-kicker">THINK BEYOND THE TECHNOLOGY</span>
+          <h2>Powerful technology.<br>Responsible discovery.</h2>
+          <p>
+            Learn about privacy, limitations, accuracy and responsible
+            use when exploring AI platforms.
+          </p>
+        </div>
+        <a href="science.html" class="secondary-button">EXPLORE MORE ↗</a>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER PLACEHOLDER -->
+    <section class="container newsletter">
+      <span class="section-kicker">STAY CURIOUS</span>
+      <h2>Discover What's Next.</h2>
+      <p>
+        Explore new tools, emerging technology and interesting AI discoveries.
+      </p>
+      <a href="explore.html" class="primary-button">EXPLORE VYRO ↗</a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <a href="index.html" class="brand">VYRO<span>.</span></a>
+        <p>
+          Everything worth discovering.
+          Explore technology, knowledge and possibilities.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>DISCOVER</h4>
+        <a href="ai.html">AI Discovery</a>
+        <a href="science.html">Science</a>
+        <a href="world.html">World Explorer</a>
+        <a href="gaming.html">Gaming</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>EXPLORE</h4>
+        <a href="travel.html">Travel</a>
+        <a href="jobs.html">Careers</a>
+        <a href="education.html">Education</a>
+        <a href="tools.html">Tools</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>INFORMATION</h4>
+        <a href="about.html">About VYRO</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear"></span> VYRO. All rights reserved.</span>
+      <span>DISCOVER. UNDERSTAND. EXPLORE.</span>
+    </div>
+
+  </footer>
+
+</body>
+</html>
