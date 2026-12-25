@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYRO | Admin Control Center</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#08090d;
+  --panel:#11131a;
+  --panel2:#171a23;
+  --line:#282c38;
+  --text:#f5f6fa;
+  --muted:#9299aa;
+  --red:#e50914;
+  --green:#21c982;
+  --yellow:#f5bd4f;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"DM Sans",sans-serif;min-height:100vh
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{
+  height:72px;padding:0 5%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
+  background:#0b0c11;position:sticky;top:0;z-index:10
+}
+.logo{font:800 25px Manrope,sans-serif;letter-spacing:3px}
+.logo span{color:var(--red)}
+.topright{display:flex;align-items:center;gap:16px}
+.status{font-size:11px;color:var(--green);letter-spacing:1px}
+.btn{
+  border:0;border-radius:8px;padding:11px 17px;
+  font-weight:700;color:white;background:var(--red)
+}
+.btn:hover{filter:brightness(1.15)}
+.btn.secondary{background:#252a36}
+.btn.approve{background:#126d4c}
+.btn.reject{background:#75252e}
+.container{width:min(1200px,92%);margin:38px auto}
+.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font:800 clamp(28px,5vw,42px) Manrope;margin:8px 0}
+.sub{color:var(--muted);margin:0 0 28px}
+.login-wrap{
+  width:min(420px,92%);margin:90px auto;background:var(--panel);
+  border:1px solid var(--line);border-radius:18px;padding:30px;
+  box-shadow:0 20px 70px #0008
+}
+.login-wrap h2{font:800 25px Manrope;margin:8px 0}
+.field{margin:18px 0}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+.field input{
+  width:100%;padding:14px;background:#090b11;border:1px solid var(--line);
+  border-radius:9px;color:white;outline:none
+}
+.field input:focus{border-color:var(--red)}
+.full{width:100%;padding:14px}
+.message{font-size:13px;color:var(--yellow);margin-top:14px;line-height:1.5}
+.hidden{display:none!important}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin:28px 0
+}
+.stat{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;padding:20px
+}
+.stat small{color:var(--muted);font-size:11px;letter-spacing:1px}
+.stat strong{display:block;font:800 30px Manrope;margin-top:8px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0}
+.tab{
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--muted);padding:10px 17px;border-radius:8px
+}
+.tab.active{background:var(--red);color:white;border-color:var(--red)}
+.report-list{display:grid;gap:15px}
+.report{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:22px
+}
+.report-head{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.report h3{font:700 19px Manrope;margin:0 0 8px}
+.meta{font-size:12px;color:var(--muted);line-height:1.8}
+.description{color:#d1d5df;line-height:1.7;font-size:14px;margin:16px 0}
+.pill{
+  display:inline-block;padding:6px 10px;border-radius:20px;
+  font-size:10px;font-weight:800;letter-spacing:1px;
+  background:#252a36;color:#d7dbea
+}
+.pill.pending{background:#473719;color:#ffd477}
+.pill.approved{background:#123e30;color:#63e9ae}
+.pill.rejected{background:#48232b;color:#ff9ca6}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.actions button{padding:10px 15px}
+.source{color:#9bbaff;font-size:13px;word-break:break-all}
+.empty{
+  text-align:center;padding:55px 20px;color:var(--muted);
+  border:1px dashed var(--line);border-radius:14px
+}
+.notice{
+  padding:13px 15px;border:1px solid var(--line);
+  border-radius:9px;color:var(--muted);font-size:12px;margin-top:20px
+}
+@media(max-width:650px){
+  .topbar{padding:0 4%;height:64px}
+  .logo{font-size:21px}
+  .status{display:none}
+  .container{margin:25px auto}
+  .stats{gap:8px}
+  .stat{padding:13px}
+  .stat strong{font-size:23px}
+  .stat small{font-size:9px}
+  .report{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">VYR<span>O</span></div>
+  <div class="topright">
+    <span class="status" id="connection">● SECURE CONSOLE</span>
+    <button class="btn secondary hidden" id="logout">Logout</button>
+  </div>
+</header>
+
+<section class="login-wrap" id="loginPanel">
+  <div class="eyebrow">RESTRICTED ACCESS</div>
+  <h2>Admin Login</h2>
+  <p class="sub">VYRO Intelligence Control Center</p>
+
+  <form id="loginForm">
+    <div class="field">
+      <label>ADMIN EMAIL</label>
+      <input id="email" type="email" placeholder="Your admin email" required autocomplete="username">
+    </div>
+    <div class="field">
+      <label>PASSWORD</label>
+      <input id="password" type="password" placeholder="Your password" required autocomplete="current-password">
+    </div>
+    <button class="btn full" id="loginButton" type="submit">Sign In Securely</button>
+  </form>
+  <div class="message" id="loginMessage"></div>
+  <div class="notice">Authorized VYRO administrators only. Access is checked by database security policies.</div>
+</section>
+
+<main class="container hidden" id="dashboard">
+  <div class="eyebrow">VYRO / CONTROL CENTER</div>
+  <h1>Reports Dashboard</h1>
+  <p class="sub">Review public submissions and manage their publication status.</p>
+
+  <div class="stats">
+    <div class="stat"><small>PENDING</small><strong id="pendingCount">0</strong></div>
+    <div class="stat"><small>APPROVED</small><strong id="approvedCount">0</strong></div>
+    <div class="stat"><small>REJECTED</small><strong id="rejectedCount">0</strong></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-filter="pending">Pending</button>
+    <button class="tab" data-filter="approved">Approved</button>
+    <button class="tab" data-filter="rejected">Rejected</button>
+    <button class="tab" data-filter="all">All Reports</button>
+  </div>
+
+  <div class="report-list" id="reportList">
+    <div class="empty">Loading reports...</div>
+  </div>
+
+  <div class="notice">
+    Approval means a moderator has reviewed the submission. It does not automatically establish that every claim is true.
+  </div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://qbwkaueqrilxezhtnddc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Ewu9qRUPRgN2evFCelDaow_sNo4G3g4";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+let allReports = [];
+let currentFilter = "pending";
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function showLogin(message = "") {
+  $("loginPanel").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+  $("logout").classList.add("hidden");
+  $("loginMessage").textContent = message;
+}
+
+function showDashboard() {
+  $("loginPanel").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("logout").classList.remove("hidden");
+  $("connection").textContent = "● DATABASE CONNECTED";
+}
+
+async function loadReports() {
+  $("reportList").innerHTML = '<div class="empty">Loading reports...</div>';
+
+  const { data, error } = await db
+    .from("reports")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    $("reportList").innerHTML =
+      '<div class="empty">Unable to load reports. Check your admin permissions and database policies.</div>';
+    return;
+  }
+
+  allReports = data || [];
+  updateCounts();
+  renderReports();
+}
+
+function updateCounts() {
+  $("pendingCount").textContent =
+    allReports.filter(r => r.status === "pending").length;
+
+  $("approvedCount").textContent =
+    allReports.filter(r => r.status === "approved").length;
+
+  $("rejectedCount").textContent =
+    allReports.filter(r => r.status === "rejected").length;
+}
+
+function renderReports() {
+  const reports = currentFilter === "all"
+    ? allReports
+    : allReports.filter(r => r.status === currentFilter);
+
+  if (!reports.length) {
+    $("reportList").innerHTML =
+      '<div class="empty">No reports in this section.</div>';
+    return;
+  }
+
+  $("reportList").innerHTML = reports.map(r => {
+    const source = safeURL(r.source_url);
+    const date = r.observation_date
+      ? escapeHTML(r.observation_date)
+      : "Not specified";
+
+    return `
+      <article class="report">
+        <div class="report-head">
+          <div>
+            <h3>${escapeHTML(r.title)}</h3>
+            <div class="meta">
+              Category: ${escapeHTML(r.category)}<br>
+              Location: ${escapeHTML(r.location)}<br>
+              Observation date: ${date}<br>
+              Submitted: ${escapeHTML(r.created_at ? new Date(r.created_at).toLocaleString() : "Unknown")}
+            </div>
+          </div>
+          <span class="pill ${escapeHTML(r.status)}">${escapeHTML(r.status.toUpperCase())}</span>
+        </div>
+
+        <div class="description">${escapeHTML(r.description)}</div>
+
+        ${source
+          ? `<a class="source" href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">Open submitted source ↗</a>`
+          : '<div class="meta">No source link provided.</div>'}
+
+        <div class="actions">
+          ${r.status !== "approved"
+            ? `<button class="btn approve" data-action="approve" data-id="${escapeHTML(r.id)}">Approve</button>`
+            : ""}
+          ${r.status !== "rejected"
+            ? `<button class="btn reject" data-action="reject" data-id="${escapeHTML(r.id)}">Reject</button>`
+            : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+async function changeStatus(id, status) {
+  const report = allReports.find(r => r.id === id);
+  if (!report) return;
+
+  const action = status === "approved" ? "approve" : "reject";
+
+  if (!confirm(`Are you sure you want to ${action} this report?`)) return;
+
+  const { error } = await db
+    .from("reports")
+    .update({ status })
+    .eq("id", id);
+
+  if (error) {
+    console.error(error);
+    alert("Update failed: " + error.message);
+    return;
+  }
+
+  await loadReports();
+}
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = $("loginButton");
+  button.disabled = true;
+  button.textContent = "Signing in...";
+  $("loginMessage").textContent = "";
+
+  const { error } = await db.auth.signInWithPassword({
+    email: $("email").value.trim(),
+    password: $("password").value
+  });
+
+  button.disabled = false;
+  button.textContent = "Sign In Securely";
+
+  if (error) {
+    $("loginMessage").textContent = error.message;
+    return;
+  }
+
+  await verifyAdmin();
+});
+
+async function verifyAdmin() {
+  const { data: { user }, error } = await db.auth.getUser();
+
+  if (error || !user) {
+    showLogin("Please sign in with your admin account.");
+    return;
+  }
+
+  // Database RLS is the actual authorization check.
+  const { error: accessError } = await db
+    .from("reports")
+    .select("id")
+    .limit(1);
+
+  if (accessError) {
+    await db.auth.signOut();
+    showLogin("Access denied. This account is not authorized as a VYRO admin.");
+    return;
+  }
+
+  showDashboard();
+  await loadReports();
+}
+
+$("logout").addEventListener("click", async () => {
+  await db.auth.signOut();
+  allReports = [];
+  showLogin("You have been signed out.");
+});
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    currentFilter = tab.dataset.filter;
+    renderReports();
+  });
+});
+
+$("reportList").addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+
+  changeStatus(
+    button.dataset.id,
+    button.dataset.action === "approve" ? "approved" : "rejected"
+  );
+});
+
+(async function init() {
+  const { data: { session } } = await db.auth.getSession();
+
+  if (session) {
+    await verifyAdmin();
+  }
+})();
+</script>
+</body>
+</html>
