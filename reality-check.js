@@ -1,20 +1,19 @@
 
-/* ==========================================
-   VYRO REALITY CHECK
-   Main JavaScript
-========================================== */
+/* =========================================
+   VYRO — REALITY CHECK
+   Daily Updates + Public Reports
+========================================= */
 
-/* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://qbwkaueqrilxezhtnddc.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_Ewu9qRUPRgN2evFCelDaow_sNo4G3g4";
 
-const db = window.supabase.createClient(
+const supabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-/* HELPERS */
+/* ---------- HELPERS ---------- */
+
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -25,24 +24,15 @@ function escapeHTML(value = "") {
   })[char]);
 }
 
-function safeURL(value, allowRelative = false) {
+function safeURL(value) {
   try {
-    const url = new URL(value, window.location.origin);
-
-    if (
-      url.protocol === "https:" ||
-      url.protocol === "http:"
-    ) {
-      if (
-        allowRelative ||
-        url.origin !== window.location.origin
-      ) {
-        return url.href;
-      }
-    }
-  } catch (error) {}
-
-  return "";
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol)
+      ? url.href
+      : "";
+  } catch {
+    return "";
+  }
 }
 
 function formatDate(value) {
@@ -61,256 +51,274 @@ function formatDate(value) {
   });
 }
 
-/* MOBILE NAVIGATION */
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+/* ---------- MOBILE NAVIGATION ---------- */
+
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.querySelector(".nav-links");
 
 if (menuBtn && navLinks) {
   menuBtn.addEventListener("click", () => {
     navLinks.classList.toggle("active");
+
+    menuBtn.setAttribute(
+      "aria-expanded",
+      navLinks.classList.contains("active")
+    );
   });
 
   navLinks.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       navLinks.classList.remove("active");
+      menuBtn.setAttribute("aria-expanded", "false");
     });
   });
 }
 
-/* DAILY DATE */
+/* ---------- DAILY DATE ---------- */
+
 const dailyDate = document.getElementById("dailyDate");
 
 if (dailyDate) {
-  dailyDate.textContent =
-    "DAILY EDITION · " +
-    new Date().toLocaleDateString("en-IN", {
-      day: "numeric",
-      month: "short",
-      year: "numeric"
-    }).toUpperCase();
+  dailyDate.textContent = new Date().toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
 }
 
-/* ==========================================
-   DAILY CONTENT FEED
-========================================== */
+/* ---------- DAILY UPDATES ---------- */
 
 async function loadDailyContent() {
-  const container = document.getElementById("dailyFeed");
+  const feed = document.getElementById("dailyFeed");
   const status = document.getElementById("dailyStatus");
 
-  if (!container) return;
+  if (!feed) return;
+
+  feed.innerHTML = `
+    <article class="loading-card">
+      <div class="loading-image"></div>
+      <p>Loading latest discoveries...</p>
+    </article>
+    <article class="loading-card">
+      <div class="loading-image"></div>
+      <p>Gathering public information...</p>
+    </article>
+    <article class="loading-card">
+      <div class="loading-image"></div>
+      <p>Preparing VYRO updates...</p>
+    </article>
+  `;
 
   try {
     const response = await fetch(
-      "daily-content.json?v=" + Date.now(),
-      { cache: "no-store" }
+      `daily-content.json?v=${Date.now()}`
     );
 
     if (!response.ok) {
-      throw new Error("Daily content is not available yet.");
+      throw new Error("Daily content could not be loaded.");
     }
 
     const data = await response.json();
-    const items = Array.isArray(data.items) ? data.items : [];
 
-    if (!items.length) {
-      throw new Error("No daily discoveries are available yet.");
-    }
+    const items = Array.isArray(data)
+      ? data
+      : Array.isArray(data.items)
+        ? data.items
+        : [];
 
-    container.innerHTML = items.slice(0, 9).map(item => {
-      const title = escapeHTML(item.title || "Untitled discovery");
-      const category = escapeHTML(item.category || "DISCOVERY");
-      const summary = escapeHTML(item.summary || "Explore this public information source.");
-      const date = escapeHTML(formatDate(item.date));
-      const image = safeURL(item.image_url);
+    const uniqueItems = [];
+    const seen = new Set();
+
+    items.forEach(item => {
+      const title = String(item.title || "").trim();
       const source = safeURL(item.source_url);
 
-      return `
-        <article class="daily-card">
-          ${
-            image
-              ? `<img src="${escapeHTML(image)}" alt="${title}" loading="lazy">`
-              : `<div class="loading-image" role="img" aria-label="Image unavailable"></div>`
-          }
+      if (!title || !source) return;
 
-          <div class="daily-card-body">
-            <span class="meta">${category} · ${date}</span>
-            <h3>${title}</h3>
-            <p>${summary}</p>
+      const key = title.toLowerCase();
 
-            ${
-              source
-                ? `<a href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">READ ORIGINAL SOURCE ↗</a>`
-                : `<span class="source-note">Source link unavailable</span>`
-            }
-          </div>
-        </article>
+      if (seen.has(key)) return;
+
+      seen.add(key);
+      uniqueItems.push(item);
+    });
+
+    const stories = uniqueItems.slice(0, 9);
+
+    if (!stories.length) {
+      feed.innerHTML = `
+        <p class="loading-text">
+          No recent updates are available right now.
+          Please check again later.
+        </p>
       `;
-async function loadDailyContent() {
-  const container = document.getElementById("dailyFeed");
-  const status = document.getElementById("dailyStatus");
 
-  if (!container) return;
+      if (status) status.textContent = "No updates available";
+      return;
+    }
 
-  try {
-    const response = await fetch(
-      "daily-content.json?v=" + Date.now(),
-      { cache: "no-store" }
-    );
+    feed.innerHTML = stories.map((item, index) => {
+      const title = escapeHTML(item.title);
+      const category = escapeHTML(item.category || "Discovery");
+      const summary = escapeHTML(
+        item.summary || "Explore this public information update."
+      );
 
-    if (!response.ok) throw new Error("Daily content unavailable.");
-
-    const data = await response.json();
-    const items = Array.isArray(data.items) ? data.items : [];
-
-    if (!items.length) throw new Error("No discoveries available.");
-
-    container.innerHTML = items.slice(0, 9).map((item, index) => {
-      const title = escapeHTML(item.title || "Untitled discovery");
-      const category = escapeHTML(item.category || "DISCOVERY");
-      const summary = escapeHTML(item.summary || "Explore this discovery.");
-      const date = escapeHTML(formatDate(item.date));
+      const date = formatDate(item.date);
       const image = safeURL(item.image_url);
 
+      const imageHTML = image
+        ? `
+          <div class="daily-card-image">
+            <img
+              src="${escapeHTML(image)}"
+              alt=""
+              loading="lazy"
+              onerror="this.style.display='none';"
+            >
+            <div class="daily-image-fallback">
+              <span>VYRO</span>
+              <small>DAILY DISCOVERY</small>
+            </div>
+          </div>
+        `
+        : `
+          <div class="daily-card-image">
+            <div class="daily-image-fallback">
+              <span>VYRO</span>
+              <small>DAILY DISCOVERY</small>
+            </div>
+          </div>
+        `;
+
       return `
         <article class="daily-card">
-          <a class="daily-card-main"
-             href="daily-story.html?story=${index}"
-             aria-label="Read ${title} on VYRO">
-
-            <div class="daily-card-image">
-              <div class="daily-image-fallback">
-                <span>VYRO</span>
-                <small>${category}</small>
-              </div>
-
-              ${
-                image
-                  ? `<img src="${escapeHTML(image)}"
-                          alt="${title}"
-                          loading="lazy"
-                          onerror="this.style.display='none'">`
-                  : ""
-              }
-            </div>
+          <a
+            class="daily-card-main"
+            href="daily-story.html?story=${index}"
+            aria-label="Explore ${title}"
+          >
+            ${imageHTML}
 
             <div class="daily-card-body">
-              <span class="meta">${category} · ${date}</span>
+              <div class="meta">
+                ${category} · ${date}
+              </div>
+
               <h3>${title}</h3>
+
               <p>${summary}</p>
-              <span class="daily-open-link">EXPLORE STORY →</span>
+
+              <span class="daily-open-link">
+                EXPLORE STORY →
+              </span>
             </div>
           </a>
         </article>
       `;
     }).join("");
 
+    /*
+      Save the same ordered story list for the detail page.
+      The detail page also fetches daily-content.json directly.
+    */
+
     if (status) {
-      status.textContent =
-        "Latest feed update: " +
-        (data.updated_at ? formatDate(data.updated_at) : "Date unavailable");
+      status.textContent = `${stories.length} recent updates`;
     }
 
   } catch (error) {
-    container.innerHTML = `
-      <article class="report-card">
-        <span class="report-category">DAILY DISCOVERIES</span>
-        <h3>Daily feed is being connected.</h3>
-        <p>New discoveries will appear here soon.</p>
-      </article>
+    console.error("VYRO Daily Updates:", error);
+
+    feed.innerHTML = `
+      <p class="loading-text">
+        Daily updates are temporarily unavailable.
+        Please try again later.
+      </p>
     `;
 
-    if (status) status.textContent = error.message;
-    console.warn("VYRO daily feed:", error);
+    if (status) {
+      status.textContent = "Updates unavailable";
+    }
   }
 }
-/* ==========================================
-   APPROVED PUBLIC REPORTS
-========================================== */
+
+/* ---------- APPROVED PUBLIC REPORTS ---------- */
 
 async function loadApprovedReports() {
   const container = document.getElementById("reportsList");
 
   if (!container) return;
 
-  container.innerHTML =
-    '<p class="loading-text">Loading approved reports...</p>';
+  container.innerHTML = `
+    <p class="loading-text">Loading approved public reports...</p>
+  `;
 
   try {
-    const { data, error } = await db
+    const { data, error } = await supabase
       .from("reports")
-      .select("id,title,category,location,observation_date,description,created_at")
+      .select("*")
       .eq("status", "approved")
       .order("created_at", { ascending: false })
-      .limit(12);
+      .limit(9);
 
     if (error) throw error;
 
     if (!data || data.length === 0) {
       container.innerHTML = `
-        <article class="report-card">
-          <span class="report-category">COMMUNITY</span>
-          <h3>No public reports yet</h3>
-          <p>Approved community reports will appear here.</p>
-        </article>
+        <p class="loading-text">
+          No approved public reports are available yet.
+        </p>
       `;
       return;
     }
 
-    container.innerHTML = data.map(report => {
-      const id = encodeURIComponent(report.id);
-      const title = escapeHTML(report.title);
-      const category = escapeHTML(report.category);
-      const location = escapeHTML(report.location || "Not specified");
-      const description = escapeHTML(
-        (report.description || "").slice(0, 180)
-      );
+    container.innerHTML = data.map(report => `
+      <article class="report-card">
+        <span class="report-category">
+          ${escapeHTML(report.category || "GENERAL")}
+        </span>
 
-      return `
-        <article class="report-card">
-          <span class="report-category">${category}</span>
-          <h3>${title}</h3>
-          <p>${description}${report.description?.length > 180 ? "..." : ""}</p>
-          <p>Location: ${location}</p>
-          <p>Submitted: ${escapeHTML(formatDate(report.created_at))}</p>
-          <a href="report-details.html?id=${id}">VIEW FULL REPORT ↗</a>
-        </article>
-      `;
-    }).join("");
+        <h3>${escapeHTML(report.title || "Untitled report")}</h3>
+
+        <p>
+          ${escapeHTML(
+            String(report.description || "").slice(0, 180)
+          )}${String(report.description || "").length > 180 ? "..." : ""}
+        </p>
+
+        <p class="report-date">
+          ${formatDate(report.created_at)}
+        </p>
+
+        <a href="report-details.html?id=${encodeURIComponent(report.id)}">
+          VIEW REPORT →
+        </a>
+      </article>
+    `).join("");
 
   } catch (error) {
-    console.error("VYRO reports:", error);
+    console.error("VYRO Reports:", error);
 
     container.innerHTML = `
-      <article class="report-card">
-        <h3>Reports temporarily unavailable</h3>
-        <p>Please try again later.</p>
-      </article>
+      <p class="loading-text">
+        Public reports could not be loaded right now.
+      </p>
     `;
   }
 }
 
-/* ==========================================
-   REPORT SUBMISSION
-========================================== */
+/* ---------- REPORT SUBMISSION ---------- */
 
 const reportForm = document.getElementById("reportForm");
-const formMessage = document.getElementById("formMessage");
-const submitBtn = document.getElementById("submitBtn");
-
-const dateInput = reportForm?.querySelector(
-  '[name="observation_date"]'
-);
-
-if (dateInput) {
-  dateInput.max = new Date().toISOString().split("T")[0];
-}
 
 if (reportForm) {
   reportForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    if (!reportForm.reportValidity()) return;
+    const submitBtn = document.getElementById("submitBtn");
+    const message = document.getElementById("formMessage");
 
     const formData = new FormData(reportForm);
 
@@ -319,80 +327,65 @@ if (reportForm) {
     const location = String(formData.get("location") || "").trim();
     const observationDate = String(
       formData.get("observation_date") || ""
-    );
+    ).trim();
     const description = String(
       formData.get("description") || ""
     ).trim();
-
-    const sourceInput = String(
+    const sourceRaw = String(
       formData.get("source_url") || ""
     ).trim();
 
-    if (new Date(observationDate) > new Date()) {
-      formMessage.textContent =
-        "Observation date cannot be in the future.";
+    if (!title || !category || !observationDate || !description) {
+      message.textContent = "Please complete all required fields.";
       return;
     }
 
-    let sourceURL = null;
-
-    if (sourceInput) {
-      sourceURL = safeURL(sourceInput);
-
-      if (!sourceURL) {
-        formMessage.textContent =
-          "Please enter a valid public HTTP or HTTPS source URL.";
-        return;
-      }
+    if (sourceRaw && !safeURL(sourceRaw)) {
+      message.textContent = "Please enter a valid public source URL.";
+      return;
     }
 
-    const payload = {
+    const report = {
       title,
       category,
       location,
       observation_date: observationDate,
       description,
-      source_url: sourceURL
+      source_url: sourceRaw ? safeURL(sourceRaw) : null
     };
 
     submitBtn.disabled = true;
     submitBtn.textContent = "SUBMITTING...";
-
-    formMessage.textContent = "Sending report for review...";
+    message.textContent = "";
 
     try {
-      const { error } = await db
+      const { error } = await supabase
         .from("reports")
-        .insert([payload]);
+        .insert([report]);
 
       if (error) throw error;
 
-      formMessage.textContent =
-        "Success! Your report has been submitted for moderator review.";
+      message.textContent =
+        "Report submitted successfully. It will appear publicly only after moderation.";
 
       reportForm.reset();
 
-      if (dateInput) {
-        dateInput.max = new Date().toISOString().split("T")[0];
-      }
-
     } catch (error) {
-      console.error("VYRO submission:", error);
+      console.error("VYRO Submission:", error);
 
-      formMessage.textContent =
+      message.textContent =
         "Submission failed. Please check your connection and try again.";
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = "SUBMIT FOR REVIEW ↗";
+      submitBtn.textContent = "SUBMIT REPORT";
     }
   });
 }
 
-/* ==========================================
-   REALTIME REPORT REFRESH
-========================================== */
+/* ---------- REALTIME REPORT REFRESH ---------- */
 
-db.channel("vyro-public-reports")
+supabase
+  .channel("vyro-approved-reports")
   .on(
     "postgres_changes",
     {
@@ -406,12 +399,9 @@ db.channel("vyro-public-reports")
   )
   .subscribe();
 
-/* ==========================================
-   INITIALIZE
-========================================== */
+/* ---------- INITIAL LOAD ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
   loadDailyContent();
   loadApprovedReports();
 });
-
