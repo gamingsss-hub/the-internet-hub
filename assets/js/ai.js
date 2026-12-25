@@ -1,174 +1,273 @@
 ```javascript
 document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-  // ELEMENTS
+  // ==========================================
+  // VYRO AI — MAIN ELEMENTS
+  // ==========================================
+
   const header = document.getElementById("aiHeader");
   const menuButton = document.getElementById("aiMenu");
   const nav = document.getElementById("aiNav");
 
+  const directory = document.getElementById("directory");
   const searchInput = document.getElementById("toolSearch");
   const heroSearch = document.getElementById("heroSearch");
   const heroSearchButton = document.getElementById("heroSearchButton");
 
-  const filterButtons = [...document.querySelectorAll(".filter-btn")];
-  const toolCards = [...document.querySelectorAll(".tool-card")];
+  const filterButtons = [
+    ...document.querySelectorAll(".filter-btn")
+  ];
+
+  const toolCards = [
+    ...document.querySelectorAll(".tool-card")
+  ];
 
   const noResults = document.getElementById("noResults");
   const resetButton = document.getElementById("resetFilters");
 
-  const directory = document.getElementById("directory");
-
   let activeCategory = "all";
   let searchTerm = "";
 
-  // HEADER SCROLL
+  // ==========================================
+  // HEADER SCROLL EFFECT
+  // ==========================================
+
   function updateHeader() {
     if (!header) return;
-    header.classList.toggle("scrolled", window.scrollY > 30);
+
+    header.classList.toggle(
+      "scrolled",
+      window.scrollY > 30
+    );
   }
 
   updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
 
+  window.addEventListener("scroll", updateHeader, {
+    passive: true
+  });
+
+  // ==========================================
   // MOBILE NAVIGATION
+  // ==========================================
+
   if (menuButton && nav) {
 
     menuButton.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("open");
 
-      menuButton.setAttribute("aria-expanded", String(isOpen));
+      const opened = nav.classList.toggle("open");
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        String(opened)
+      );
+
       menuButton.setAttribute(
         "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
+        opened ? "Close navigation" : "Open navigation"
       );
+
     });
 
     nav.querySelectorAll("a").forEach(link => {
+
       link.addEventListener("click", () => {
+
         nav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
+
+        menuButton.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
       });
+
     });
 
     document.addEventListener("keydown", event => {
+
       if (event.key === "Escape") {
+
         nav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
+
+        menuButton.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
       }
+
     });
 
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 800) {
-        nav.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-      }
-    });
   }
 
-  // SEARCH + FILTER ENGINE
+  // ==========================================
+  // DIRECTORY FILTER ENGINE
+  // ==========================================
+
   function filterTools() {
 
     let visibleCount = 0;
 
     toolCards.forEach(card => {
 
-      const name = (card.dataset.name || "").toLowerCase();
-      const category = (card.dataset.category || "")
+      const name = (
+        card.dataset.name || ""
+      ).toLowerCase();
+
+      const categories = (
+        card.dataset.category || ""
+      )
         .toLowerCase()
         .split(/\s+/)
         .filter(Boolean);
 
       const content = card.textContent.toLowerCase();
 
-      const searchableText = `${name} ${content} ${category.join(" ")}`;
+      const searchableContent =
+        name + " " +
+        content + " " +
+        categories.join(" ");
 
       const matchesSearch =
-        !searchTerm || searchableText.includes(searchTerm);
+        searchTerm === "" ||
+        searchableContent.includes(searchTerm);
 
       const matchesCategory =
         activeCategory === "all" ||
-        category.includes(activeCategory);
+        categories.includes(activeCategory);
 
-      const visible = matchesSearch && matchesCategory;
+      const shouldShow =
+        matchesSearch && matchesCategory;
 
-      card.hidden = !visible;
+      card.hidden = !shouldShow;
 
-      if (visible) visibleCount++;
+      if (shouldShow) {
+        visibleCount++;
+      }
+
     });
 
     if (noResults) {
-      noResults.hidden = visibleCount > 0;
+      noResults.hidden = visibleCount !== 0;
     }
+
   }
 
-  // SET CATEGORY
+  // ==========================================
+  // UPDATE ACTIVE FILTER
+  // ==========================================
+
   function setCategory(category) {
 
     activeCategory = category.toLowerCase();
 
     filterButtons.forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.filter === activeCategory
+
+      const isActive =
+        button.dataset.filter === activeCategory;
+
+      button.classList.toggle("active", isActive);
+
+      button.setAttribute(
+        "aria-pressed",
+        String(isActive)
       );
+
     });
 
     filterTools();
+
   }
 
-  // DIRECTORY SEARCH
-  if (searchInput) {
+  // ==========================================
+  // FILTER BUTTON CLICK EVENTS
+  // ==========================================
 
-    searchInput.addEventListener("input", () => {
-      searchTerm = searchInput.value.trim().toLowerCase();
-      filterTools();
-    });
-
-    searchInput.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        searchInput.value = "";
-        searchTerm = "";
-        filterTools();
-      }
-    });
-  }
-
-  // FILTER BUTTONS
   filterButtons.forEach(button => {
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", event => {
 
-      setCategory(button.dataset.filter || "all");
+      event.preventDefault();
+
+      const category =
+        button.getAttribute("data-filter") || "all";
+
+      if (searchInput) {
+        searchInput.value = "";
+      }
+
+      searchTerm = "";
+
+      setCategory(category);
 
     });
 
   });
 
-  // RESET FILTERS
-  if (resetButton) {
+  // ==========================================
+  // LIVE SEARCH
+  // ==========================================
 
-    resetButton.addEventListener("click", () => {
+  if (searchInput) {
 
-      activeCategory = "all";
-      searchTerm = "";
+    searchInput.addEventListener("input", () => {
 
-      if (searchInput) searchInput.value = "";
-      if (heroSearch) heroSearch.value = "";
+      searchTerm = searchInput.value
+        .trim()
+        .toLowerCase();
 
-      setCategory("all");
-
-      if (searchInput) searchInput.focus();
+      filterTools();
 
     });
 
   }
 
+  // ==========================================
+  // RESET FILTERS
+  // ==========================================
+
+  function resetFilters() {
+
+    activeCategory = "all";
+    searchTerm = "";
+
+    if (searchInput) {
+      searchInput.value = "";
+    }
+
+    if (heroSearch) {
+      heroSearch.value = "";
+    }
+
+    setCategory("all");
+
+  }
+
+  if (resetButton) {
+
+    resetButton.addEventListener("click", event => {
+
+      event.preventDefault();
+
+      resetFilters();
+
+    });
+
+  }
+
+  // ==========================================
   // HERO SEARCH
+  // ==========================================
+
   function runHeroSearch() {
 
     if (!heroSearch || !searchInput) return;
 
-    const value = heroSearch.value.trim().toLowerCase();
+    const value = heroSearch.value
+      .trim()
+      .toLowerCase();
 
     if (!value) {
       heroSearch.focus();
@@ -188,35 +287,59 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (heroSearchButton) {
-    heroSearchButton.addEventListener("click", runHeroSearch);
+
+    heroSearchButton.addEventListener(
+      "click",
+      runHeroSearch
+    );
+
   }
 
   if (heroSearch) {
+
     heroSearch.addEventListener("keydown", event => {
+
       if (event.key === "Enter") {
         runHeroSearch();
       }
+
     });
+
   }
 
-  // QUICK SEARCH
-  document.querySelectorAll("[data-quick-search]").forEach(link => {
+  // ==========================================
+  // QUICK SEARCH LINKS
+  // ==========================================
+
+  document.querySelectorAll(
+    "[data-quick-search]"
+  ).forEach(link => {
 
     link.addEventListener("click", () => {
 
-      const value = (link.dataset.quickSearch || "").toLowerCase();
+      const value = (
+        link.dataset.quickSearch || ""
+      ).toLowerCase();
 
-      if (searchInput) searchInput.value = value;
+      if (searchInput) {
+        searchInput.value = value;
+      }
 
       searchTerm = value;
+
       setCategory("all");
 
     });
 
   });
 
+  // ==========================================
   // CATEGORY CARDS
-  document.querySelectorAll("[data-category-link]").forEach(card => {
+  // ==========================================
+
+  document.querySelectorAll(
+    "[data-category-link]"
+  ).forEach(card => {
 
     card.addEventListener("click", event => {
 
@@ -228,17 +351,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
       event.preventDefault();
 
-      if (filterButtons.some(button => button.dataset.filter === category)) {
+      if (filterButtons.some(
+        button => button.dataset.filter === category
+      )) {
+
+        if (searchInput) {
+          searchInput.value = "";
+        }
 
         searchTerm = "";
-        if (searchInput) searchInput.value = "";
 
         setCategory(category);
 
       } else {
 
+        if (searchInput) {
+          searchInput.value = category;
+        }
+
         searchTerm = category;
-        if (searchInput) searchInput.value = category;
 
         setCategory("all");
 
@@ -253,14 +384,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
+  // ==========================================
   // FOOTER YEAR
-  const yearElement = document.getElementById("aiYear");
+  // ==========================================
+
+  const yearElement =
+    document.getElementById("aiYear");
 
   if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
+
+    yearElement.textContent =
+      new Date().getFullYear();
+
   }
 
-  // INITIAL STATE
+  // ==========================================
+  // INITIALIZE DIRECTORY
+  // ==========================================
+
+  filterButtons.forEach(button => {
+
+    button.setAttribute(
+      "type",
+      "button"
+    );
+
+  });
+
   setCategory("all");
 
 });
