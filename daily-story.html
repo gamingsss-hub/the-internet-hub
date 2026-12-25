@@ -1,18 +1,27 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>VYRO Story | Daily Intelligence</title>
+  <title>VYRO Editorial | Daily Intelligence</title>
 
   <meta
     name="description"
-    content="Explore public information, daily discoveries and news summaries on VYRO."
+    content="Explore detailed editorial stories, public information, evidence, timelines and investigations on VYRO."
   >
 
   <meta name="theme-color" content="#080808">
+
+  <meta property="og:site_name" content="VYRO">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="VYRO Editorial">
+  <meta
+    property="og:description"
+    content="Discover the complete story behind important developments."
+  >
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +32,6 @@
   >
 
   <link rel="stylesheet" href="reality-check.css">
-
   <link rel="stylesheet" href="daily-story.css">
 
   <script src="daily-story.js" defer></script>
@@ -31,7 +39,10 @@
 
 <body>
 
+  <!-- NAVIGATION -->
+
   <header class="navbar">
+
     <a href="index.html" class="brand">
       VYRO<span>.</span>
     </a>
@@ -44,31 +55,47 @@
     </nav>
 
     <div class="nav-right">
+
       <a href="reality-check.html" class="nav-search">
         BACK TO VYRO
       </a>
 
-      <button class="menu-btn" type="button" aria-label="Open menu">
+      <button
+        class="menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      >
         ☰
       </button>
+
     </div>
+
   </header>
 
-  <main class="story-page">
+
+  <main class="editorial-page" id="editorialPage">
+
+    <!-- ARTICLE NAVIGATION -->
 
     <div class="story-topline">
+
       <a href="reality-check.html#daily">
         ← BACK TO DAILY UPDATES
       </a>
 
-      <span>VYRO EDITORIAL</span>
+      <span>VYRO / EDITORIAL</span>
+
     </div>
+
+
+    <!-- ARTICLE HEADER -->
 
     <section class="story-header">
 
       <div class="story-label">
         <span class="live-dot"></span>
-        DAILY INTELLIGENCE
+        VYRO EDITORIAL
       </div>
 
       <div id="storyCategory" class="story-category">
@@ -79,65 +106,310 @@
         Loading story...
       </h1>
 
+      <p class="story-introduction" id="storyIntroduction">
+        Preparing the editorial overview...
+      </p>
+
       <div class="story-meta">
-        <span id="storyDate">Loading date</span>
+
+        <span>VYRO EDITORIAL DESK</span>
+
         <span>•</span>
+
+        <span id="storyDate">Loading date</span>
+
+        <span>•</span>
+
         <span id="storySource">Public information</span>
+
+        <span>•</span>
+
+        <span id="storyReadingTime">Reading time</span>
+
+      </div>
+
+      <div class="story-actions">
+
+        <button type="button" id="shareStory" class="story-share-btn">
+          SHARE STORY ↗
+        </button>
+
+        <a href="#storyBody" class="story-jump-btn">
+          START READING ↓
+        </a>
+
       </div>
 
     </section>
+
+
+    <!-- HERO IMAGE -->
 
     <section class="story-image-section">
 
       <div id="storyImageContainer" class="story-image-container">
 
         <div class="story-image-fallback">
+
           <strong>VYRO<span>.</span></strong>
-          <small>DISCOVER · INVESTIGATE · VERIFY</small>
+
+          <small>
+            DISCOVER · INVESTIGATE · VERIFY
+          </small>
+
         </div>
 
       </div>
 
+      <p class="story-image-caption" id="storyImageCaption">
+        Editorial image. Image attribution will appear here when available.
+      </p>
+
     </section>
 
-    <section class="story-content">
+
+    <!-- ARTICLE LAYOUT -->
+
+    <section class="story-content" id="storyBody">
 
       <div class="story-main-content">
 
-        <div class="story-section-label">
-          01 / STORY OVERVIEW
-        </div>
 
-        <h2>What is this story about?</h2>
+        <!-- OVERVIEW -->
 
-        <div id="storySummary" class="story-summary">
-          Loading story summary...
-        </div>
+        <section class="editorial-section" id="overview">
 
-        <div class="story-disclaimer">
-          <strong>EDITORIAL NOTE</strong>
+          <div class="story-section-label">
+            01 / STORY OVERVIEW
+          </div>
 
-          <p>
-            VYRO provides a brief summary of publicly available
-            information. This page is not the original publisher's
-            article. Readers should consult the original source
-            for complete reporting, context and updates.
-          </p>
-        </div>
+          <h2>Understanding the story</h2>
 
-        <div class="story-source-box">
+          <div id="storySummary" class="story-summary">
+            Loading story overview...
+          </div>
 
-          <div>
-            <span class="story-section-label">
-              02 / ORIGINAL SOURCE
-            </span>
+        </section>
 
-            <h3>Read the original publication</h3>
+
+        <!-- KEY DETAILS -->
+
+        <section class="editorial-section" id="key-details">
+
+          <div class="story-section-label">
+            02 / KEY DEVELOPMENTS
+          </div>
+
+          <h2>What happened?</h2>
+
+          <div id="storyDevelopments" class="editorial-dynamic-content">
 
             <p>
-              Visit the original publisher for its complete article
-              and additional information.
+              Key developments will appear here when supporting
+              information is available.
             </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- BACKGROUND -->
+
+        <section class="editorial-section" id="background">
+
+          <div class="story-section-label">
+            03 / BACKGROUND & CONTEXT
+          </div>
+
+          <h2>What you need to know</h2>
+
+          <div id="storyBackground" class="editorial-dynamic-content">
+
+            <p>
+              Relevant background information will be presented here.
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- TIMELINE -->
+
+        <section class="editorial-section" id="timeline">
+
+          <div class="story-section-label">
+            04 / DEVELOPMENT TIMELINE
+          </div>
+
+          <h2>How events developed</h2>
+
+          <div id="storyTimeline" class="editorial-timeline">
+
+            <p>
+              A timeline will appear when dated developments are available.
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- EVIDENCE -->
+
+        <section class="editorial-section" id="evidence">
+
+          <div class="story-section-label">
+            05 / EVIDENCE & SOURCES
+          </div>
+
+          <h2>What supports this information?</h2>
+
+          <div id="storyEvidence" class="editorial-dynamic-content">
+
+            <p>
+              Available public documents, official statements and
+              supporting references will be listed here.
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- FACT CHECK -->
+
+        <section class="editorial-section fact-check-section" id="fact-check">
+
+          <div class="story-section-label">
+            06 / REALITY CHECK
+          </div>
+
+          <h2>Confirmed facts and open questions</h2>
+
+          <div class="fact-check-grid">
+
+            <div class="fact-card">
+
+              <span class="fact-label">
+                CONFIRMED INFORMATION
+              </span>
+
+              <div id="storyConfirmed">
+
+                <p>
+                  No additional confirmed findings have been added.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div class="fact-card">
+
+              <span class="fact-label">
+                UNCONFIRMED / UNKNOWN
+              </span>
+
+              <div id="storyUnknown">
+
+                <p>
+                  Information that remains unclear will be identified here.
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ANALYSIS -->
+
+        <section class="editorial-section" id="analysis">
+
+          <div class="story-section-label">
+            07 / VYRO ANALYSIS
+          </div>
+
+          <h2>Why does this matter?</h2>
+
+          <div id="storyAnalysis" class="editorial-dynamic-content">
+
+            <p>
+              Editorial analysis and context will appear here.
+              Analysis will be distinguished from sourced facts.
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- DEVELOPMENTS / UPDATES -->
+
+        <section class="editorial-section" id="updates">
+
+          <div class="story-section-label">
+            08 / LATEST DEVELOPMENTS
+          </div>
+
+          <h2>What has changed?</h2>
+
+          <div id="storyUpdates" class="editorial-dynamic-content">
+
+            <p>
+              Additional verified updates will appear here when available.
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- REFERENCES -->
+
+        <section class="editorial-section" id="references">
+
+          <div class="story-section-label">
+            09 / REFERENCES
+          </div>
+
+          <h2>Sources and further reading</h2>
+
+          <div id="storyReferences" class="editorial-references">
+
+            <p>
+              Supporting references will be displayed here.
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- ORIGINAL SOURCE -->
+
+        <section class="story-source-box" id="original-publication">
+
+          <div>
+
+            <span class="story-section-label">
+              ORIGINAL PUBLICATION
+            </span>
+
+            <h3>Explore the original reporting</h3>
+
+            <p>
+              VYRO provides its own editorial explanation and
+              contextual overview. Visit the original publisher
+              for its complete reporting and additional material.
+            </p>
+
           </div>
 
           <a
@@ -147,16 +419,91 @@
             rel="noopener noreferrer"
             class="btn-primary"
           >
-            READ ORIGINAL SOURCE →
+            VISIT ORIGINAL SOURCE ↗
           </a>
 
-        </div>
+        </section>
+
+
+        <!-- EDITORIAL TRANSPARENCY -->
+
+        <section class="story-disclaimer">
+
+          <strong>EDITORIAL TRANSPARENCY</strong>
+
+          <p>
+            VYRO distinguishes publicly available information,
+            sourced facts and editorial analysis. Information
+            that cannot be independently confirmed is labelled
+            accordingly. This page is not a replacement for
+            original reporting or official documentation.
+          </p>
+
+        </section>
+
+
+        <!-- RELATED STORIES -->
+
+        <section class="editorial-section" id="related-stories">
+
+          <div class="story-section-label">
+            CONTINUE EXPLORING
+          </div>
+
+          <h2>Related stories</h2>
+
+          <div id="relatedStories" class="related-stories-grid">
+
+            <p>
+              Related VYRO stories will appear here when available.
+            </p>
+
+          </div>
+
+        </section>
 
       </div>
+
+
+      <!-- SIDEBAR -->
 
       <aside class="story-sidebar">
 
         <div class="sidebar-card">
+
+          <span class="story-section-label">
+            IN THIS STORY
+          </span>
+
+          <h3>Explore the report</h3>
+
+          <nav class="story-toc">
+
+            <a href="#overview">01. Overview</a>
+
+            <a href="#key-details">02. Key developments</a>
+
+            <a href="#background">03. Background</a>
+
+            <a href="#timeline">04. Timeline</a>
+
+            <a href="#evidence">05. Evidence</a>
+
+            <a href="#fact-check">06. Reality check</a>
+
+            <a href="#analysis">07. VYRO analysis</a>
+
+            <a href="#updates">08. Updates</a>
+
+            <a href="#references">09. References</a>
+
+          </nav>
+
+        </div>
+
+
+        <div class="sidebar-card">
+
           <span class="story-section-label">
             ABOUT VYRO
           </span>
@@ -164,13 +511,37 @@
           <h3>Discover beyond headlines.</h3>
 
           <p>
-            Explore information, examine evidence and understand
-            the context behind important topics.
+            Explore information, examine available evidence
+            and understand the context behind important topics.
           </p>
 
           <a href="reality-check.html">
             EXPLORE REALITY CHECK →
           </a>
+
+        </div>
+
+
+        <div class="sidebar-card">
+
+          <span class="story-section-label">
+            EXPLORE MORE
+          </span>
+
+          <h3>Continue investigating.</h3>
+
+          <a href="decision-arena.html">
+            DECISION ARENA →
+          </a>
+
+          <a href="internet-detective.html">
+            INTERNET DETECTIVE →
+          </a>
+
+          <a href="price-proof.html">
+            PRICE PROOF →
+          </a>
+
         </div>
 
       </aside>
@@ -179,22 +550,39 @@
 
   </main>
 
+
+  <!-- FOOTER -->
+
   <footer class="footer">
+
     <a href="index.html" class="brand">
       VYRO<span>.</span>
     </a>
 
-    <p>Discover. Compare. Investigate. Verify.</p>
+    <p>
+      Discover. Compare. Investigate. Verify.
+    </p>
 
     <div class="footer-links">
+
       <a href="index.html">Home</a>
+
       <a href="reality-check.html">Reality Check</a>
+
       <a href="decision-arena.html">Decision Arena</a>
+
       <a href="internet-detective.html">Internet Detective</a>
+
+      <a href="price-proof.html">Price Proof</a>
+
     </div>
 
-    <small>© 2026 VYRO. All rights reserved.</small>
+    <small>
+      © 2026 VYRO. All rights reserved.
+    </small>
+
   </footer>
 
 </body>
+
 </html>
