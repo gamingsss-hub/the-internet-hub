@@ -9,7 +9,7 @@ import hashlib
 
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import urlparse, urlunparse, parse_qsl, urlencode
 from urllib.request import Request, urlopen
 
 import feedparser
@@ -18,6 +18,9 @@ import feedparser
 OUTPUT_FILE = "daily-content.json"
 MAX_ITEMS = 12
 MAX_AGE_DAYS = 7
+REQUEST_TIMEOUT = 10
+
+USER_AGENT = "Mozilla/5.0 (compatible; VYROBot/2.0)"
 
 FEEDS = [
     {
@@ -42,14 +45,19 @@ FEEDS = [
     }
 ]
 
-
 BOILERPLATE = [
     "skip to content",
     "skip to main content",
     "today's apod archive",
+    "apod science apod",
     "astronomy picture of the day",
     "discover the cosmos",
     "search this site",
+    "search apod",
+    "apod calendar",
+    "submissions",
+    "education about discuss",
+    "rss education",
     "menu",
     "navigation",
     "read more",
@@ -62,16 +70,27 @@ BOILERPLATE = [
     "privacy policy"
 ]
 
+TRACKING_PARAMS = {
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "fbclid",
+    "gclid"
+}
+
 
 def valid_url(value):
     if not value:
         return ""
 
     try:
-        parsed = urlparse(str(value))
+        value = html.unescape(str(value).strip())
+        parsed = urlparse(value)
 
-        if parsed.scheme in ("http", "https") and parsed.netloc:
-            return str(value)
+        if parsed.scheme.lower() in ("http", "https") and parsed.netloc:
+            return value
 
     except Exception:
         pass
@@ -80,11 +99,6 @@ def valid_url(value):
 
 
 def normalize_source_url(value):
-    """
-    Removes fragments and common tracking parameters.
-    Keeps the actual publisher article URL.
-    """
-
     value = valid_url(value)
 
     if not value:
@@ -93,33 +107,21 @@ def normalize_source_url(value):
     try:
         parsed = urlparse(value)
 
-        tracking = {
-            "utm_source",
-            "utm_medium",
-            "utm_campaign",
-            "utm_term",
-            "utm_content",
-            "fbclid",
-            "gclid"
-        }
-
-        query_parts = []
-
-        for part in parsed.query.split("&"):
-            if not part:
-                continue
-
-            key = part.split("=", 1)[0].lower()
-
-            if key not in tracking:
-                query_parts.append(part)
+        query = [
+            (key, val)
+            for key, val in parse_qsl(
+                parsed.query,
+                keep_blank_values=True
+            )
+            if key.lower() not in TRACKING_PARAMS
+        ]
 
         return urlunparse((
             parsed.scheme.lower(),
             parsed.netloc.lower(),
             parsed.path.rstrip("/"),
             parsed.params,
-            "&".join(query_parts),
+            urlencode(query),
             ""
         ))
 
@@ -128,11 +130,6 @@ def normalize_source_url(value):
 
 
 def create_story_id(source_url):
-    """
-    Stable ID based on normalized publisher URL.
-    Same URL always produces the same ID.
-    """
-
     normalized = normalize_source_url(source_url)
 
     digest = hashlib.sha256(
@@ -147,33 +144,8 @@ def clean_text(value):
     value = re.sub(r"<[^>]+>", " ", value)
     value = re.sub(r"https?://\S+", "", value)
     value = re.sub(r"\s+", " ", value)
+
     return value.strip()
-
-
-def is_useful_summary(value):
-    if not value:
-        return False
-
-    text = value.lower()
-
-    if len(value) < 65:
-        return False
-
-    if any(word in text for word in BOILERPLATE):
-        return False
-
-    repeated = [
-        "home home",
-        "news news",
-        "search search",
-        "apod apod",
-        "menu menu"
-    ]
-
-    if any(word in text for word in repeated):
-        return False
-
-    return True
 
 
 class RSSExtractor(HTMLParser):
@@ -181,81 +153,91 @@ class RSSExtractor(HTMLParser):
         super().__init__()
         self.parts = []
         self.images = []
-        self.skip_depth = 0
         self.skip_tags = []
 
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
         attrs = dict(attrs)
 
-        if tag in ("script", "style", "nav", "header", "footer"):
+        if tag in (
+            "script", "style", "nav", "header",
+            "footer", "noscript", "svg", "form"
+        ):
             self.skip_tags.append(tag)
-            self.skip_depth += 1
 
         if tag == "img":
-            image = valid_url(attrs.get("src"))
+            image = (
+                attrs.get("src")
+                or attrs.get("data-src")
+                or attrs.get("data-original")
+            )
+
+            image = valid_url(image)
 
             if image:
                 self.images.append(image)
+
+            srcset = attrs.get("srcset", "")
+
+            if srcset:
+                first = srcset.split(",")[0].strip().split(" ")[0]
+                first = valid_url(first)
+
+                if first:
+                    self.images.append(first)
 
     def handle_endtag(self, tag):
         tag = tag.lower()
 
         if tag in self.skip_tags:
-            self.skip_tags.remove(tag)
-            self.skip_depth = max(0, self.skip_depth - 1)
+            index = len(self.skip_tags) - 1 - self.skip_tags[::-1].index(tag)
+            self.skip_tags.pop(index)
 
     def handle_data(self, data):
-        if self.skip_depth:
+        if self.skip_tags:
             return
 
-        text = clean_text(data)
+        value = clean_text(data)
 
-        if text:
-            self.parts.append(text)
+        if value:
+            self.parts.append(value)
 
 
 class MetadataExtractor(HTMLParser):
     def __init__(self):
         super().__init__()
+
         self.description = ""
-        self.title = ""
         self.og_image = ""
-        self.inside_title = False
+        self.twitter_image = ""
 
     def handle_starttag(self, tag, attrs):
+        if tag.lower() != "meta":
+            return
+
         attrs = dict(attrs)
 
-        if tag.lower() == "meta":
-            name = (
-                attrs.get("property")
-                or attrs.get("name")
-                or ""
-            ).lower()
+        name = (
+            attrs.get("property")
+            or attrs.get("name")
+            or ""
+        ).lower()
 
-            content = clean_text(attrs.get("content", ""))
+        content = attrs.get("content", "")
 
-            if name in (
-                "og:description",
-                "twitter:description",
-                "description"
-            ):
-                if content and not self.description:
-                    self.description = content
+        if name in (
+            "og:description",
+            "twitter:description",
+            "description"
+        ):
+            if not self.description:
+                self.description = clean_text(content)
 
-            if name == "og:image" and not self.og_image:
-                self.og_image = valid_url(attrs.get("content"))
+        elif name == "og:image" and not self.og_image:
+            self.og_image = valid_url(content)
 
-        if tag.lower() == "title":
-            self.inside_title = True
-
-    def handle_data(self, data):
-        if self.inside_title and not self.title:
-            self.title = clean_text(data)
-
-    def handle_endtag(self, tag):
-        if tag.lower() == "title":
-            self.inside_title = False
+        elif name == "twitter:image" and not self.twitter_image:
+            self.twitter_image = valid_url(content)
 
 
 def clean_html(value):
@@ -263,6 +245,7 @@ def clean_html(value):
 
     try:
         parser.feed(value or "")
+        parser.close()
     except Exception:
         pass
 
@@ -272,66 +255,114 @@ def clean_html(value):
     return text, parser.images
 
 
+def remove_boilerplate(value):
+    text = clean_text(value)
+
+    # APOD pages often include navigation before their real description.
+    marker = "discover the cosmos!"
+
+    if marker in text.lower():
+        index = text.lower().find(marker)
+        text = text[index + len(marker):].strip()
+
+    # Remove common navigation phrases.
+    for phrase in BOILERPLATE:
+        text = re.sub(
+            re.escape(phrase),
+            " ",
+            text,
+            flags=re.IGNORECASE
+        )
+
+    text = re.sub(r"\s+", " ", text).strip()
+
+    return text
+
+
+def is_useful_summary(value):
+    if not value or len(value) < 65:
+        return False
+
+    text = value.lower()
+
+    navigation_words = [
+        "apod archive",
+        "search apod",
+        "skip to content",
+        "cookie policy",
+        "privacy policy",
+        "menu navigation",
+        "today's apod"
+    ]
+
+    if any(word in text for word in navigation_words):
+        return False
+
+    repeated_patterns = [
+        "home home",
+        "news news",
+        "search search",
+        "apod apod",
+        "menu menu"
+    ]
+
+    if any(pattern in text for pattern in repeated_patterns):
+        return False
+
+    return True
+
+
 def get_page_metadata(url):
     """
-    Reads public page metadata only.
+    Reads public metadata only:
+    meta description and publisher-provided social image.
     Does not copy the full publisher article.
     """
 
     request = Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; VYROBot/1.0)"
+            "User-Agent": USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml"
         }
     )
 
     try:
-        with urlopen(request, timeout=8) as response:
-            content_type = response.headers.get("Content-Type", "")
+        with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+            content_type = response.headers.get(
+                "Content-Type", ""
+            )
 
             if "text/html" not in content_type.lower():
                 return "", ""
 
-            raw = response.read(400000)
+            raw = response.read(500000)
             page = raw.decode("utf-8", errors="ignore")
 
         parser = MetadataExtractor()
         parser.feed(page)
+        parser.close()
 
-        return parser.description, parser.og_image
+        description = remove_boilerplate(
+            parser.description
+        )
+
+        image = (
+            parser.og_image
+            or parser.twitter_image
+        )
+
+        return description, image
 
     except Exception as error:
-        print("Metadata unavailable:", error)
+        print("Metadata unavailable:", url, error)
         return "", ""
 
 
-def extract_summary(entry, source_url):
-    raw_summary = (
-        entry.get("summary")
-        or entry.get("description")
-        or ""
-    )
+def get_entry_images(entry):
+    images = []
 
-    summary, images = clean_html(raw_summary)
-
-    if is_useful_summary(summary):
-        return summary[:500].strip(), images
-
-    metadata, _ = get_page_metadata(source_url)
-
-    metadata = clean_text(metadata)
-
-    if is_useful_summary(metadata):
-        return metadata[:500].strip(), images
-
-    return (
-        "Explore this development through VYRO's editorial overview "
-        "and consult the original publisher for the complete report.",
-        images
-    )
-
-
-def extract_image(entry, html_images, source_url):
+    # RSS media extensions.
     for field in ("media_thumbnail", "media_content"):
         media = entry.get(field, [])
 
@@ -339,27 +370,93 @@ def extract_image(entry, html_images, source_url):
             media = [media]
 
         for item in media:
-            if isinstance(item, dict):
-                image = valid_url(item.get("url"))
+            if not isinstance(item, dict):
+                continue
 
-                if image:
-                    return image
+            image_url = valid_url(item.get("url"))
 
+            media_type = str(item.get("type", "")).lower()
+            medium = str(item.get("medium", "")).lower()
+
+            if image_url and (
+                medium == "image"
+                or media_type.startswith("image/")
+                or not media_type and not medium
+            ):
+                images.append(image_url)
+
+    # RSS image enclosures.
     for enclosure in entry.get("enclosures", []):
-        image = valid_url(
+        image_url = valid_url(
             enclosure.get("href") or enclosure.get("url")
         )
 
-        if image:
-            return image
+        media_type = str(
+            enclosure.get("type", "")
+        ).lower()
 
-    for image in html_images:
-        image = valid_url(image)
+        if image_url and (
+            media_type.startswith("image/")
+            or not media_type
+        ):
+            images.append(image_url)
 
-        if image:
-            return image
+    # RSS content and description images.
+    candidates = [
+        entry.get("summary", ""),
+        entry.get("description", "")
+    ]
 
-    return ""
+    for content_item in entry.get("content", []):
+        if isinstance(content_item, dict):
+            candidates.append(content_item.get("value", ""))
+
+    for candidate in candidates:
+        _, found_images = clean_html(candidate)
+        images.extend(found_images)
+
+    # Preserve order while removing duplicates.
+    return list(dict.fromkeys(images))
+
+
+def choose_image(entry, metadata_image):
+    images = get_entry_images(entry)
+
+    if images:
+        return images[0]
+
+    return valid_url(metadata_image)
+
+
+def choose_summary(entry, metadata_description):
+    candidates = []
+
+    for field in ("summary", "description"):
+        raw = entry.get(field, "")
+
+        if raw:
+            text, _ = clean_html(raw)
+            text = remove_boilerplate(text)
+            candidates.append(text)
+
+    # Prefer the first clean RSS description.
+    for candidate in candidates:
+        if is_useful_summary(candidate):
+            return candidate[:500].strip()
+
+    # Use publisher metadata only when RSS text is unsuitable.
+    metadata_description = remove_boilerplate(
+        metadata_description
+    )
+
+    if is_useful_summary(metadata_description):
+        return metadata_description[:500].strip()
+
+    return (
+        "VYRO is reviewing this development. "
+        "Consult the original publisher for the complete report "
+        "and additional context."
+    )
 
 
 def extract_date(entry):
@@ -370,7 +467,11 @@ def extract_date(entry):
 
     if parsed:
         timestamp = calendar.timegm(parsed)
-        return datetime.fromtimestamp(timestamp, timezone.utc)
+
+        return datetime.fromtimestamp(
+            timestamp,
+            timezone.utc
+        )
 
     return None
 
@@ -378,7 +479,8 @@ def extract_date(entry):
 def get_source_name(url):
     try:
         domain = urlparse(url).netloc.lower()
-        return domain.replace("www.", "")
+        return domain.removeprefix("www.")
+
     except Exception:
         return "Public source"
 
@@ -408,9 +510,11 @@ def collect_items():
                 if not title or not source_url:
                     continue
 
-                normalized_url = normalize_source_url(source_url)
+                normalized_url = normalize_source_url(
+                    source_url
+                )
 
-                if normalized_url in seen:
+                if not normalized_url or normalized_url in seen:
                     continue
 
                 published = extract_date(entry)
@@ -418,15 +522,36 @@ def collect_items():
                 if published is None or published < cutoff:
                     continue
 
-                summary, html_images = extract_summary(
+                rss_images = get_entry_images(entry)
+
+                # Fetch metadata only when the RSS feed needs help.
+                needs_metadata = not any(
+                    is_useful_summary(
+                        remove_boilerplate(clean_html(
+                            entry.get(field, "")
+                        )[0])
+                    )
+                    for field in ("summary", "description")
+                    if entry.get(field)
+                ) or not rss_images
+
+                metadata_description = ""
+                metadata_image = ""
+
+                if needs_metadata:
+                    metadata_description, metadata_image = (
+                        get_page_metadata(source_url)
+                    )
+
+                summary = choose_summary(
                     entry,
-                    source_url
+                    metadata_description
                 )
 
-                image = extract_image(
-                    entry,
-                    html_images,
-                    source_url
+                image = (
+                    rss_images[0]
+                    if rss_images
+                    else valid_url(metadata_image)
                 )
 
                 story = {
@@ -442,6 +567,13 @@ def collect_items():
 
                 collected.append(story)
                 seen.add(normalized_url)
+
+                print(
+                    "Added:",
+                    title[:70],
+                    "| Image:",
+                    "Yes" if image else "No"
+                )
 
                 time.sleep(0.15)
 
@@ -476,8 +608,16 @@ def main():
             indent=2
         )
 
-    print("VYRO Daily Content updated.")
+    image_count = sum(
+        1 for item in items if item.get("image_url")
+    )
+
+    print("--------------------------------")
+    print("VYRO Daily Intelligence updated.")
     print("Stories collected:", len(items))
+    print("Stories with images:", image_count)
+    print("Stories without images:", len(items) - image_count)
+    print("--------------------------------")
 
 
 if __name__ == "__main__":
