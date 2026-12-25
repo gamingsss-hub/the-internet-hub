@@ -1,194 +1,200 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>VYRO Story | Daily Intelligence</title>
+
+  <meta
+    name="description"
+    content="Explore public information, daily discoveries and news summaries on VYRO."
+  >
+
   <meta name="theme-color" content="#080808">
 
-  <title>VYRO Story | Discover. Compare. Investigate.</title>
-  <meta name="description" content="Explore the latest discoveries and public information on VYRO.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
 
   <link rel="stylesheet" href="reality-check.css">
 
-  <style>
-    .story-page {
-      max-width: 1000px;
-      margin: auto;
-      padding: 65px 6% 100px;
-    }
+  <link rel="stylesheet" href="daily-story.css">
 
-    .story-back {
-      display: inline-block;
-      color: #aaa;
-      font-size: 12px;
-      margin-bottom: 35px;
-    }
-
-    .story-back:hover { color: #e50914; }
-
-    .story-meta {
-      color: #e50914;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      margin-bottom: 20px;
-    }
-
-    .story-title {
-      font-size: clamp(34px, 6vw, 65px);
-      line-height: 1.12;
-      letter-spacing: -2px;
-      margin-bottom: 25px;
-    }
-
-    .story-byline {
-      color: #999;
-      font-size: 12px;
-      margin-bottom: 35px;
-    }
-
-    .story-visual {
-      width: 100%;
-      min-height: 280px;
-      max-height: 520px;
-      aspect-ratio: 16 / 9;
-      background: #171717;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 40px;
-      border: 1px solid rgba(255,255,255,.12);
-    }
-
-    .story-visual img {
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      inset: 0;
-      object-fit: cover;
-    }
-
-    .story-visual-fallback {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-content: center;
-      text-align: center;
-      background:
-        radial-gradient(circle at 50% 40%, #382025, #111 65%);
-    }
-
-    .story-visual-fallback strong {
-      font-size: 48px;
-      letter-spacing: -3px;
-    }
-
-    .story-visual-fallback span {
-      color: #e50914;
-      font-size: 11px;
-      letter-spacing: 4px;
-      margin-top: 10px;
-    }
-
-    .story-content {
-      max-width: 760px;
-    }
-
-    .story-content h2 {
-      font-size: 25px;
-      margin-bottom: 18px;
-    }
-
-    .story-content p {
-      color: #c1c1c1;
-      font-size: 15px;
-      line-height: 2;
-      margin-bottom: 25px;
-    }
-
-    .story-source {
-      background: #151515;
-      border: 1px solid rgba(255,255,255,.12);
-      padding: 25px;
-      margin-top: 45px;
-    }
-
-    .story-source small {
-      color: #e50914;
-      letter-spacing: 2px;
-      font-weight: 800;
-    }
-
-    .story-source h3 {
-      margin: 12px 0;
-    }
-
-    .story-source p {
-      color: #999;
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .story-source a {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 14px 20px;
-      background: #e50914;
-      color: white;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .story-disclaimer {
-      color: #777;
-      font-size: 11px;
-      line-height: 1.8;
-      margin-top: 30px;
-      border-left: 2px solid #e50914;
-      padding-left: 15px;
-    }
-
-    @media(max-width:600px) {
-      .story-page { padding: 40px 5% 70px; }
-      .story-visual { min-height: 210px; }
-      .story-content p { font-size: 14px; }
-    }
-  </style>
+  <script src="daily-story.js" defer></script>
 </head>
 
 <body>
 
-  <nav class="navbar">
-    <a href="index.html" class="brand">VYRO<span>.</span></a>
-
-    <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="reality-check.html#daily">Daily Updates</a>
-      <a href="reality-check.html#reports">Public Reports</a>
-    </div>
-
-    <a href="reality-check.html#daily" class="nav-search">
-      Back to Discover
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      VYRO<span>.</span>
     </a>
-  </nav>
+
+    <nav class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="reality-check.html">REALITY CHECK</a>
+      <a href="reality-check.html#daily">DAILY UPDATES</a>
+      <a href="reality-check.html#reports">PUBLIC REPORTS</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="reality-check.html" class="nav-search">
+        BACK TO VYRO
+      </a>
+
+      <button class="menu-btn" type="button" aria-label="Open menu">
+        ☰
+      </button>
+    </div>
+  </header>
 
   <main class="story-page">
 
-    <a href="reality-check.html#daily" class="story-back">
-      ← BACK TO DAILY DISCOVERIES
-    </a>
+    <div class="story-topline">
+      <a href="reality-check.html#daily">
+        ← BACK TO DAILY UPDATES
+      </a>
 
-    <div id="storyContainer">
-      <p class="loading-text">Loading VYRO story...</p>
+      <span>VYRO EDITORIAL</span>
     </div>
+
+    <section class="story-header">
+
+      <div class="story-label">
+        <span class="live-dot"></span>
+        DAILY INTELLIGENCE
+      </div>
+
+      <div id="storyCategory" class="story-category">
+        DISCOVERY
+      </div>
+
+      <h1 id="storyTitle">
+        Loading story...
+      </h1>
+
+      <div class="story-meta">
+        <span id="storyDate">Loading date</span>
+        <span>•</span>
+        <span id="storySource">Public information</span>
+      </div>
+
+    </section>
+
+    <section class="story-image-section">
+
+      <div id="storyImageContainer" class="story-image-container">
+
+        <div class="story-image-fallback">
+          <strong>VYRO<span>.</span></strong>
+          <small>DISCOVER · INVESTIGATE · VERIFY</small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="story-content">
+
+      <div class="story-main-content">
+
+        <div class="story-section-label">
+          01 / STORY OVERVIEW
+        </div>
+
+        <h2>What is this story about?</h2>
+
+        <div id="storySummary" class="story-summary">
+          Loading story summary...
+        </div>
+
+        <div class="story-disclaimer">
+          <strong>EDITORIAL NOTE</strong>
+
+          <p>
+            VYRO provides a brief summary of publicly available
+            information. This page is not the original publisher's
+            article. Readers should consult the original source
+            for complete reporting, context and updates.
+          </p>
+        </div>
+
+        <div class="story-source-box">
+
+          <div>
+            <span class="story-section-label">
+              02 / ORIGINAL SOURCE
+            </span>
+
+            <h3>Read the original publication</h3>
+
+            <p>
+              Visit the original publisher for its complete article
+              and additional information.
+            </p>
+          </div>
+
+          <a
+            id="originalSource"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            READ ORIGINAL SOURCE →
+          </a>
+
+        </div>
+
+      </div>
+
+      <aside class="story-sidebar">
+
+        <div class="sidebar-card">
+          <span class="story-section-label">
+            ABOUT VYRO
+          </span>
+
+          <h3>Discover beyond headlines.</h3>
+
+          <p>
+            Explore information, examine evidence and understand
+            the context behind important topics.
+          </p>
+
+          <a href="reality-check.html">
+            EXPLORE REALITY CHECK →
+          </a>
+        </div>
+
+      </aside>
+
+    </section>
 
   </main>
 
   <footer class="footer">
-    <a href="index.html" class="brand">VYRO<span>.</span></a>
+    <a href="index.html" class="brand">
+      VYRO<span>.</span>
+    </a>
+
     <p>Discover. Compare. Investigate. Verify.</p>
-    <small>VYRO is an independent discovery platform.</small>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="reality-check.html">Reality Check</a>
+      <a href="decision-arena.html">Decision Arena</a>
+      <a href="internet-detective.html">Internet Detective</a>
+    </div>
+
+    <small>© 2026 VYRO. All rights reserved.</small>
   </footer>
 
-  <script src="daily-story.js"></script>
 </body>
 </html>
