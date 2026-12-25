@@ -146,13 +146,69 @@ async function loadDailyContent() {
           </div>
         </article>
       `;
+async function loadDailyContent() {
+  const container = document.getElementById("dailyFeed");
+  const status = document.getElementById("dailyStatus");
+
+  if (!container) return;
+
+  try {
+    const response = await fetch(
+      "daily-content.json?v=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) throw new Error("Daily content unavailable.");
+
+    const data = await response.json();
+    const items = Array.isArray(data.items) ? data.items : [];
+
+    if (!items.length) throw new Error("No discoveries available.");
+
+    container.innerHTML = items.slice(0, 9).map((item, index) => {
+      const title = escapeHTML(item.title || "Untitled discovery");
+      const category = escapeHTML(item.category || "DISCOVERY");
+      const summary = escapeHTML(item.summary || "Explore this discovery.");
+      const date = escapeHTML(formatDate(item.date));
+      const image = safeURL(item.image_url);
+
+      return `
+        <article class="daily-card">
+          <a class="daily-card-main"
+             href="daily-story.html?story=${index}"
+             aria-label="Read ${title} on VYRO">
+
+            <div class="daily-card-image">
+              <div class="daily-image-fallback">
+                <span>VYRO</span>
+                <small>${category}</small>
+              </div>
+
+              ${
+                image
+                  ? `<img src="${escapeHTML(image)}"
+                          alt="${title}"
+                          loading="lazy"
+                          onerror="this.style.display='none'">`
+                  : ""
+              }
+            </div>
+
+            <div class="daily-card-body">
+              <span class="meta">${category} · ${date}</span>
+              <h3>${title}</h3>
+              <p>${summary}</p>
+              <span class="daily-open-link">EXPLORE STORY →</span>
+            </div>
+          </a>
+        </article>
+      `;
     }).join("");
 
     if (status) {
       status.textContent =
-        "Last feed update: " +
-        (data.updated_at ? formatDate(data.updated_at) : "Date unavailable") +
-        ". Open the original sources to read the full information.";
+        "Latest feed update: " +
+        (data.updated_at ? formatDate(data.updated_at) : "Date unavailable");
     }
 
   } catch (error) {
@@ -160,18 +216,14 @@ async function loadDailyContent() {
       <article class="report-card">
         <span class="report-category">DAILY DISCOVERIES</span>
         <h3>Daily feed is being connected.</h3>
-        <p>New public information will appear here after the automatic daily feed is configured.</p>
+        <p>New discoveries will appear here soon.</p>
       </article>
     `;
 
-    if (status) {
-      status.textContent = error.message;
-    }
-
+    if (status) status.textContent = error.message;
     console.warn("VYRO daily feed:", error);
   }
 }
-
 /* ==========================================
    APPROVED PUBLIC REPORTS
 ========================================== */
