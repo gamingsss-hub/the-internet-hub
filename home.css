@@ -489,3 +489,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
     transition-duration: .01ms !important;
   }
 }
+
+.department-card[hidden] {
+  display: none !important;
+}
+
+.department-image.image-unavailable,
+.hero-image.image-unavailable,
+.travel-photo.image-unavailable {
+  background-color: #151b2b;
+}
