@@ -4,1338 +4,254 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
 
-  <title>VYRO — Everything Worth Discovering</title>
-  <meta name="description" content="Discover AI tools, science, travel destinations, jobs, world facts, gaming, education and useful online tools with VYRO.">
+  <title>VYRO — Discover What's Next</title>
+  <meta name="description" content="Explore artificial intelligence, discover useful AI tools and understand the technology shaping tomorrow with VYRO.">
+  <meta name="theme-color" content="#080808">
   <meta name="robots" content="index, follow">
 
-  <meta property="og:title" content="VYRO — Everything Worth Discovering">
-  <meta property="og:description" content="Discover beyond the ordinary. Explore the world with VYRO.">
-  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://gamingsss-hub.github.io/the-internet-hub/">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://images.unsplash.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --bg: #080808;
-      --panel: #151515;
-      --red: #e50914;
-      --white: #fff;
-      --muted: #aaa;
-      --border: rgba(255,255,255,.12);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: "DM Sans", sans-serif;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input {
-      font: inherit;
-    }
-
-    img {
-      width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: 92%;
-      max-width: 1400px;
-      margin: auto;
-    }
-
-    /* NAVIGATION */
-
-    .header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 15px 0;
-      background: linear-gradient(to bottom, #000, rgba(0,0,0,.45));
-      transition: .3s;
-    }
-
-    .header.scrolled {
-      background: rgba(8,8,8,.97);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 5px 25px #0008;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-family: "Outfit", sans-serif;
-      font-size: 36px;
-      font-weight: 900;
-      letter-spacing: -2px;
-      color: var(--red);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 13px;
-      color: #ddd;
-      font-weight: 600;
-      transition: .2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--red);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .search-toggle, .menu-toggle {
-      background: none;
-      border: 0;
-      color: white;
-      font-size: 22px;
-      cursor: pointer;
-    }
-
-    .menu-toggle {
-      display: none;
-    }
-
-    .red-btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 12px 19px;
-      background: var(--red);
-      border-radius: 4px;
-      color: white;
-      font-weight: 800;
-      font-size: 12px;
-      transition: .25s;
-    }
-
-    .red-btn:hover {
-      background: #ff1823;
-      transform: translateY(-2px);
-    }
-
-    /* SEARCH */
-
-    .search-panel {
-      position: fixed;
-      z-index: 1100;
-      top: 67px;
-      left: 0;
-      width: 100%;
-      background: #111;
-      border-bottom: 1px solid var(--border);
-      padding: 20px 0;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-15px);
-      transition: .25s;
-    }
-
-    .search-panel.open {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .search-box {
-      display: flex;
-      gap: 10px;
-    }
-
-    .search-box input {
-      flex: 1;
-      min-width: 0;
-      padding: 14px;
-      border: 1px solid #444;
-      border-radius: 4px;
-      outline: none;
-      color: white;
-      background: #202020;
-    }
-
-    .search-box input:focus {
-      border-color: var(--red);
-    }
-
-    .search-box button {
-      padding: 0 20px;
-      border: 0;
-      background: var(--red);
-      color: white;
-      border-radius: 4px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .search-note {
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 10px;
-    }
-
-    /* HERO */
-
-    .hero {
-      min-height: 700px;
-      height: 90vh;
-      max-height: 900px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      background: #111;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, #000 0%, rgba(0,0,0,.78) 38%, transparent 100%),
-        linear-gradient(0deg, #080808 0%, transparent 45%),
-        url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2200&q=85") center/cover;
-      animation: reveal 1s ease;
-    }
-
-    @keyframes reveal {
-      from { opacity: .4; transform: scale(1.06); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 650px;
-      margin-left: max(4%, calc((100% - 1400px)/2));
-      padding-top: 60px;
-    }
-
-    .eyebrow {
-      color: #eee;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      margin-bottom: 20px;
-    }
-
-    .eyebrow span {
-      color: var(--red);
-    }
-
-    .hero h1 {
-      font-family: "Outfit", sans-serif;
-      font-size: clamp(55px, 8vw, 105px);
-      line-height: .9;
-      letter-spacing: -5px;
-      font-weight: 900;
-      margin-bottom: 25px;
-    }
-
-    .hero h1 span {
-      color: var(--red);
-    }
-
-    .hero p {
-      max-width: 490px;
-      color: #ccc;
-      font-size: 15px;
-      line-height: 1.8;
-      margin-bottom: 27px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-btn {
-      padding: 14px 22px;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      border-radius: 4px;
-      font-size: 13px;
-      font-weight: 800;
-      transition: .2s;
-    }
-
-    .hero-btn.primary {
-      color: #000;
-      background: #fff;
-    }
-
-    .hero-btn.secondary {
-      background: #555a;
-      color: white;
-      backdrop-filter: blur(8px);
-    }
-
-    .hero-btn:hover {
-      transform: translateY(-3px);
-    }
-
-    /* SECTION HEADINGS */
-
-    .section {
-      padding: 38px 0 15px;
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 15px;
-      margin-bottom: 20px;
-    }
-
-    .section-heading h2 {
-      font-family: "Outfit", sans-serif;
-      font-size: clamp(23px, 3vw, 30px);
-      font-weight: 800;
-    }
-
-    .section-heading p {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .view-all {
-      color: #ddd;
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .view-all:hover {
-      color: var(--red);
-    }
-
-    /* POSTER GRID */
-
-    .poster-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-    }
-
-    .poster {
-      height: 185px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 5px;
-      background: var(--panel);
-      isolation: isolate;
-      transition: transform .3s, box-shadow .3s;
-    }
-
-    .poster img {
-      position: absolute;
-      inset: 0;
-      height: 100%;
-      object-fit: cover;
-      z-index: -2;
-      transition: transform .5s;
-    }
-
-    .poster::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(0deg, #000e, transparent 85%);
-    }
-
-    .poster:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 35px #e5091430;
-    }
-
-    .poster:hover img {
-      transform: scale(1.1);
-    }
-
-    .poster-info {
-      position: absolute;
-      left: 14px;
-      right: 10px;
-      bottom: 15px;
-    }
-
-    .poster-info small {
-      color: #ff6b71;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    .poster-info h3 {
-      font-family: "Outfit", sans-serif;
-      font-size: 17px;
-      margin-top: 5px;
-    }
-
-    .poster-info p {
-      color: #ccc;
-      font-size: 10px;
-      margin-top: 4px;
-    }
-
-    /* CONTENT ROWS */
-
-    .rail {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 230px;
-      gap: 14px;
-      overflow-x: auto;
-      padding: 4px 2px 18px;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: thin;
-      scrollbar-color: #444 transparent;
-    }
-
-    .rail-card {
-      background: #151515;
-      border-radius: 5px;
-      overflow: hidden;
-      scroll-snap-align: start;
-      transition: .3s;
-    }
-
-    .rail-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 25px #e5091420;
-    }
-
-    .rail-card img {
-      height: 140px;
-      object-fit: cover;
-      transition: .4s;
-    }
-
-    .rail-card:hover img {
-      transform: scale(1.05);
-    }
-
-    .rail-image {
-      overflow: hidden;
-      position: relative;
-    }
-
-    .tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: var(--red);
-      color: white;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 5px 8px;
-    }
-
-    .rail-info {
-      padding: 13px;
-    }
-
-    .rail-info h3 {
-      font-family: "Outfit", sans-serif;
-      font-size: 16px;
-    }
-
-    .rail-info p {
-      color: #aaa;
-      font-size: 11px;
-      line-height: 1.6;
-      margin-top: 6px;
-      min-height: 35px;
-    }
-
-    .rail-info a {
-      display: inline-block;
-      color: #ff646b;
-      font-size: 10px;
-      font-weight: 800;
-      margin-top: 12px;
-    }
-
-    /* FEATURE */
-
-    .feature {
-      position: relative;
-      min-height: 330px;
-      margin: 45px auto;
-      border-radius: 6px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      background: #151515;
-    }
-
-    .feature img {
-      position: absolute;
-      inset: 0;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .feature::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, #000e, #0007, transparent);
-    }
-
-    .feature-content {
-      position: relative;
-      z-index: 2;
-      padding: 35px;
-      max-width: 580px;
-    }
-
-    .feature-content h2 {
-      font-family: "Outfit", sans-serif;
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.05;
-      margin: 12px 0;
-    }
-
-    .feature-content p {
-      color: #ccc;
-      font-size: 13px;
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    /* DISCOVERY CARDS */
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .mini-card {
-      background: linear-gradient(140deg, #1d1d1d, #101010);
-      border: 1px solid var(--border);
-      padding: 22px;
-      border-radius: 5px;
-      transition: .3s;
-    }
-
-    .mini-card:hover {
-      border-color: var(--red);
-      transform: translateY(-4px);
-    }
-
-    .mini-card .icon {
-      color: var(--red);
-      font-size: 25px;
-      margin-bottom: 12px;
-    }
-
-    .mini-card h3 {
-      font-family: "Outfit", sans-serif;
-      font-size: 18px;
-    }
-
-    .mini-card p {
-      color: #aaa;
-      font-size: 12px;
-      line-height: 1.7;
-      margin-top: 8px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      margin-top: 70px;
-      padding: 50px 0 22px;
-      border-top: 1px solid var(--border);
-      background: #050505;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 30px;
-      padding-bottom: 35px;
-    }
-
-    .footer-grid h4 {
-      font-size: 12px;
-      letter-spacing: 1px;
-      margin-bottom: 15px;
-    }
-
-    .footer-grid p, .footer-grid a {
-      display: block;
-      color: #999;
-      font-size: 12px;
-      line-height: 1.8;
-      margin-bottom: 8px;
-    }
-
-    .footer-grid a:hover {
-      color: white;
-    }
-
-    .footer-bottom {
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      color: #777;
-      font-size: 11px;
-    }
-
-    .footer-bottom strong {
-      color: var(--red);
-    }
-
-    .no-results {
-      display: none;
-      padding: 25px;
-      text-align: center;
-      background: #171717;
-      color: #aaa;
-      border-radius: 5px;
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width: 1050px) {
-      .poster-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .nav-links {
-        gap: 13px;
-      }
-
-      .nav-links a {
-        font-size: 11px;
-      }
-    }
-
-    @media(max-width: 760px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        position: fixed;
-        top: 65px;
-        left: 0;
-        width: 100%;
-        height: calc(100dvh - 65px);
-        padding: 20px 5%;
-        background: #080808;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        transform: translateX(-100%);
-        transition: .3s;
-      }
-
-      .nav-links.open {
-        transform: translateX(0);
-      }
-
-      .nav-links li {
-        border-bottom: 1px solid var(--border);
-      }
-
-      .nav-links a {
-        display: block;
-        padding: 16px 0;
-        font-size: 15px;
-      }
-
-      .nav-actions .red-btn {
-        display: none;
-      }
-
-      .hero {
-        min-height: 620px;
-        height: 82vh;
-      }
-
-      .hero::before {
-        background:
-          linear-gradient(0deg, #080808, #0004 75%),
-          url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80") center/cover;
-      }
-
-      .hero-content {
-        margin-left: 5%;
-        padding-right: 5%;
-      }
-
-      .hero h1 {
-        font-size: clamp(48px, 13vw, 75px);
-        letter-spacing: -3px;
-      }
-
-      .hero p {
-        font-size: 13px;
-      }
-
-      .poster-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-
-      .poster {
-        height: 150px;
-      }
-
-      .poster-info h3 {
-        font-size: 14px;
-      }
-
-      .rail {
-        grid-auto-columns: 195px;
-      }
-
-      .rail-card img {
-        height: 120px;
-      }
-
-      .mini-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-content {
-        padding: 24px;
-      }
-
-      .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px 15px;
-      }
-
-      .footer-brand {
-        grid-column: 1/-1;
-      }
-    }
-
-    @media(max-width: 380px) {
-      .logo {
-        font-size: 30px;
-      }
-
-      .poster {
-        height: 130px;
-      }
-
-      .poster-info h3 {
-        font-size: 12px;
-      }
-    }
-
-    @media(prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
 
 <body>
 
-<header class="header" id="header">
-  <div class="container nav">
-    <a href="index.html" class="logo">VYRO</a>
+  <!-- HEADER -->
+  <header class="header" id="header">
 
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="ai.html">AI & Tech</a></li>
-      <li><a href="science.html">Science</a></li>
-      <li><a href="travel.html">Travel</a></li>
-      <li><a href="jobs.html">Careers</a></li>
-      <li><a href="world.html">World</a></li>
-      <li><a href="education.html">Education</a></li>
-    </ul>
+    <a href="index.html" class="brand" aria-label="VYRO Home">
+      <span class="brand-symbol">V</span>
+      <span>VYRO<span class="brand-dot">.</span></span>
+    </a>
 
-    <div class="nav-actions">
-      <button class="search-toggle" id="searchToggle" aria-label="Search">⌕</button>
-      <a href="explore.html" class="red-btn">EXPLORE ↗</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav class="navigation" id="navigation">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="ai.html" class="nav-link">AI Discovery</a>
+      <a href="#featured" class="nav-link">Featured</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="search-button" id="searchButton" aria-label="Search VYRO">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16 16 5 5"></path>
+        </svg>
+      </button>
+
+      <a href="ai.html" class="header-cta">Explore AI <span>↗</span></a>
+
+      <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
     </div>
-  </div>
-</header>
 
-<div class="search-panel" id="searchPanel">
-  <div class="container">
+  </header>
+
+  <!-- SEARCH PANEL -->
+  <div class="search-panel" id="searchPanel" hidden>
     <div class="search-box">
-      <input id="siteSearch" type="search" placeholder="Search AI, Travel, Science, Jobs...">
-      <button id="searchButton">SEARCH</button>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m16 16 5 5"></path>
+      </svg>
+
+      <input
+        type="search"
+        id="siteSearch"
+        placeholder="Search VYRO..."
+        aria-label="Search VYRO"
+      >
+
+      <button id="closeSearch" aria-label="Close search">✕</button>
     </div>
-    <p class="search-note" id="searchNote">Search VYRO categories and open their dedicated pages.</p>
+    <p class="search-hint">Explore AI tools and discoveries.</p>
   </div>
-</div>
 
-<main>
+  <main>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-content">
-      <div class="eyebrow"><span>●</span> WELCOME TO VYRO</div>
-      <h1>DISCOVER<br><span>BEYOND.</span></h1>
-      <p>
-        One destination. Endless discoveries.
-        Explore extraordinary places, powerful technology,
-        fascinating science and opportunities around the world.
-      </p>
-      <div class="hero-actions">
-        <a href="explore.html" class="hero-btn primary">▶ EXPLORE NOW</a>
-        <a href="about.html" class="hero-btn secondary">ⓘ ABOUT VYRO</a>
-      </div>
-    </div>
-  </section>
+    <!-- HERO -->
+    <section class="hero">
 
-  <!-- MAIN CATEGORIES -->
-  <section class="section container">
-    <div class="section-heading">
-      <div>
-        <h2>Explore VYRO</h2>
-        <p>Choose a world. Start discovering.</p>
-      </div>
-      <a href="explore.html" class="view-all">VIEW ALL →</a>
-    </div>
+      <div class="hero-background"></div>
 
-    <div class="poster-grid">
+      <div class="hero-content">
 
-      <a href="ai.html" class="poster searchable" data-search="ai artificial intelligence technology tools">
-        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700&q=85" alt="AI technology" loading="lazy">
-        <div class="poster-info">
-          <small>01 / TECHNOLOGY</small>
-          <h3>AI & Technology</h3>
-          <p>Discover the future.</p>
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          YOUR DISCOVERY STARTS HERE
         </div>
-      </a>
 
-      <a href="science.html" class="poster searchable" data-search="science mystery space universe">
-        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=85" alt="Space and science" loading="lazy">
-        <div class="poster-info">
-          <small>02 / DISCOVERY</small>
-          <h3>Science & Mystery</h3>
-          <p>Question everything.</p>
+        <h1>
+          The world is changing.<br>
+          <span>Discover what's next.</span>
+        </h1>
+
+        <p class="hero-description">
+          Explore artificial intelligence, discover powerful tools
+          and understand the ideas shaping our future.
+        </p>
+
+        <div class="hero-actions">
+          <a href="ai.html" class="primary-button">
+            <span class="play-icon">▶</span>
+            Explore AI Discovery
+          </a>
+
+          <a href="#featured" class="secondary-button">
+            Discover VYRO <span>↓</span>
+          </a>
         </div>
-      </a>
 
-      <a href="travel.html" class="poster searchable" data-search="travel tourism destinations hotels flights">
-        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700&q=85" alt="Travel destination" loading="lazy">
-        <div class="poster-info">
-          <small>03 / WORLD</small>
-          <h3>Travel & Places</h3>
-          <p>Find your next journey.</p>
+        <div class="hero-meta">
+          <span>01 — EXPLORE</span>
+          <span class="meta-line"></span>
+          <span>THINK BEYOND</span>
         </div>
-      </a>
 
-      <a href="jobs.html" class="poster searchable" data-search="jobs careers government private remote">
-        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700&q=85" alt="Careers" loading="lazy">
-        <div class="poster-info">
-          <small>04 / OPPORTUNITY</small>
-          <h3>Jobs & Careers</h3>
-          <p>Find new opportunities.</p>
-        </div>
-      </a>
-
-      <a href="world.html" class="poster searchable" data-search="world geography countries maps facts">
-        <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=700&q=85" alt="World exploration" loading="lazy">
-        <div class="poster-info">
-          <small>05 / GLOBAL</small>
-          <h3>World Explorer</h3>
-          <p>Explore our planet.</p>
-        </div>
-      </a>
-
-      <a href="education.html" class="poster searchable" data-search="education student learning quiz">
-        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&q=85" alt="Education" loading="lazy">
-        <div class="poster-info">
-          <small>06 / KNOWLEDGE</small>
-          <h3>Education & Quiz</h3>
-          <p>Learn something new.</p>
-        </div>
-      </a>
-
-      <a href="gaming.html" class="poster searchable" data-search="gaming games esports guides">
-        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700&q=85" alt="Gaming" loading="lazy">
-        <div class="poster-info">
-          <small>07 / ENTERTAINMENT</small>
-          <h3>Gaming Hub</h3>
-          <p>Enter the game world.</p>
-        </div>
-      </a>
-
-      <a href="tools.html" class="poster searchable" data-search="tools calculator pdf converters productivity">
-        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=85" alt="Digital tools" loading="lazy">
-        <div class="poster-info">
-          <small>08 / PRODUCTIVITY</small>
-          <h3>Everyday Tools</h3>
-          <p>Make life easier.</p>
-        </div>
-      </a>
-
-      <a href="comparisons.html" class="poster searchable" data-search="technology comparison gadgets products software">
-        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=85" alt="Technology comparison" loading="lazy">
-        <div class="poster-info">
-          <small>09 / COMPARE</small>
-          <h3>Tech Comparisons</h3>
-          <p>Choose with confidence.</p>
-        </div>
-      </a>
-
-      <a href="discovery.html" class="poster searchable" data-search="interactive discovery experiments quizzes">
-        <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=700&q=85" alt="Interactive discovery" loading="lazy">
-        <div class="poster-info">
-          <small>10 / INTERACTIVE</small>
-          <h3>Interactive Discovery</h3>
-          <p>Think. Test. Discover.</p>
-        </div>
-      </a>
-
-    </div>
-    <div class="no-results" id="noResults">No matching category found.</div>
-  </section>
-
-  <!-- AI ROW -->
-  <section class="section container">
-    <div class="section-heading">
-      <div>
-        <h2>Inside the Future</h2>
-        <p>Explore technology changing our world.</p>
-      </div>
-      <a href="ai.html" class="view-all">EXPLORE AI →</a>
-    </div>
-
-    <div class="rail">
-      <a href="ai.html" class="rail-card searchable" data-search="artificial intelligence ai">
-        <div class="rail-image">
-          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80" alt="Artificial intelligence" loading="lazy">
-          <span class="tag">AI</span>
-        </div>
-        <div class="rail-info">
-          <h3>Artificial Intelligence</h3>
-          <p>Understand AI and its possibilities.</p>
-          <span class="card-link">EXPLORE ↗</span>
-        </div>
-      </a>
-
-      <a href="ai.html" class="rail-card searchable" data-search="future technology innovation">
-        <div class="rail-image">
-          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80" alt="Global technology" loading="lazy">
-          <span class="tag">FUTURE</span>
-        </div>
-        <div class="rail-info">
-          <h3>Connected World</h3>
-          <p>Explore the future of technology.</p>
-          <span class="card-link">EXPLORE ↗</span>
-        </div>
-      </a>
-
-      <a href="ai.html" class="rail-card searchable" data-search="robot robotics engineering">
-        <div class="rail-image">
-          <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=80" alt="Robotics" loading="lazy">
-          <span class="tag">ROBOTICS</span>
-        </div>
-        <div class="rail-info">
-          <h3>Robotics</h3>
-          <p>Discover machines and engineering.</p>
-          <span class="card-link">EXPLORE ↗</span>
-        </div>
-      </a>
-
-      <a href="comparisons.html" class="rail-card searchable" data-search="cybersecurity digital internet">
-        <div class="rail-image">
-          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80" alt="Cybersecurity" loading="lazy">
-          <span class="tag">DIGITAL</span>
-        </div>
-        <div class="rail-info">
-          <h3>Digital World</h3>
-          <p>Understand our connected lives.</p>
-          <span class="card-link">EXPLORE ↗</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- TRAVEL FEATURE -->
-  <section class="container">
-    <div class="feature">
-      <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600&q=85" alt="Beautiful travel destination" loading="lazy">
-      <div class="feature-content">
-        <div class="eyebrow"><span>●</span> THE WORLD IS WAITING</div>
-        <h2>YOUR NEXT JOURNEY STARTS HERE.</h2>
-        <p>Discover remarkable destinations, attractions, travel inspiration and planning resources.</p>
-        <a href="travel.html" class="red-btn">EXPLORE DESTINATIONS ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCIENCE ROW -->
-  <section class="section container">
-    <div class="section-heading">
-      <div>
-        <h2>Mysteries of Our Universe</h2>
-        <p>Big questions. Fascinating discoveries.</p>
-      </div>
-      <a href="science.html" class="view-all">SCIENCE HUB →</a>
-    </div>
-
-    <div class="rail">
-      <a href="science.html" class="rail-card">
-        <div class="rail-image">
-          <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&q=80" alt="Earth from space" loading="lazy">
-          <span class="tag">SPACE</span>
-        </div>
-        <div class="rail-info">
-          <h3>Beyond Earth</h3>
-          <p>Explore planets and galaxies.</p>
-          <span class="card-link">DISCOVER ↗</span>
-        </div>
-      </a>
-
-      <a href="science.html" class="rail-card">
-        <div class="rail-image">
-          <img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?w=600&q=80" alt="Ocean" loading="lazy">
-          <span class="tag">OCEAN</span>
-        </div>
-        <div class="rail-info">
-          <h3>Deep Ocean</h3>
-          <p>Discover our mysterious oceans.</p>
-          <span class="card-link">DISCOVER ↗</span>
-        </div>
-      </a>
-
-      <a href="science.html" class="rail-card">
-        <div class="rail-image">
-          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=80" alt="Nature" loading="lazy">
-          <span class="tag">EARTH</span>
-        </div>
-        <div class="rail-info">
-          <h3>Our Planet</h3>
-          <p>Understand natural phenomena.</p>
-          <span class="card-link">DISCOVER ↗</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- CAREERS -->
-  <section class="section container">
-    <div class="section-heading">
-      <div>
-        <h2>Opportunities Ahead</h2>
-        <p>Explore career paths and professional possibilities.</p>
-      </div>
-      <a href="jobs.html" class="view-all">CAREER HUB →</a>
-    </div>
-
-    <div class="mini-grid">
-      <a href="jobs.html" class="mini-card">
-        <div class="icon">▣</div>
-        <h3>Government Careers</h3>
-        <p>Explore recruitment information and official government career resources.</p>
-      </a>
-
-      <a href="jobs.html" class="mini-card">
-        <div class="icon">◈</div>
-        <h3>Private Sector</h3>
-        <p>Discover company career pages and professional opportunities.</p>
-      </a>
-
-      <a href="jobs.html" class="mini-card">
-        <div class="icon">◎</div>
-        <h3>Global & Remote</h3>
-        <p>Explore internships, remote work and international careers.</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section class="section container">
-    <div class="section-heading">
-      <div>
-        <h2>Knowledge Is Power</h2>
-        <p>Learn, practise and challenge your understanding.</p>
-      </div>
-      <a href="education.html" class="view-all">LEARNING HUB →</a>
-    </div>
-
-    <div class="rail">
-      <a href="education.html" class="rail-card">
-        <div class="rail-image">
-          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80" alt="Study notes" loading="lazy">
-          <span class="tag">QUIZ</span>
-        </div>
-        <div class="rail-info">
-          <h3>Knowledge Challenges</h3>
-          <p>Test what you know.</p>
-          <span class="card-link">START LEARNING ↗</span>
-        </div>
-      </a>
-
-      <a href="education.html" class="rail-card">
-        <div class="rail-image">
-          <img src="https://images.unsplash.com/photo-1453738773917-9c3eff1db985?w=600&q=80" alt="Student studying" loading="lazy">
-          <span class="tag">STUDENTS</span>
-        </div>
-        <div class="rail-info">
-          <h3>Student Resources</h3>
-          <p>Explore learning resources.</p>
-          <span class="card-link">START LEARNING ↗</span>
-        </div>
-      </a>
-
-      <a href="world.html" class="rail-card">
-        <div class="rail-image">
-          <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=600&q=80" alt="World map" loading="lazy">
-          <span class="tag">WORLD FACTS</span>
-        </div>
-        <div class="rail-info">
-          <h3>World Knowledge</h3>
-          <p>Discover countries and cultures.</p>
-          <span class="card-link">DISCOVER ↗</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- GAMING -->
-  <section class="section container">
-    <div class="section-heading">
-      <div>
-        <h2>Enter the Gaming World</h2>
-        <p>Guides, gaming knowledge and digital entertainment.</p>
-      </div>
-      <a href="gaming.html" class="view-all">GAMING HUB →</a>
-    </div>
-
-    <div class="feature">
-      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1500&q=85" alt="Gaming setup" loading="lazy">
-      <div class="feature-content">
-        <div class="eyebrow"><span>●</span> GAMING DISCOVERY</div>
-        <h2>ENTER A NEW WORLD.</h2>
-        <p>Explore gaming guides, knowledge and entertainment.</p>
-        <a href="gaming.html" class="red-btn">ENTER GAMING HUB ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- TOOLS -->
-  <section class="section container">
-    <div class="section-heading">
-      <div>
-        <h2>Tools That Make Life Easier</h2>
-        <p>Useful digital utilities in one place.</p>
-      </div>
-      <a href="tools.html" class="view-all">TOOLS HUB →</a>
-    </div>
-
-    <div class="mini-grid">
-      <a href="tools.html" class="mini-card">
-        <div class="icon">＋</div>
-        <h3>Calculators & Converters</h3>
-        <p>Everyday calculations and unit conversions.</p>
-      </a>
-      <a href="tools.html" class="mini-card">
-        <div class="icon">▤</div>
-        <h3>PDF & Documents</h3>
-        <p>Explore document and PDF utilities.</p>
-      </a>
-      <a href="tools.html" class="mini-card">
-        <div class="icon">✧</div>
-        <h3>Creative Tools</h3>
-        <p>Discover image and productivity tools.</p>
-      </a>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-
-      <div>
-        <a href="index.html" class="logo">VYRO</a>
-        <p>Everything worth discovering. Explore the world, understand technology and discover new possibilities.</p>
       </div>
 
-      <div>
-        <h4>DISCOVER</h4>
-        <a href="ai.html">AI & Technology</a>
-        <a href="science.html">Science & Mystery</a>
-        <a href="world.html">World Explorer</a>
-        <a href="gaming.html">Gaming Hub</a>
+      <div class="hero-bottom">
+        <span>VYRO ORIGINAL DISCOVERY</span>
+        <span>SCROLL TO EXPLORE ↓</span>
       </div>
 
-      <div>
-        <h4>EXPLORE</h4>
-        <a href="travel.html">Travel & Places</a>
-        <a href="jobs.html">Jobs & Careers</a>
-        <a href="education.html">Education</a>
-        <a href="tools.html">Everyday Tools</a>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="section featured-section" id="featured">
+
+      <div class="section-heading">
+        <div>
+          <div class="section-label">START EXPLORING</div>
+          <h2>Discover <span>VYRO.</span></h2>
+          <p>Explore what's currently available on the platform.</p>
+        </div>
+
+        <a href="ai.html" class="text-link">
+          Explore AI Hub <span>↗</span>
+        </a>
       </div>
 
-      <div>
-        <h4>VYRO</h4>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Use</a>
+      <div class="featured-grid">
+
+        <!-- AI DISCOVERY -->
+        <a href="ai.html" class="feature-card ai-feature">
+
+          <div class="feature-image ai-image">
+            <div class="image-glow"></div>
+
+            <div class="ai-orbit">
+              <span class="orbit-center">AI</span>
+              <span class="orbit-node node-one">✦</span>
+              <span class="orbit-node node-two">✧</span>
+              <span class="orbit-node node-three">⌘</span>
+            </div>
+
+            <span class="feature-number">01</span>
+          </div>
+
+          <div class="feature-info">
+            <div class="feature-category">TECHNOLOGY · AI</div>
+            <h3>AI Discovery</h3>
+            <p>Discover artificial intelligence tools and explore what they can do.</p>
+            <span class="card-link">Explore collection ↗</span>
+          </div>
+
+        </a>
+
+        <!-- CHATGPT -->
+        <a href="chatgpt.html" class="feature-card chatgpt-feature">
+
+          <div class="feature-image chatgpt-image">
+
+            <div class="chatgpt-logo">
+              <img
+                src="https://cdn.simpleicons.org/openai/FFFFFF"
+                alt="OpenAI logo"
+                loading="lazy"
+                width="65"
+                height="65"
+              >
+            </div>
+
+            <span class="feature-number">02</span>
+          </div>
+
+          <div class="feature-info">
+            <div class="feature-category">AI TOOL · OPENAI</div>
+            <h3>ChatGPT</h3>
+            <p>Explore the AI assistant, its capabilities and practical uses.</p>
+            <span class="card-link">View tool profile ↗</span>
+          </div>
+
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section">
+
+      <div class="about-inner">
+        <div class="about-label">THE VYRO IDEA</div>
+
+        <h2>
+          Curiosity leads<br>
+          to <span>discovery.</span>
+        </h2>
+
+        <p>
+          VYRO is a discovery platform built to make technology
+          and useful information easier to explore.
+          One discovery at a time.
+        </p>
+
+        <a href="ai.html" class="text-link">
+          Start exploring <span>↗</span>
+        </a>
+      </div>
+
+      <div class="about-mark" aria-hidden="true">V</div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-main">
+
+      <a href="index.html" class="brand footer-brand">
+        <span class="brand-symbol">V</span>
+        <span>VYRO<span class="brand-dot">.</span></span>
+      </a>
+
+      <p>Everything worth discovering.</p>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="ai.html">AI Discovery</a>
+        <a href="chatgpt.html">ChatGPT</a>
       </div>
 
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="year"></span> <strong>VYRO</strong>. All rights reserved.</span>
-      <span>DISCOVER. UNDERSTAND. EXPLORE.</span>
+      <span>© <span id="currentYear"></span> VYRO. All rights reserved.</span>
+      <span>DISCOVER WHAT'S NEXT.</span>
     </div>
-  </div>
-</footer>
 
-<script>
-  // Header background
-  const header = document.getElementById("header");
+  </footer>
 
-  window.addEventListener("scroll", () => {
-    header.classList.toggle("scrolled", window.scrollY > 40);
-  });
-
-  // Mobile menu
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-
-  function closeMenu() {
-    navLinks.classList.remove("open");
-    menuToggle.textContent = "☰";
-    menuToggle.setAttribute("aria-expanded", "false");
-  }
-
-  menuToggle.addEventListener("click", () => {
-    const open = navLinks.classList.toggle("open");
-    menuToggle.textContent = open ? "✕" : "☰";
-    menuToggle.setAttribute("aria-expanded", String(open));
-  });
-
-  navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  // Search panel
-  const searchToggle = document.getElementById("searchToggle");
-  const searchPanel = document.getElementById("searchPanel");
-  const siteSearch = document.getElementById("siteSearch");
-  const searchButton = document.getElementById("searchButton");
-  const searchNote = document.getElementById("searchNote");
-  const noResults = document.getElementById("noResults");
-
-  searchToggle.addEventListener("click", () => {
-    searchPanel.classList.toggle("open");
-
-    if (searchPanel.classList.contains("open")) {
-      siteSearch.focus();
-    }
-  });
-
-  // Search and navigate to dedicated category pages
-  const pages = [
-    { terms: ["ai", "artificial intelligence", "technology", "robotics"], url: "ai.html" },
-    { terms: ["science", "mystery", "space", "universe", "ocean"], url: "science.html" },
-    { terms: ["travel", "tourism", "destination", "hotel", "flight"], url: "travel.html" },
-    { terms: ["job", "jobs", "career", "internship", "remote"], url: "jobs.html" },
-    { terms: ["world", "geography", "countries", "maps"], url: "world.html" },
-    { terms: ["education", "student", "quiz", "learning"], url: "education.html" },
-    { terms: ["gaming", "games", "esports"], url: "gaming.html" },
-    { terms: ["tools", "calculator", "pdf", "converter"], url: "tools.html" },
-    { terms: ["comparison", "compare", "gadgets", "software"], url: "comparisons.html" },
-    { terms: ["discovery", "interactive", "experiment"], url: "discovery.html" }
-  ];
-
-  function searchVYRO() {
-    const query = siteSearch.value.trim().toLowerCase();
-
-    if (!query) {
-      searchNote.textContent = "Enter a topic to search VYRO.";
-      return;
-    }
-
-    const match = pages.find(page =>
-      page.terms.some(term => term.includes(query) || query.includes(term))
-    );
-
-    if (match) {
-      window.location.href = match.url;
-    } else {
-      searchNote.textContent = "No matching category found. Try AI, Travel, Science, Jobs or Gaming.";
-    }
-  }
-
-  searchButton.addEventListener("click", searchVYRO);
-
-  siteSearch.addEventListener("keydown", event => {
-    if (event.key === "Enter") searchVYRO();
-
-    if (event.key === "Escape") {
-      searchPanel.classList.remove("open");
-      siteSearch.value = "";
-    }
-  });
-
-  // Current year
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+  <script src="assets/js/main.js" defer></script>
 
 </body>
 </html>
