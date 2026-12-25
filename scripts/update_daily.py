@@ -5,10 +5,11 @@ import os
 import html
 import calendar
 import time
+import hashlib
 
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlunparse
 from urllib.request import Request, urlopen
 
 import feedparser
@@ -78,6 +79,69 @@ def valid_url(value):
     return ""
 
 
+def normalize_source_url(value):
+    """
+    Removes fragments and common tracking parameters.
+    Keeps the actual publisher article URL.
+    """
+
+    value = valid_url(value)
+
+    if not value:
+        return ""
+
+    try:
+        parsed = urlparse(value)
+
+        tracking = {
+            "utm_source",
+            "utm_medium",
+            "utm_campaign",
+            "utm_term",
+            "utm_content",
+            "fbclid",
+            "gclid"
+        }
+
+        query_parts = []
+
+        for part in parsed.query.split("&"):
+            if not part:
+                continue
+
+            key = part.split("=", 1)[0].lower()
+
+            if key not in tracking:
+                query_parts.append(part)
+
+        return urlunparse((
+            parsed.scheme.lower(),
+            parsed.netloc.lower(),
+            parsed.path.rstrip("/"),
+            parsed.params,
+            "&".join(query_parts),
+            ""
+        ))
+
+    except Exception:
+        return value
+
+
+def create_story_id(source_url):
+    """
+    Stable ID based on normalized publisher URL.
+    Same URL always produces the same ID.
+    """
+
+    normalized = normalize_source_url(source_url)
+
+    digest = hashlib.sha256(
+        normalized.encode("utf-8")
+    ).hexdigest()[:16]
+
+    return "vyro-" + digest
+
+
 def clean_text(value):
     value = html.unescape(str(value or ""))
     value = re.sub(r"<[^>]+>", " ", value)
@@ -98,7 +162,6 @@ def is_useful_summary(value):
     if any(word in text for word in BOILERPLATE):
         return False
 
-    # Reject obvious navigation-heavy snippets.
     repeated = [
         "home home",
         "news news",
@@ -119,21 +182,27 @@ class RSSExtractor(HTMLParser):
         self.parts = []
         self.images = []
         self.skip_depth = 0
+        self.skip_tags = []
 
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
         attrs = dict(attrs)
 
         if tag in ("script", "style", "nav", "header", "footer"):
+            self.skip_tags.append(tag)
             self.skip_depth += 1
 
         if tag == "img":
             image = valid_url(attrs.get("src"))
+
             if image:
                 self.images.append(image)
 
     def handle_endtag(self, tag):
-        if tag.lower() in ("script", "style", "nav", "header", "footer"):
+        tag = tag.lower()
+
+        if tag in self.skip_tags:
+            self.skip_tags.remove(tag)
             self.skip_depth = max(0, self.skip_depth - 1)
 
     def handle_data(self, data):
@@ -152,6 +221,7 @@ class MetadataExtractor(HTMLParser):
         self.description = ""
         self.title = ""
         self.og_image = ""
+        self.inside_title = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -177,15 +247,15 @@ class MetadataExtractor(HTMLParser):
                 self.og_image = valid_url(attrs.get("content"))
 
         if tag.lower() == "title":
-            self._inside_title = True
+            self.inside_title = True
 
     def handle_data(self, data):
-        if getattr(self, "_inside_title", False) and not self.title:
+        if self.inside_title and not self.title:
             self.title = clean_text(data)
 
     def handle_endtag(self, tag):
         if tag.lower() == "title":
-            self._inside_title = False
+            self.inside_title = False
 
 
 def clean_html(value):
@@ -247,7 +317,6 @@ def extract_summary(entry, source_url):
     if is_useful_summary(summary):
         return summary[:500].strip(), images
 
-    # RSS description was poor: try public page metadata.
     metadata, _ = get_page_metadata(source_url)
 
     metadata = clean_text(metadata)
@@ -272,6 +341,7 @@ def extract_image(entry, html_images, source_url):
         for item in media:
             if isinstance(item, dict):
                 image = valid_url(item.get("url"))
+
                 if image:
                     return image
 
@@ -285,6 +355,7 @@ def extract_image(entry, html_images, source_url):
 
     for image in html_images:
         image = valid_url(image)
+
         if image:
             return image
 
@@ -337,7 +408,9 @@ def collect_items():
                 if not title or not source_url:
                     continue
 
-                if source_url in seen:
+                normalized_url = normalize_source_url(source_url)
+
+                if normalized_url in seen:
                     continue
 
                 published = extract_date(entry)
@@ -356,7 +429,8 @@ def collect_items():
                     source_url
                 )
 
-                collected.append({
+                story = {
+                    "id": create_story_id(source_url),
                     "title": title[:200],
                     "category": feed["category"],
                     "summary": summary,
@@ -364,11 +438,11 @@ def collect_items():
                     "source": get_source_name(source_url),
                     "source_url": source_url,
                     "image_url": image
-                })
+                }
 
-                seen.add(source_url)
+                collected.append(story)
+                seen.add(normalized_url)
 
-                # Avoid sending too many requests to publishers.
                 time.sleep(0.15)
 
         except Exception as error:
