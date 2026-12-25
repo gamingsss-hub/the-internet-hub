@@ -1,123 +1,368 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b18">
-  <meta name="description" content="VYRO is your internet intelligence hub. Discover insights, compare choices, investigate claims and verify price information.">
-  <title>VYRO — The Internet Intelligence Hub</title>
+
+  <title>VYRO — Discover, Compare, Investigate & Verify</title>
+  <meta name="description" content="Explore artificial intelligence, world news, science, technology, cybersecurity, education and internet investigations with VYRO.">
+  <meta name="keywords" content="AI research, internet investigations, technology discovery, science, cybersecurity, education, space, news">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://gamingsss-hub.github.io/the-internet-hub/">
+  <meta name="theme-color" content="#080808">
+
+  <meta property="og:title" content="VYRO — Explore What's Behind the Internet">
+  <meta property="og:description" content="Discover. Compare. Investigate. Verify.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gamingsss-hub.github.io/the-internet-hub/">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red:#e50914;
+      --bg:#080808;
+      --panel:#151515;
+      --muted:#a5a5a5;
+    }
+    * {box-sizing:border-box;margin:0;padding:0}
+    html {scroll-behavior:smooth}
+    body {
+      background:var(--bg);
+      color:#fff;
+      font-family:'DM Sans',sans-serif;
+    }
+    a {color:inherit;text-decoration:none}
+    button,input {font:inherit}
+    .navbar {
+      height:76px;padding:0 6%;
+      display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:20;
+      background:rgba(8,8,8,.94);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid #222;
+    }
+    .logo {
+      font:700 32px 'Space Grotesk',sans-serif;
+      letter-spacing:4px;color:var(--red);
+    }
+    .navlinks {display:flex;gap:28px;color:#ddd;font-size:14px}
+    .navlinks a:hover {color:var(--red)}
+    .nav-cta {
+      background:var(--red);padding:11px 19px;
+      border-radius:5px;font-weight:700;font-size:13px;
+    }
+    .hero {
+      min-height:540px;padding:100px 8% 85px;
+      display:flex;align-items:center;
+      background:
+       linear-gradient(90deg,#080808 5%,rgba(8,8,8,.91) 42%,rgba(8,8,8,.25)),
+       linear-gradient(0deg,#080808,transparent 55%),
+       url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=85') center/cover;
+    }
+    .hero-content {max-width:730px}
+    .eyebrow {
+      color:#ff525a;font-size:12px;font-weight:800;
+      letter-spacing:3px;margin-bottom:20px;
+    }
+    h1 {
+      font:700 clamp(44px,7vw,82px)/1.02 'Space Grotesk',sans-serif;
+      letter-spacing:-3px;margin-bottom:22px;
+    }
+    h1 span {color:var(--red)}
+    .hero p {
+      color:#d0d0d0;max-width:590px;
+      font-size:17px;line-height:1.8;
+    }
+    .hero-actions {display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+    .btn {
+      display:inline-flex;align-items:center;gap:9px;
+      padding:14px 22px;border-radius:5px;
+      font-weight:800;font-size:14px;
+      transition:.2s;
+    }
+    .btn:hover {transform:translateY(-3px)}
+    .btn-red {background:var(--red)}
+    .btn-dark {background:#ffffff20;border:1px solid #ffffff40}
+    .section {padding:48px 6%}
+    .section-heading {
+      display:flex;justify-content:space-between;
+      align-items:end;gap:15px;margin-bottom:24px;
+    }
+    .section-heading h2 {
+      font:700 clamp(23px,3vw,31px) 'Space Grotesk',sans-serif;
+    }
+    .section-heading p {color:var(--muted);font-size:13px;margin-top:7px}
+    .feature-grid {
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:17px;
+    }
+    .feature-card {
+      min-height:215px;padding:23px;
+      position:relative;overflow:hidden;
+      background:linear-gradient(145deg,#202020,#101010);
+      border:1px solid #292929;border-radius:9px;
+      transition:transform .25s,border-color .25s,background .25s;
+      display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .feature-card:hover {
+      transform:translateY(-7px) scale(1.015);
+      border-color:var(--red);
+      background:linear-gradient(145deg,#292020,#151010);
+    }
+    .feature-icon {
+      font-size:34px;width:58px;height:58px;
+      display:grid;place-items:center;
+      background:#e509141b;border-radius:12px;
+    }
+    .feature-card h3 {
+      font:700 19px 'Space Grotesk',sans-serif;
+      margin:20px 0 8px;
+    }
+    .feature-card p {
+      font-size:13px;color:#aaa;line-height:1.6;
+    }
+    .card-bottom {
+      display:flex;justify-content:space-between;
+      align-items:center;margin-top:20px;
+      color:#ff555c;font-size:12px;font-weight:800;
+    }
+    .discovery {background:#0d0d0d}
+    .search-wrap {margin:0 0 27px;max-width:520px}
+    .search-wrap input {
+      width:100%;padding:15px 18px;
+      border:1px solid #333;border-radius:6px;
+      outline:none;background:#171717;color:white;
+    }
+    .search-wrap input:focus {border-color:var(--red)}
+    .empty {color:#aaa;padding:25px 0;display:none}
+    .manifesto {
+      text-align:center;padding:90px 20px;
+      background:linear-gradient(180deg,#0d0d0d,#17090a);
+    }
+    .manifesto h2 {
+      font:700 clamp(30px,5vw,50px) 'Space Grotesk',sans-serif;
+      margin-bottom:15px;
+    }
+    .manifesto h2 span {color:var(--red)}
+    .manifesto p {color:#aaa;line-height:1.8}
+    footer {
+      padding:35px 6%;border-top:1px solid #242424;
+      display:flex;justify-content:space-between;
+      gap:20px;flex-wrap:wrap;color:#888;font-size:13px;
+    }
+    footer strong {color:var(--red);letter-spacing:3px}
+    @media(max-width:950px) {
+      .feature-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:600px) {
+      .navbar {height:65px;padding:0 5%}
+      .logo {font-size:26px}
+      .navlinks {gap:13px;font-size:12px}
+      .nav-cta {display:none}
+      .hero {min-height:500px;padding:80px 6%}
+      h1 {letter-spacing:-2px}
+      .hero p {font-size:15px}
+      .section {padding:37px 5%}
+      .feature-grid {gap:11px}
+      .feature-card {min-height:195px;padding:15px}
+      .feature-card h3 {font-size:16px}
+      .feature-card p {font-size:12px}
+      .feature-icon {width:48px;height:48px;font-size:27px}
+      footer {padding:27px 5%}
+    }
+  </style>
 </head>
+
 <body>
-  <div class="site-shell">
-    <header class="navbar">
-      <a class="brand" href="index.html" aria-label="VYRO home">
-        <span class="brand-mark">V</span>
-        <span>VYRO<span class="brand-dot">.</span><small>THE INTERNET HUB</small></span>
+
+<header class="navbar">
+  <a href="index.html" class="logo">VYRO</a>
+  <nav class="navlinks">
+    <a href="index.html">Home</a>
+    <a href="#explore">Explore</a>
+    <a href="#about">About</a>
+  </nav>
+  <a href="#explore" class="nav-cta">EXPLORE VYRO ↗</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">THE INTERNET INTELLIGENCE HUB</div>
+      <h1>Make the internet <span>make sense.</span></h1>
+      <p>
+        Discover new ideas, investigate information, explore emerging
+        technology and understand the world beyond the headlines.
+      </p>
+      <div class="hero-actions">
+        <a href="#explore" class="btn btn-red">▶ Explore VYRO</a>
+        <a href="reality-check.html" class="btn btn-dark">Discover Reality Check ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="explore">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">THE VYRO EXPERIENCE</div>
+        <h2>Featured Experiences</h2>
+        <p>Investigate, compare and explore the internet.</p>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <a class="feature-card" href="reality-check.html">
+        <div>
+          <div class="feature-icon">◉</div>
+          <h3>Reality Check</h3>
+          <p>Explore claims, public information, evidence and sources.</p>
+        </div>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
       </a>
 
-      <nav class="nav-links">
-        <a class="active" href="index.html">Home</a>
-        <a href="#explore">Explore</a>
-        <a href="#about">About</a>
-      </nav>
-
-      <a class="nav-cta" href="#explore">Explore VYRO <span>↗</span></a>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div class="hero-glow"></div>
-        <div class="hero-content">
-          <div class="status-pill"><span class="status-dot"></span> YOUR INTERNET INTELLIGENCE HUB</div>
-          <h1>Make the internet<br><span class="gradient-text">make sense.</span></h1>
-          <p class="hero-description">
-            One destination to question what you see, compare what matters,
-            investigate the unknown and make smarter decisions.
-          </p>
-          <div class="hero-actions">
-            <a class="primary-btn" href="#explore">Explore the platform <span>↗</span></a>
-            <a class="secondary-btn" href="#about">Discover VYRO</a>
-          </div>
-          <div class="hero-note"><span>✦</span> DISCOVER. COMPARE. INVESTIGATE. VERIFY.</div>
-        </div>
-        <div class="hero-orbit orbit-one"></div>
-        <div class="hero-orbit orbit-two"></div>
-        <div class="hero-core">V<span>Y</span></div>
-      </section>
-
-      <section class="section" id="explore">
-        <div class="section-heading">
-          <div>
-            <span class="section-kicker">THE VYRO EXPERIENCE</span>
-            <h2>Explore what matters.</h2>
-            <p>Four powerful ways to explore information and think smarter.</p>
-          </div>
-          <span class="section-count">01 — 04</span>
-        </div>
-
-        <div class="feature-grid">
-          <a class="feature-card card-blue" href="reality-check.html">
-            <div class="card-top"><span class="feature-icon">◉</span><span class="card-index">01</span></div>
-            <div class="card-content">
-              <span class="card-label">REAL-WORLD INSIGHTS</span>
-              <h3>Reality Check</h3>
-              <p>Explore reported updates, community observations and real-world information.</p>
-            </div>
-            <div class="card-bottom"><span>Explore feature</span><span class="arrow">↗</span></div>
-          </a>
-
-          <a class="feature-card card-purple" href="decision-arena.html">
-            <div class="card-top"><span class="feature-icon">⚖</span><span class="card-index">02</span></div>
-            <div class="card-content">
-              <span class="card-label">SMART COMPARISONS</span>
-              <h3>Decision Arena</h3>
-              <p>Put two choices side by side and explore the reasons behind each one.</p>
-            </div>
-            <div class="card-bottom"><span>Explore feature</span><span class="arrow">↗</span></div>
-          </a>
-
-          <a class="feature-card card-cyan" href="internet-detective.html">
-            <div class="card-top"><span class="feature-icon">⌕</span><span class="card-index">03</span></div>
-            <div class="card-content">
-              <span class="card-label">CURIOSITY & LOGIC</span>
-              <h3>Internet Detective</h3>
-              <p>Challenge your thinking with clues, puzzles, logic and online mysteries.</p>
-            </div>
-            <div class="card-bottom"><span>Explore feature</span><span class="arrow">↗</span></div>
-          </a>
-
-          <a class="feature-card card-orange" href="price-proof.html">
-            <div class="card-top"><span class="feature-icon">◇</span><span class="card-index">04</span></div>
-            <div class="card-content">
-              <span class="card-label">PRICE TRANSPARENCY</span>
-              <h3>Price Proof</h3>
-              <p>Compare submitted price information with dates, sources and product details.</p>
-            </div>
-            <div class="card-bottom"><span>Explore feature</span><span class="arrow">↗</span></div>
-          </a>
-        </div>
-      </section>
-
-      <section class="manifesto" id="about">
-        <div class="manifesto-symbol">V.</div>
+      <a class="feature-card" href="decision-arena.html">
         <div>
-          <span class="section-kicker">THE VYRO STANDARD</span>
-          <h2>Curiosity deserves<br><span class="gradient-text">better tools.</span></h2>
-          <p>VYRO is designed around a simple idea: information should be easier to explore, compare and question. We are building a place where curiosity meets clarity.</p>
+          <div class="feature-icon">⚖</div>
+          <h3>Decision Arena</h3>
+          <p>Compare options and understand different perspectives.</p>
         </div>
-      </section>
-    </main>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
+      </a>
 
-    <footer class="footer">
-      <a class="brand footer-brand" href="index.html"><span class="brand-mark">V</span><span>VYRO<span class="brand-dot">.</span><small>THE INTERNET HUB</small></span></a>
-      <p>Discover. Compare. Investigate. Verify.</p>
-      <span class="copyright">© <span id="year"></span> VYRO. All rights reserved.</span>
-    </footer>
-  </div>
-  <script src="app.js"></script>
+      <a class="feature-card" href="internet-detective.html">
+        <div>
+          <div class="feature-icon">⌕</div>
+          <h3>Internet Detective</h3>
+          <p>Learn how to examine online information and sources.</p>
+        </div>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
+      </a>
+
+      <a class="feature-card" href="price-proof.html">
+        <div>
+          <div class="feature-icon">◇</div>
+          <h3>Price Proof</h3>
+          <p>Explore product information and make smarter comparisons.</p>
+        </div>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section discovery">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">EXPLORE THE WORLD</div>
+        <h2>Discover More on VYRO</h2>
+        <p>Eight dedicated destinations. Countless things to learn.</p>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input id="categorySearch" type="search"
+        placeholder="Search categories... e.g. AI, Space, Science"
+        aria-label="Search VYRO categories">
+    </div>
+
+    <div class="feature-grid" id="categoryGrid">
+      <a class="feature-card" href="ai-investigation.html" data-search="ai artificial intelligence machine learning">
+        <div><div class="feature-icon">✳</div>
+          <h3>Artificial Intelligence</h3>
+          <p>Explore AI tools, research, learning and developments.</p></div>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
+      </a>
+
+      <a class="feature-card" href="news-investigation.html" data-search="world news current affairs journalism">
+        <div><div class="feature-icon">🌍</div>
+          <h3>World News</h3>
+          <p>Understand important stories and explore their sources.</p></div>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
+      </a>
+
+      <a class="feature-card" href="social-media.html" data-search="social media platforms internet">
+        <div><div class="feature-icon">▣</div>
+          <h3>Social Media</h3>
+          <p>Explore platforms, online trends and digital culture.</p></div>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
+      </a>
+
+      <a class="feature-card" href="science-discovery.html" data-search="science discovery physics biology">
+        <div><div class="feature-icon">⚗</div>
+          <h3>Science & Discovery</h3>
+          <p>Discover scientific ideas, experiments and breakthroughs.</p></div>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
+      </a>
+
+      <a class="feature-card" href="cyber-security.html" data-search="cyber security online safety privacy">
+        <div><div class="feature-icon">🛡</div>
+          <h3>Cyber & Security</h3>
+          <p>Learn about online safety, privacy and digital security.</p></div>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
+      </a>
+
+      <a class="feature-card" href="future-technology.html" data-search="future technology robotics innovation">
+        <div><div class="feature-icon">🤖</div>
+          <h3>Future Technology</h3>
+          <p>Explore emerging technologies and future possibilities.</p></div>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
+      </a>
+
+      <a class="feature-card" href="education-learning.html" data-search="education learning study knowledge">
+        <div><div class="feature-icon">▤</div>
+          <h3>Education & Learning</h3>
+          <p>Explore educational resources, concepts and study guides.</p></div>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
+      </a>
+
+      <a class="feature-card" href="space-universe.html" data-search="space universe astronomy planets">
+        <div><div class="feature-icon">🚀</div>
+          <h3>Space & Universe</h3>
+          <p>Discover planets, galaxies, astronomy and space science.</p></div>
+        <div class="card-bottom">EXPLORE <span>↗</span></div>
+      </a>
+    </div>
+    <p class="empty" id="emptyMessage">No matching category found.</p>
+  </section>
+
+  <section class="manifesto" id="about">
+    <div class="eyebrow">THE VYRO MISSION</div>
+    <h2>Look deeper. Think <span>smarter.</span></h2>
+    <p>
+      The internet is full of information. VYRO helps you explore it
+      with curiosity, critical thinking and responsible research.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div><strong>VYRO</strong><p style="margin-top:9px">Discover. Compare. Investigate. Verify.</p></div>
+  <div>Independent discovery and information platform.</div>
+  <div>© 2026 VYRO. All rights reserved.</div>
+</footer>
+
+<script>
+  const searchInput = document.getElementById('categorySearch');
+  const cards = [...document.querySelectorAll('#categoryGrid .feature-card')];
+  const emptyMessage = document.getElementById('emptyMessage');
+
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach(card => {
+      const text = (card.innerText + ' ' + card.dataset.search).toLowerCase();
+      const match = text.includes(query);
+      card.style.display = match ? 'flex' : 'none';
+      if (match) visible++;
+    });
+
+    emptyMessage.style.display = visible ? 'none' : 'block';
+  });
+</script>
+
 </body>
 </html>
