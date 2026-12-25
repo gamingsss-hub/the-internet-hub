@@ -1,12 +1,6 @@
 
-/* =========================================
-   VYRO — EDITORIAL STORY ENGINE
-   Dynamic stories, references and reading UX
-========================================= */
-
-const VYRO_DATA_FILE = "daily-content.json";
-
-/* ---------- HELPERS ---------- */
+const DATA_URL = "daily-content.json";
+const EDITORIAL_URL = "editorial-content.json";
 
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -14,732 +8,315 @@ function escapeHTML(value = "") {
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
-    "'": "&#039;"
+    "'": "&#39;"
   })[char]);
 }
 
-function safeURL(value) {
+function safeURL(value = "") {
   try {
-    const url = new URL(value);
-
-    if (!["https:", "http:"].includes(url.protocol)) {
-      return "";
-    }
-
-    return url.href;
+    const url = new URL(value, window.location.href);
+    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
   } catch {
     return "";
   }
 }
 
-function formatDate(value) {
-  if (!value) return "Date unavailable";
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "Date unavailable";
-  }
-
-  return date.toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
-}
-
-function getElement(id) {
-  return document.getElementById(id);
+function getParam(name) {
+  return new URLSearchParams(window.location.search).get(name);
 }
 
 function setText(id, value) {
-  const element = getElement(id);
-
-  if (element) {
-    element.textContent = value || "";
-  }
+  const element = document.getElementById(id);
+  if (element) element.textContent = value || "";
 }
 
 function setHTML(id, value) {
-  const element = getElement(id);
-
-  if (element) {
-    element.innerHTML = value;
-  }
+  const element = document.getElementById(id);
+  if (element) element.innerHTML = value || "";
 }
 
 function cleanText(value) {
-  return String(value || "")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function showEmptyMessage(id, message) {
-  const element = getElement(id);
-
-  if (!element) return;
-
-  element.replaceChildren();
-
-  const paragraph = document.createElement("p");
-  paragraph.textContent = message;
-
-  element.appendChild(paragraph);
-}
-
-/* ---------- MOBILE NAVIGATION ---------- */
-
-function initializeNavigation() {
-  const menuBtn = document.querySelector(".menu-btn");
-  const navLinks = document.querySelector(".nav-links");
-
-  if (!menuBtn || !navLinks) return;
-
-  menuBtn.addEventListener("click", () => {
-    const active = navLinks.classList.toggle("active");
-
-    menuBtn.setAttribute("aria-expanded", String(active));
-  });
-
-  navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("active");
-      menuBtn.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-/* ---------- READING PROGRESS ---------- */
-
-function initializeReadingProgress() {
-  const progress = document.createElement("div");
-
-  progress.className = "reading-progress";
-  progress.setAttribute("aria-hidden", "true");
-
-  document.body.prepend(progress);
-
-  function updateProgress() {
-    const scrollable =
-      document.documentElement.scrollHeight - window.innerHeight;
-
-    const percentage = scrollable > 0
-      ? (window.scrollY / scrollable) * 100
-      : 0;
-
-    progress.style.width =
-      `${Math.min(100, Math.max(0, percentage))}%`;
+  if (Array.isArray(value)) {
+    return value.map(item => {
+      if (typeof item === "string") return item;
+      return item?.text || item?.description || "";
+    }).filter(Boolean).join(" ");
   }
 
-  window.addEventListener("scroll", updateProgress, {
-    passive: true
-  });
+  if (typeof value === "object" && value !== null) {
+    return value.text || value.description || "";
+  }
 
-  window.addEventListener("resize", updateProgress);
-
-  updateProgress();
+  return typeof value === "string" ? value : "";
 }
 
-/* ---------- SHARE STORY ---------- */
+function renderParagraphs(id, value, fallback = "") {
+  const element = document.getElementById(id);
+  if (!element) return;
+
+  const paragraphs = Array.isArray(value)
+    ? value.map(cleanText).filter(Boolean)
+    : [cleanText(value || fallback)].filter(Boolean);
+
+  element.innerHTML = paragraphs.length
+    ? paragraphs.map(text => `<p>${escapeHTML(text)}</p>`).join("")
+    : "<p>Additional editorial information is not available yet.</p>";
+}
+
+function renderTimeline(value) {
+  const element = document.getElementById("storyTimeline");
+  if (!element) return;
+
+  if (!Array.isArray(value) || !value.length) {
+    element.innerHTML = "<p>No verified timeline is available yet.</p>";
+    return;
+  }
+
+  element.innerHTML = value.map(item => `
+    <article class="timeline-item">
+      <span>${escapeHTML(item.date || "Date unavailable")}</span>
+      <h3>${escapeHTML(item.title || "Development")}</h3>
+      <p>${escapeHTML(item.description || "")}</p>
+    </article>
+  `).join("");
+}
+
+function renderFactList(id, value) {
+  const element = document.getElementById(id);
+  if (!element) return;
+
+  if (!Array.isArray(value) || !value.length) {
+    element.innerHTML = "<li>No additional information available.</li>";
+    return;
+  }
+
+  element.innerHTML = value.map(item => {
+    const text = cleanText(item);
+    return text ? `<li>${escapeHTML(text)}</li>` : "";
+  }).join("");
+}
+
+function renderReferences(references, originalURL) {
+  const element = document.getElementById("storyReferences");
+  if (!element) return;
+
+  const list = Array.isArray(references) ? [...references] : [];
+
+  if (originalURL && !list.some(item => safeURL(item.url) === safeURL(originalURL))) {
+    list.push({
+      title: "Original publisher source",
+      url: originalURL,
+      description: "Original publication and source attribution."
+    });
+  }
+
+  element.innerHTML = list.map(item => {
+    const url = safeURL(item.url);
+    if (!url) return "";
+
+    return `
+      <article class="reference-item">
+        <h3>${escapeHTML(item.title || "Reference")}</h3>
+        <p>${escapeHTML(item.description || "")}</p>
+        <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">
+          Visit source ↗
+        </a>
+      </article>
+    `;
+  }).join("") || "<p>No references available.</p>";
+}
+
+function renderImage(story) {
+  const container = document.getElementById("storyImageContainer");
+  if (!container) return;
+
+  const imageURL = safeURL(story.image_url);
+
+  if (!imageURL) {
+    container.innerHTML = "";
+    return;
+  }
+
+  container.innerHTML = `
+    <img src="${escapeHTML(imageURL)}"
+         alt="${escapeHTML(story.title || "Editorial image")}"
+         loading="lazy">
+  `;
+
+  setText("storyImageCaption", "Image supplied by the original publisher, where available.");
+}
+
+function calculateReadingTime(story) {
+  const fields = [
+    story.introduction,
+    story.developments,
+    story.background,
+    story.analysis,
+    story.confirmed,
+    story.unknown
+  ];
+
+  const words = fields.map(cleanText).join(" ").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+function showError(message) {
+  const page = document.querySelector(".editorial-page, .story-page");
+  if (page) {
+    page.innerHTML = `<div class="story-error"><h2>Story unavailable</h2><p>${escapeHTML(message)}</p><a href="reality-check.html#daily">Back to Daily Updates</a></div>`;
+  }
+}
+
+function initializeNavigation() {
+  const menuButton = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".nav-links");
+
+  if (!menuButton || !nav) return;
+
+  menuButton.addEventListener("click", () => {
+    const expanded = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!expanded));
+    nav.classList.toggle("active");
+  });
+}
 
 function initializeShare(story) {
-  const button = getElement("shareStory");
-
+  const button = document.getElementById("shareStory");
   if (!button) return;
 
   button.addEventListener("click", async () => {
     const shareData = {
       title: story.title,
-      text: "Explore this VYRO editorial story.",
+      text: "Read this VYRO editorial story.",
       url: window.location.href
     };
 
     try {
       if (navigator.share) {
         await navigator.share(shareData);
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(window.location.href);
-
-        button.textContent = "LINK COPIED ✓";
-
-        setTimeout(() => {
-          button.textContent = "SHARE STORY ↗";
-        }, 2200);
       } else {
-        window.prompt("Copy this story link:", window.location.href);
+        await navigator.clipboard.writeText(window.location.href);
+        button.textContent = "LINK COPIED";
       }
     } catch (error) {
-      if (error.name !== "AbortError") {
-        console.error("VYRO share error:", error);
-      }
+      console.log("Share cancelled or unavailable.");
     }
   });
 }
 
-/* ---------- STORY IMAGE ---------- */
+function initializeProgress() {
+  const bar = document.querySelector(".reading-progress");
+  if (!bar) return;
 
-function showStoryImage(imageURL, title) {
-  const container = getElement("storyImageContainer");
+  function update() {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = total > 0 ? window.scrollY / total * 100 : 0;
+    bar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+  }
 
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+function renderRelatedStories(items, currentId) {
+  const container = document.getElementById("relatedStories");
   if (!container) return;
 
-  const image = safeURL(imageURL);
+  const related = items.filter(item => item.id !== currentId).slice(0, 3);
 
-  if (!image) return;
-
-  const img = document.createElement("img");
-
-  img.src = image;
-  img.alt = title || "VYRO editorial image";
-  img.loading = "eager";
-  img.referrerPolicy = "no-referrer";
-
-  img.addEventListener("error", () => {
-    img.remove();
-  });
-
-  container.appendChild(img);
+  container.innerHTML = related.map(item => `
+    <a class="related-story-card"
+       href="daily-story.html?id=${encodeURIComponent(item.id)}">
+      <span>${escapeHTML(item.category || "Editorial")}</span>
+      <h3>${escapeHTML(item.title || "Read story")}</h3>
+      <p>${escapeHTML(item.summary || "")}</p>
+    </a>
+  `).join("");
 }
-
-/* ---------- CONTENT RENDERING ---------- */
-
-function renderParagraphs(id, value, fallback) {
-  const container = getElement(id);
-
-  if (!container) return;
-
-  container.replaceChildren();
-
-  const entries = Array.isArray(value)
-    ? value
-    : [value];
-
-  const validEntries = entries
-    .map(item => {
-      if (typeof item === "string") return item;
-
-      return item && typeof item.text === "string"
-        ? item.text
-        : "";
-    })
-    .map(cleanText)
-    .filter(Boolean);
-
-  if (!validEntries.length) {
-    showEmptyMessage(id, fallback);
-    return;
-  }
-
-  validEntries.forEach(text => {
-    const paragraph = document.createElement("p");
-    paragraph.textContent = text;
-
-    container.appendChild(paragraph);
-  });
-}
-
-/* ---------- TIMELINE ---------- */
-
-function renderTimeline(items) {
-  const container = getElement("storyTimeline");
-
-  if (!container) return;
-
-  container.replaceChildren();
-
-  if (!Array.isArray(items) || !items.length) {
-    showEmptyMessage(
-      "storyTimeline",
-      "A dated timeline has not been provided for this story."
-    );
-    return;
-  }
-
-  items.forEach(item => {
-    if (!item || typeof item !== "object") return;
-
-    const title = cleanText(item.title);
-    const description = cleanText(item.description);
-    const date = cleanText(item.date);
-
-    if (!title || !description) return;
-
-    const article = document.createElement("article");
-    article.className = "timeline-item";
-
-    const dateElement = document.createElement("span");
-    dateElement.className = "timeline-date";
-    dateElement.textContent = date || "Date unavailable";
-
-    const heading = document.createElement("h3");
-    heading.textContent = title;
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = description;
-
-    article.append(dateElement, heading, paragraph);
-    container.appendChild(article);
-  });
-
-  if (!container.children.length) {
-    showEmptyMessage(
-      "storyTimeline",
-      "No verified timeline entries are available."
-    );
-  }
-}
-
-/* ---------- FACT CHECK ---------- */
-
-function renderFactList(id, items, fallback) {
-  const container = getElement(id);
-
-  if (!container) return;
-
-  container.replaceChildren();
-
-  if (!Array.isArray(items) || !items.length) {
-    showEmptyMessage(id, fallback);
-    return;
-  }
-
-  const list = document.createElement("ul");
-
-  items.forEach(item => {
-    const text = cleanText(
-      typeof item === "string" ? item : item?.text
-    );
-
-    if (!text) return;
-
-    const li = document.createElement("li");
-    li.textContent = text;
-
-    list.appendChild(li);
-  });
-
-  if (!list.children.length) {
-    showEmptyMessage(id, fallback);
-    return;
-  }
-
-  container.appendChild(list);
-}
-
-/* ---------- REFERENCES ---------- */
-
-function renderReferences(story) {
-  const container = getElement("storyReferences");
-
-  if (!container) return;
-
-  container.replaceChildren();
-
-  const references = Array.isArray(story.references)
-    ? [...story.references]
-    : [];
-
-  const originalURL = safeURL(story.source_url);
-
-  if (
-    originalURL &&
-    !references.some(ref => safeURL(ref?.url) === originalURL)
-  ) {
-    references.unshift({
-      title: story.source || "Original publication",
-      url: originalURL,
-      description: "Original publisher source."
-    });
-  }
-
-  if (!references.length) {
-    showEmptyMessage(
-      "storyReferences",
-      "No additional public references have been provided."
-    );
-    return;
-  }
-
-  references.forEach(reference => {
-    if (!reference || typeof reference !== "object") return;
-
-    const url = safeURL(reference.url);
-
-    if (!url) return;
-
-    const card = document.createElement("article");
-    card.className = "reference-item";
-
-    const heading = document.createElement("h3");
-    heading.textContent =
-      cleanText(reference.title) || "Public reference";
-
-    const description = document.createElement("p");
-    description.textContent =
-      cleanText(reference.description) ||
-      "Supporting public information.";
-
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "OPEN REFERENCE ↗";
-
-    card.append(heading, description, link);
-    container.appendChild(card);
-  });
-
-  if (!container.children.length) {
-    showEmptyMessage(
-      "storyReferences",
-      "No valid public references are available."
-    );
-  }
-}
-
-/* ---------- RELATED STORIES ---------- */
-
-function renderRelatedStories(items, currentStory) {
-  const container = getElement("relatedStories");
-
-  if (!container) return;
-
-  container.replaceChildren();
-
-  const currentTitle = cleanText(currentStory.title).toLowerCase();
-  const currentCategory = cleanText(currentStory.category).toLowerCase();
-
-  const related = items
-    .filter(item => {
-      if (!item || typeof item !== "object") return false;
-
-      const title = cleanText(item.title).toLowerCase();
-
-      return (
-        title &&
-        title !== currentTitle &&
-        safeURL(item.source_url)
-      );
-    })
-    .sort((a, b) => {
-      const aMatch =
-        cleanText(a.category).toLowerCase() === currentCategory ? 1 : 0;
-
-      const bMatch =
-        cleanText(b.category).toLowerCase() === currentCategory ? 1 : 0;
-
-      return bMatch - aMatch;
-    })
-    .slice(0, 4);
-
-  if (!related.length) {
-    showEmptyMessage(
-      "relatedStories",
-      "More stories will appear here as new updates are published."
-    );
-    return;
-  }
-
-  const currentIndex = items.indexOf(currentStory);
-
-  related.forEach(item => {
-    const index = items.indexOf(item);
-
-    const card = document.createElement("article");
-    card.className = "related-story-card";
-
-    const category = document.createElement("span");
-    category.textContent =
-      cleanText(item.category || "DISCOVERY").toUpperCase();
-
-    const heading = document.createElement("h3");
-    heading.textContent = cleanText(item.title);
-
-    const link = document.createElement("a");
-
-    link.href = `daily-story.html?story=${index}`;
-    link.textContent = "EXPLORE STORY →";
-
-    card.append(category, heading, link);
-    container.appendChild(card);
-  });
-}
-
-/* ---------- STORY INTRODUCTION ---------- */
-
-function createIntroduction(story, summary) {
-  return cleanText(
-    story.introduction ||
-    story.description ||
-    summary
-  );
-}
-
-/* ---------- READING TIME ---------- */
-
-function calculateReadingTime(story) {
-  const sections = [
-    story.summary,
-    story.introduction,
-    story.developments,
-    story.background,
-    story.analysis
-  ];
-
-  const words = sections
-    .flat()
-    .filter(Boolean)
-    .join(" ")
-    .split(/\s+/)
-    .filter(Boolean).length;
-
-  const minutes = Math.max(1, Math.ceil(words / 200));
-
-  return `${minutes} MIN READ`;
-}
-
-/* ---------- ERROR STATE ---------- */
-
-function showStoryError() {
-  const page =
-    document.querySelector(".editorial-page") ||
-    document.querySelector(".story-page");
-
-  if (!page) return;
-
-  page.innerHTML = `
-    <section class="story-error">
-      <div class="story-label">VYRO / DAILY INTELLIGENCE</div>
-
-      <h1>
-        Story Not Found<span style="color:#e50914">.</span>
-      </h1>
-
-      <p>
-        This story may be unavailable or the link may be invalid.
-        Return to Reality Check to explore available updates.
-      </p>
-
-      <a href="reality-check.html#daily" class="btn-primary">
-        BACK TO DAILY UPDATES
-      </a>
-    </section>
-  `;
-}
-
-/* ---------- LOAD STORY ---------- */
 
 async function loadStory() {
-  const params = new URLSearchParams(window.location.search);
-  const storyIndex = params.get("story");
-  const index = Number(storyIndex);
-
-  if (
-    storyIndex === null ||
-    !Number.isInteger(index) ||
-    index < 0
-  ) {
-    showStoryError();
-    return;
-  }
-
   try {
-    const response = await fetch(
-      `${VYRO_DATA_FILE}?v=${Date.now()}`
-    );
+    const [dailyResponse, editorialResponse] = await Promise.all([
+      fetch(DATA_URL),
+      fetch(EDITORIAL_URL)
+    ]);
 
-    if (!response.ok) {
-      throw new Error("Unable to load VYRO stories.");
+    if (!dailyResponse.ok || !editorialResponse.ok) {
+      throw new Error("Could not load the story databases.");
     }
 
-    const data = await response.json();
+    const dailyData = await dailyResponse.json();
+    const editorialData = await editorialResponse.json();
 
-    const items = Array.isArray(data)
-      ? data
-      : Array.isArray(data.items)
-        ? data.items
-        : [];
+    const dailyItems = Array.isArray(dailyData.items) ? dailyData.items : [];
+    const editorialItems = Array.isArray(editorialData.articles)
+      ? editorialData.articles
+      : [];
 
-    /* Keep the same story filtering logic as Reality Check. */
+    const requestedId = getParam("id");
+    const requestedIndex = Number(getParam("story"));
 
-    const uniqueItems = [];
-    const seen = new Set();
+    let dailyStory = requestedId
+      ? dailyItems.find(item => item.id === requestedId)
+      : dailyItems[requestedIndex];
 
-    items.forEach(item => {
-      const title = cleanText(item?.title);
-      const source = safeURL(item?.source_url);
-
-      if (!title || !source) return;
-
-      const key = title.toLowerCase();
-
-      if (seen.has(key)) return;
-
-      seen.add(key);
-      uniqueItems.push(item);
-    });
-
-    const story = uniqueItems[index];
-
-    if (!story) {
-      showStoryError();
-      return;
+    if (!dailyStory) {
+      throw new Error("This story could not be found.");
     }
 
-    const title = cleanText(story.title);
-    const summary = cleanText(story.summary);
-    const sourceURL = safeURL(story.source_url);
-
-    if (!title || !sourceURL) {
-      showStoryError();
-      return;
-    }
-
-    /* PAGE METADATA */
-
-    document.title = `${title} | VYRO Editorial`;
-
-    const description = createIntroduction(story, summary);
-
-    const metaDescription = document.querySelector(
-      'meta[name="description"]'
+    const editorial = editorialItems.find(item =>
+      item.id === dailyStory.id ||
+      item.source_url === dailyStory.source_url
     );
 
-    if (metaDescription) {
-      metaDescription.content = description.slice(0, 160);
-    }
+    const story = editorial
+      ? { ...dailyStory, ...editorial }
+      : dailyStory;
 
-    const ogTitle = document.querySelector(
-      'meta[property="og:title"]'
-    );
+    document.title = `${story.title || "Daily Story"} | VYRO`;
 
-    if (ogTitle) {
-      ogTitle.content = title;
-    }
+    setText("storyCategory", story.category || "VYRO EDITORIAL");
+    setText("storyTitle", story.title);
+    setText("storyDate", story.date || "Date unavailable");
+    setText("storySource", story.source || "VYRO Editorial");
+    setText("storyReadingTime", `${calculateReadingTime(story)} MIN READ`);
 
-    const ogDescription = document.querySelector(
-      'meta[property="og:description"]'
-    );
+    renderParagraphs("storyIntroduction", story.introduction, story.summary);
+    renderParagraphs("storySummary", story.summary);
+    renderParagraphs("storyDevelopments", story.developments);
+    renderParagraphs("storyBackground", story.background);
+    renderParagraphs("storyAnalysis", story.analysis);
+    renderParagraphs("storyUpdates", story.updates);
+    renderParagraphs("storyEvidence", story.evidence);
 
-    if (ogDescription) {
-      ogDescription.content = description.slice(0, 200);
-    }
-
-    /* HEADER */
-
-    setText("storyTitle", title);
-
-    setText(
-      "storyCategory",
-      cleanText(story.category || "DISCOVERY").toUpperCase()
-    );
-
-    setText("storyDate", formatDate(story.date));
-
-    setText(
-      "storySource",
-      cleanText(story.source || "Public information")
-    );
-
-    setText("storyIntroduction", description);
-
-    setText("storyReadingTime", calculateReadingTime(story));
-
-    /* SUMMARY */
-
-    renderParagraphs(
-      "storySummary",
-      story.summary,
-      "No additional editorial overview is available for this story."
-    );
-
-    /* OPTIONAL EDITORIAL SECTIONS */
-
-    renderParagraphs(
-      "storyDevelopments",
-      story.developments,
-      "Detailed developments have not yet been added to this story."
-    );
-
-    renderParagraphs(
-      "storyBackground",
-      story.background,
-      "Additional background information is not currently available."
-    );
-
-    renderParagraphs(
-      "storyAnalysis",
-      story.analysis,
-      "VYRO analysis has not yet been added to this story."
-    );
-
-    renderParagraphs(
-      "storyUpdates",
-      story.updates,
-      "No additional verified updates have been added."
-    );
-
-    /* TIMELINE */
-
+    renderFactList("storyConfirmed", story.confirmed);
+    renderFactList("storyUnknown", story.unknown);
     renderTimeline(story.timeline);
+    renderReferences(story.references, dailyStory.source_url);
+    renderImage(dailyStory);
+    renderRelatedStories(editorialItems, story.id);
 
-    /* FACT CHECK */
+    setText("storyImageCaption", story.image_caption || "Editorial image. See the original source for image details.");
+    setText("storyEditorialNote", story.editorialNote || "VYRO editorial content is based on the references listed below.");
 
-    renderFactList(
-      "storyConfirmed",
-      story.confirmed,
-      "No additional confirmed findings have been provided."
-    );
+    const originalLink = document.getElementById("originalSource");
+    const originalURL = safeURL(dailyStory.source_url);
 
-    renderFactList(
-      "storyUnknown",
-      story.unknown,
-      "No additional open questions have been documented."
-    );
-
-    /* REFERENCES */
-
-    renderReferences(story);
-
-    /* ORIGINAL SOURCE */
-
-    const originalSource = getElement("originalSource");
-
-    if (originalSource) {
-      originalSource.href = sourceURL;
+    if (originalLink && originalURL) {
+      originalLink.href = originalURL;
+      originalLink.textContent = "VIEW ORIGINAL SOURCE ↗";
+      originalLink.target = "_blank";
+      originalLink.rel = "noopener noreferrer";
     }
-
-    /* IMAGE */
-
-    showStoryImage(story.image_url, title);
-
-    const imageCaption = getElement("storyImageCaption");
-
-    if (imageCaption) {
-      imageCaption.textContent = story.image_caption
-        ? cleanText(story.image_caption)
-        : "Image: publisher-provided media, where available.";
-    }
-
-    /* RELATED STORIES */
-
-    renderRelatedStories(uniqueItems, story);
-
-    /* INTERACTIONS */
 
     initializeShare(story);
-
-    initializeReadingProgress();
+    initializeProgress();
 
   } catch (error) {
-    console.error("VYRO Editorial Error:", error);
-    showStoryError();
+    console.error(error);
+    showError(error.message || "An unexpected error occurred.");
   }
 }
-
-/* ---------- INITIALIZE ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
   initializeNavigation();
