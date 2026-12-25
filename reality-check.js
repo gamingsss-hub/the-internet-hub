@@ -2,10 +2,11 @@
 /* =========================================
    VYRO — REALITY CHECK
    Daily Updates + Public Reports
+   Stable Editorial Story IDs
 ========================================= */
 
 const SUPABASE_URL = "https://qbwkaueqrilxezhtnddc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Ewu9qRUPRgN2evFCelDaow_sNo4G3g4";
+const SUPABASE_KEY = "sb_publishable_Ewu9qRUPRgN2evFCelDaow_SNo4G3g4";
 
 const supabase = window.supabase.createClient(
   SUPABASE_URL,
@@ -27,6 +28,7 @@ function escapeHTML(value = "") {
 function safeURL(value) {
   try {
     const url = new URL(value);
+
     return ["https:", "http:"].includes(url.protocol)
       ? url.href
       : "";
@@ -51,6 +53,35 @@ function formatDate(value) {
   });
 }
 
+function normalizeURL(value) {
+  const safe = safeURL(value);
+
+  if (!safe) return "";
+
+  try {
+    const url = new URL(safe);
+
+    url.hash = "";
+
+    [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_term",
+      "utm_content",
+      "fbclid",
+      "gclid"
+    ].forEach(parameter => {
+      url.searchParams.delete(parameter);
+    });
+
+    return url.href.replace(/\/$/, "");
+
+  } catch {
+    return safe;
+  }
+}
+
 /* ---------- MOBILE NAVIGATION ---------- */
 
 const menuBtn = document.querySelector(".menu-btn");
@@ -62,7 +93,7 @@ if (menuBtn && navLinks) {
 
     menuBtn.setAttribute(
       "aria-expanded",
-      navLinks.classList.contains("active")
+      String(navLinks.classList.contains("active"))
     );
   });
 
@@ -111,15 +142,27 @@ async function loadDailyContent() {
   `;
 
   try {
-    const response = await fetch(
-      `daily-content.json?v=${Date.now()}`
-    );
+    const [dailyResponse, editorialResponse] = await Promise.all([
+      fetch(`daily-content.json?v=${Date.now()}`),
+      fetch(`editorial-content.json?v=${Date.now()}`)
+    ]);
 
-    if (!response.ok) {
+    if (!dailyResponse.ok) {
       throw new Error("Daily content could not be loaded.");
     }
 
-    const data = await response.json();
+    const data = await dailyResponse.json();
+
+    // Editorial file is optional for the RSS feed.
+    let editorialArticles = [];
+
+    if (editorialResponse.ok) {
+      const editorialData = await editorialResponse.json();
+
+      editorialArticles = Array.isArray(editorialData.articles)
+        ? editorialData.articles
+        : [];
+    }
 
     const items = Array.isArray(data)
       ? data
@@ -136,7 +179,7 @@ async function loadDailyContent() {
 
       if (!title || !source) return;
 
-      const key = title.toLowerCase();
+      const key = normalizeURL(source);
 
       if (seen.has(key)) return;
 
@@ -154,19 +197,43 @@ async function loadDailyContent() {
         </p>
       `;
 
-      if (status) status.textContent = "No updates available";
+      if (status) {
+        status.textContent = "No updates available";
+      }
+
       return;
     }
 
-    feed.innerHTML = stories.map((item, index) => {
+    feed.innerHTML = stories.map(item => {
       const title = escapeHTML(item.title);
       const category = escapeHTML(item.category || "Discovery");
+
       const summary = escapeHTML(
         item.summary || "Explore this public information update."
       );
 
       const date = formatDate(item.date);
       const image = safeURL(item.image_url);
+
+      const storyId = String(item.id || "").trim();
+
+      // Match editorial by stable ID or normalized source URL.
+      const editorial = editorialArticles.find(article => {
+        const sameId = storyId && article.id === storyId;
+
+        const sameURL =
+          normalizeURL(article.source_url) &&
+          normalizeURL(article.source_url) ===
+          normalizeURL(item.source_url);
+
+        return sameId || sameURL;
+      });
+
+      // Use a stable ID for the story link.
+      // Old records without IDs temporarily use their source URL.
+      const storyLink = storyId
+        ? `daily-story.html?id=${encodeURIComponent(storyId)}`
+        : `daily-story.html?url=${encodeURIComponent(item.source_url)}`;
 
       const imageHTML = image
         ? `
@@ -196,7 +263,7 @@ async function loadDailyContent() {
         <article class="daily-card">
           <a
             class="daily-card-main"
-            href="daily-story.html?story=${index}"
+            href="${escapeHTML(storyLink)}"
             aria-label="Explore ${title}"
           >
             ${imageHTML}
@@ -211,18 +278,13 @@ async function loadDailyContent() {
               <p>${summary}</p>
 
               <span class="daily-open-link">
-                EXPLORE STORY →
+                ${editorial ? "READ VYRO INVESTIGATION →" : "EXPLORE STORY →"}
               </span>
             </div>
           </a>
         </article>
       `;
     }).join("");
-
-    /*
-      Save the same ordered story list for the detail page.
-      The detail page also fetches daily-content.json directly.
-    */
 
     if (status) {
       status.textContent = `${stories.length} recent updates`;
@@ -325,12 +387,15 @@ if (reportForm) {
     const title = String(formData.get("title") || "").trim();
     const category = String(formData.get("category") || "").trim();
     const location = String(formData.get("location") || "").trim();
+
     const observationDate = String(
       formData.get("observation_date") || ""
     ).trim();
+
     const description = String(
       formData.get("description") || ""
     ).trim();
+
     const sourceRaw = String(
       formData.get("source_url") || ""
     ).trim();
@@ -375,6 +440,7 @@ if (reportForm) {
 
       message.textContent =
         "Submission failed. Please check your connection and try again.";
+
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = "SUBMIT REPORT";
