@@ -831,3 +831,63 @@ button, input, select, textarea {
     scroll-behavior: auto !important;
   }
 }
+/* VYRO DAILY STORY CARDS */
+
+.daily-card-main {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.daily-card-image {
+  height: 205px;
+  position: relative;
+  overflow: hidden;
+  background: #171717;
+}
+
+.daily-card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.daily-card:hover .daily-card-image img {
+  transform: scale(1.06);
+}
+
+.daily-image-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: radial-gradient(circle, #382025, #111 70%);
+}
+
+.daily-image-fallback span {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.daily-image-fallback small {
+  color: #e50914;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+.daily-open-link {
+  display: inline-block;
+  margin-top: 19px;
+  font-size: 10px;
+  color: white;
+  font-weight: 800;
+}
+
+.daily-card:hover .daily-open-link {
+  color: #e50914;
+}
