@@ -4,23 +4,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Report Details | VYRO</title>
-<meta name="description" content="Explore public reports, evidence and sources on VYRO.">
+<meta name="description" content="Explore public reports, evidence and investigation updates on VYRO.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
   --bg:#08090d;
   --panel:#11131a;
+  --panel2:#151822;
   --border:#252936;
   --text:#f5f5f7;
   --muted:#9298a8;
   --red:#ed263d;
   --green:#35d49a;
+  --yellow:#e7c77b;
+  --blue:#75aaff;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   background:var(--bg);
@@ -28,82 +36,114 @@ body{
   font-family:'DM Sans',sans-serif;
   min-height:100vh;
 }
+
 nav{
-  height:75px;
+  min-height:75px;
   padding:0 7%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   border-bottom:1px solid var(--border);
   background:#0a0b10;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
+
 .logo{
-  font-family:'Space Grotesk';
+  font-family:'Space Grotesk',sans-serif;
   font-size:27px;
   font-weight:700;
   letter-spacing:2px;
 }
+
 .logo span{color:var(--red)}
+
 nav a,.back{
   color:white;
   text-decoration:none;
-  font-weight:600;
+  font-weight:700;
+  transition:.2s;
 }
+
 nav a:hover,.back:hover{color:var(--red)}
+
 .container{
-  width:min(900px,90%);
+  width:min(950px,90%);
   margin:55px auto;
 }
+
 .eyebrow{
   color:var(--red);
   font-weight:800;
   letter-spacing:2px;
   font-size:12px;
 }
+
+h1,h2,h3{
+  font-family:'Space Grotesk',sans-serif;
+}
+
 h1{
-  font-family:'Space Grotesk';
   font-size:clamp(30px,5vw,48px);
   margin:14px 0;
   overflow-wrap:anywhere;
 }
-.subtitle{color:var(--muted);line-height:1.7}
+
+.subtitle{
+  color:var(--muted);
+  line-height:1.8;
+}
+
 .card{
   background:var(--panel);
   border:1px solid var(--border);
   border-radius:18px;
   padding:27px;
-  margin-top:25px;
+  margin-top:24px;
+  overflow:hidden;
 }
+
 .status{
   display:inline-flex;
   padding:9px 13px;
   border-radius:30px;
   color:var(--green);
   background:#123329;
-  font-size:12px;
+  font-size:11px;
   font-weight:800;
-  letter-spacing:.5px;
+  letter-spacing:.7px;
 }
+
 .grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px;
+  gap:22px;
   margin-top:25px;
 }
+
 .label{
   color:var(--muted);
-  font-size:12px;
+  font-size:11px;
   text-transform:uppercase;
-  letter-spacing:1px;
-  margin-bottom:7px;
+  letter-spacing:1.3px;
+  margin-bottom:8px;
+  font-weight:800;
 }
-.value{font-weight:700;overflow-wrap:anywhere}
+
+.value{
+  font-weight:700;
+  overflow-wrap:anywhere;
+  line-height:1.6;
+}
+
 .description{
   line-height:1.9;
   color:#d8dbe4;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
 }
+
 .source{
   display:inline-block;
   background:var(--red);
@@ -113,37 +153,211 @@ h1{
   border-radius:9px;
   font-weight:700;
   margin-top:12px;
+  transition:.2s;
+  overflow-wrap:anywhere;
 }
-.source:hover{opacity:.85}
+
+.source:hover{
+  opacity:.85;
+  transform:translateY(-2px);
+}
+
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+
+.section-heading h2{
+  font-size:23px;
+  margin:0;
+}
+
+.section-number{
+  color:var(--red);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.count{
+  background:#252936;
+  color:#dce0eb;
+  border:1px solid #343a49;
+  padding:6px 11px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.record{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:20px;
+  margin-top:14px;
+  transition:.2s;
+}
+
+.record:hover{
+  border-color:#41495b;
+  transform:translateY(-2px);
+}
+
+.record h3{
+  font-size:17px;
+  margin:0 0 10px;
+  overflow-wrap:anywhere;
+}
+
+.record p{
+  color:#c4c9d5;
+  line-height:1.8;
+  font-size:14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.record-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 15px;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:15px;
+  padding-top:13px;
+  border-top:1px solid var(--border);
+}
+
+.type-tag{
+  display:inline-block;
+  color:var(--blue);
+  background:#17263c;
+  border:1px solid #263e5f;
+  border-radius:6px;
+  padding:5px 9px;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:12px;
+}
+
+.evidence-link{
+  display:inline-block;
+  color:#ff6878;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:800;
+  margin-top:8px;
+}
+
+.evidence-link:hover{text-decoration:underline}
+
+.empty{
+  border:1px dashed #343a49;
+  background:#0e1016;
+  border-radius:12px;
+  padding:25px 18px;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.7;
+  font-size:13px;
+}
+
+.loading{
+  text-align:center;
+  padding:65px 15px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.error{color:#ff7785}
+
 .note{
-  color:#e7c77b;
+  color:var(--yellow);
   background:#2b2416;
   border:1px solid #574626;
-  padding:15px;
+  padding:17px;
   border-radius:12px;
-  line-height:1.7;
+  line-height:1.8;
   font-size:13px;
   margin-top:22px;
 }
+
+.id{
+  font-size:12px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+.timeline{
+  position:relative;
+  padding-left:23px;
+}
+
+.timeline:before{
+  content:"";
+  position:absolute;
+  left:5px;
+  top:7px;
+  bottom:10px;
+  width:2px;
+  background:#303747;
+}
+
+.timeline .record{
+  position:relative;
+}
+
+.timeline .record:before{
+  content:"";
+  position:absolute;
+  left:-25px;
+  top:23px;
+  width:10px;
+  height:10px;
+  background:var(--red);
+  border:3px solid var(--bg);
+  border-radius:50%;
+}
+
 .footer{
   text-align:center;
   color:var(--muted);
   border-top:1px solid var(--border);
   padding:30px 15px;
   font-size:13px;
+  line-height:1.8;
 }
-.loading{
-  text-align:center;
-  padding:65px 15px;
-  color:var(--muted);
+
+.back-bottom{
+  display:inline-block;
+  margin-top:28px;
+  color:white;
+  text-decoration:none;
+  font-weight:700;
+  padding:12px 18px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  transition:.2s;
 }
-.error{color:#ff7785}
-.id{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+
+.back-bottom:hover{
+  border-color:var(--red);
+  color:var(--red);
+}
+
 @media(max-width:600px){
-  nav{padding:0 5%}
+  nav{padding:0 5%;min-height:67px}
+  .logo{font-size:23px}
   .container{margin:35px auto}
-  .card{padding:20px}
-  .grid{grid-template-columns:1fr}
+  .card{padding:19px}
+  .grid{grid-template-columns:1fr;gap:18px}
+  .section-heading h2{font-size:20px}
 }
 </style>
 </head>
@@ -160,22 +374,30 @@ h1{
   <div class="eyebrow">VYRO INVESTIGATION DATABASE</div>
 
   <div id="loading" class="loading">
-    Loading report details...
+    Loading report and investigation records...
   </div>
 
   <div id="reportContent" hidden>
 
-    <div class="status" id="status">APPROVED</div>
+    <div class="status" id="status">
+      APPROVED · NOT AUTOMATICALLY VERIFIED
+    </div>
 
     <h1 id="title">Report Title</h1>
+
     <p class="subtitle">
-      Public report details and submitted information.
+      Public report details, submitted information, available evidence
+      and investigation updates.
     </p>
 
+    <!-- REPORT INFORMATION -->
+
     <section class="card">
+
       <div class="label">Report information</div>
 
       <div class="grid">
+
         <div>
           <div class="label">Category</div>
           <div class="value" id="category"></div>
@@ -195,33 +417,104 @@ h1{
           <div class="label">Submitted on</div>
           <div class="value" id="submittedDate"></div>
         </div>
+
       </div>
     </section>
 
-    <section class="card">
-      <div class="label">What was observed?</div>
-      <div class="description" id="description"></div>
-    </section>
+    <!-- DESCRIPTION -->
 
     <section class="card">
+
+      <div class="label">What was observed?</div>
+
+      <div class="description" id="description"></div>
+
+    </section>
+
+    <!-- ORIGINAL SOURCE -->
+
+    <section class="card">
+
       <div class="label">Original public source</div>
+
       <div id="sourceArea">
         <p class="subtitle">No source URL was submitted.</p>
       </div>
+
     </section>
 
+    <!-- EVIDENCE GALLERY -->
+
+    <section class="card" id="evidenceSection">
+
+      <div class="section-heading">
+
+        <div>
+          <div class="section-number">01 · DOCUMENTATION</div>
+          <h2>Evidence Gallery</h2>
+        </div>
+
+        <span class="count" id="evidenceCount">0 RECORDS</span>
+
+      </div>
+
+      <p class="subtitle">
+        Publicly listed sources and supporting materials associated
+        with this report.
+      </p>
+
+      <div id="evidenceList">
+        <div class="loading">Loading evidence...</div>
+      </div>
+
+    </section>
+
+    <!-- INVESTIGATION TIMELINE -->
+
+    <section class="card" id="updatesSection">
+
+      <div class="section-heading">
+
+        <div>
+          <div class="section-number">02 · REPORT HISTORY</div>
+          <h2>Investigation Timeline</h2>
+        </div>
+
+        <span class="count" id="updateCount">0 UPDATES</span>
+
+      </div>
+
+      <p class="subtitle">
+        Published updates and recorded changes associated with this report.
+      </p>
+
+      <div id="updatesList">
+        <div class="loading">Loading updates...</div>
+      </div>
+
+    </section>
+
+    <!-- REPORT ID AND DISCLAIMER -->
+
     <section class="card">
+
       <div class="label">Report identification</div>
+
       <p class="id" id="reportId"></p>
 
       <div class="note">
-        IMPORTANT: Approval means this report passed the
-        VYRO moderation process. It does not automatically
-        establish that the submitted information is true.
-        Readers should independently check the original
-        sources and available evidence.
+        IMPORTANT: Approval means this report passed the VYRO moderation
+        process. It does not automatically establish that the submitted
+        information is true. Evidence and updates are published records,
+        not guarantees of accuracy. Readers should independently examine
+        original sources and assess the available information.
       </div>
+
     </section>
+
+    <a href="reality-check.html#reports" class="back-bottom">
+      ← Back to Public Reports
+    </a>
 
   </div>
 
@@ -284,7 +577,252 @@ function formatDateTime(value) {
 
   if (Number.isNaN(date.getTime())) return "Not available";
 
-  return date.toLocaleString("en-IN");
+  return date.toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function safeHttpUrl(value) {
+  if (!value) return null;
+
+  try {
+    const url = new URL(value);
+
+    if (
+      url.protocol !== "https:" &&
+      url.protocol !== "http:"
+    ) {
+      return null;
+    }
+
+    return url.href;
+
+  } catch {
+    return null;
+  }
+}
+
+function createTextElement(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) {
+    element.className = className;
+  }
+
+  element.textContent = text || "";
+
+  return element;
+}
+
+function renderOriginalSource(sourceUrl) {
+
+  const area = document.getElementById("sourceArea");
+  area.replaceChildren();
+
+  const safeUrl = safeHttpUrl(sourceUrl);
+
+  if (!safeUrl) {
+    area.appendChild(
+      createTextElement(
+        "p",
+        "subtitle",
+        sourceUrl
+          ? "The submitted source URL is invalid."
+          : "No source URL was submitted."
+      )
+    );
+    return;
+  }
+
+  const link = document.createElement("a");
+
+  link.href = safeUrl;
+  link.textContent = "Open Original Public Source ↗";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "source";
+
+  area.appendChild(link);
+}
+
+function renderEvidence(records) {
+
+  const container = document.getElementById("evidenceList");
+
+  container.replaceChildren();
+
+  document.getElementById("evidenceCount").textContent =
+    records.length + " RECORDS";
+
+  if (!records.length) {
+
+    container.appendChild(
+      createTextElement(
+        "div",
+        "empty",
+        "No public evidence has been added to this report yet."
+      )
+    );
+
+    return;
+  }
+
+  records.forEach(record => {
+
+    const article = document.createElement("article");
+    article.className = "record";
+
+    article.appendChild(
+      createTextElement(
+        "span",
+        "type-tag",
+        record.evidence_type || "Public source"
+      )
+    );
+
+    article.appendChild(
+      createTextElement(
+        "h3",
+        "",
+        record.title || "Untitled Evidence"
+      )
+    );
+
+    article.appendChild(
+      createTextElement(
+        "p",
+        "",
+        record.description || "No description provided."
+      )
+    );
+
+    const safeUrl = safeHttpUrl(record.source_url);
+
+    if (safeUrl) {
+
+      const link = document.createElement("a");
+
+      link.href = safeUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "evidence-link";
+      link.textContent = "OPEN SOURCE ↗";
+
+      article.appendChild(link);
+
+    } else if (record.source_url) {
+
+      article.appendChild(
+        createTextElement(
+          "div",
+          "subtitle",
+          "Source link is unavailable or invalid."
+        )
+      );
+
+    }
+
+    const meta = document.createElement("div");
+    meta.className = "record-meta";
+
+    meta.appendChild(
+      createTextElement(
+        "span",
+        "",
+        "VYRO Evidence Record"
+      )
+    );
+
+    meta.appendChild(
+      createTextElement(
+        "span",
+        "",
+        formatDateTime(record.created_at)
+      )
+    );
+
+    article.appendChild(meta);
+
+    container.appendChild(article);
+
+  });
+}
+
+function renderUpdates(records) {
+
+  const container = document.getElementById("updatesList");
+
+  container.replaceChildren();
+
+  document.getElementById("updateCount").textContent =
+    records.length + " UPDATES";
+
+  if (!records.length) {
+
+    container.appendChild(
+      createTextElement(
+        "div",
+        "empty",
+        "No investigation updates have been published for this report yet."
+      )
+    );
+
+    return;
+  }
+
+  const timeline = document.createElement("div");
+  timeline.className = "timeline";
+
+  records.forEach(record => {
+
+    const article = document.createElement("article");
+    article.className = "record";
+
+    article.appendChild(
+      createTextElement(
+        "h3",
+        "",
+        record.update_title || "Investigation Update"
+      )
+    );
+
+    article.appendChild(
+      createTextElement(
+        "p",
+        "",
+        record.update_text || "No update details provided."
+      )
+    );
+
+    const meta = document.createElement("div");
+    meta.className = "record-meta";
+
+    meta.appendChild(
+      createTextElement(
+        "span",
+        "",
+        "VYRO Investigation Update"
+      )
+    );
+
+    meta.appendChild(
+      createTextElement(
+        "span",
+        "",
+        formatDateTime(record.created_at)
+      )
+    );
+
+    article.appendChild(meta);
+    timeline.appendChild(article);
+
+  });
+
+  container.appendChild(timeline);
 }
 
 async function loadReport() {
@@ -295,6 +833,8 @@ async function loadReport() {
   }
 
   try {
+
+    // STEP 1: Fetch only approved reports.
 
     const { data, error } = await db
       .from("reports")
@@ -315,11 +855,17 @@ async function loadReport() {
 
     if (error || !data) {
       console.error("VYRO REPORT ERROR:", error);
-      showError("Report not found, unavailable, or not approved.");
+
+      showError(
+        "Report not found, unavailable, or not approved."
+      );
+
       return;
     }
 
-    document.title = data.title + " | VYRO";
+    // STEP 2: Display report details.
+
+    document.title = (data.title || "Report Details") + " | VYRO";
 
     document.getElementById("title").textContent =
       data.title || "Untitled Report";
@@ -345,41 +891,97 @@ async function loadReport() {
     document.getElementById("status").textContent =
       "APPROVED · NOT AUTOMATICALLY VERIFIED";
 
-    const sourceArea = document.getElementById("sourceArea");
+    renderOriginalSource(data.source_url);
 
-    if (data.source_url) {
-      try {
-        const url = new URL(data.source_url);
+    // STEP 3: Fetch evidence and updates.
 
-        if (url.protocol !== "https:" && url.protocol !== "http:") {
-          throw new Error("Unsupported URL");
-        }
+    const [evidenceResult, updatesResult] = await Promise.all([
 
-        const link = document.createElement("a");
-        link.href = url.href;
-        link.textContent = "Open Original Public Source ↗";
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.className = "source";
+      db
+        .from("report_evidence")
+        .select(`
+          id,
+          report_id,
+          title,
+          description,
+          source_url,
+          evidence_type,
+          created_at
+        `)
+        .eq("report_id", data.id)
+        .order("created_at", { ascending: false }),
 
-        sourceArea.replaceChildren(link);
+      db
+        .from("report_updates")
+        .select(`
+          id,
+          report_id,
+          update_title,
+          update_text,
+          created_at
+        `)
+        .eq("report_id", data.id)
+        .order("created_at", { ascending: false })
 
-      } catch {
-        sourceArea.textContent =
-          "The submitted source URL is invalid.";
-      }
+    ]);
+
+    // STEP 4: Handle evidence and updates independently.
+
+    if (evidenceResult.error) {
+
+      console.error(
+        "VYRO EVIDENCE ERROR:",
+        evidenceResult.error
+      );
+
+      document.getElementById("evidenceList").replaceChildren(
+        createTextElement(
+          "div",
+          "empty error",
+          "Evidence could not be loaded. Please try again later."
+        )
+      );
 
     } else {
-      sourceArea.textContent =
-        "No source URL was submitted.";
+
+      renderEvidence(evidenceResult.data || []);
+
     }
+
+    if (updatesResult.error) {
+
+      console.error(
+        "VYRO UPDATES ERROR:",
+        updatesResult.error
+      );
+
+      document.getElementById("updatesList").replaceChildren(
+        createTextElement(
+          "div",
+          "empty error",
+          "Investigation updates could not be loaded. Please try again later."
+        )
+      );
+
+    } else {
+
+      renderUpdates(updatesResult.data || []);
+
+    }
+
+    // STEP 5: Show the complete public report.
 
     loading.hidden = true;
     content.hidden = false;
 
   } catch (err) {
+
     console.error("VYRO DETAILS ERROR:", err);
-    showError("Connection error. Please refresh and try again.");
+
+    showError(
+      "Connection error. Please refresh and try again."
+    );
+
   }
 }
 
