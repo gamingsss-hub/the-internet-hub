@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Enter VYRO Decision Arena. Explore realistic scenarios, make difficult choices and discover the consequences.">
+  <meta property="og:title" content="Decision Arena | VYRO">
+  <meta property="og:description" content="Every choice changes the outcome. What would you do?">
+  <title>Decision Arena | VYRO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="decision-arena.css">
+  <script src="decision-arena.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">V</span> VYRO<span class="brand-dot">.</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="reality-check.html">Reality Check</a>
+      <a href="#arena">Explore Arena</a>
+    </nav>
+    <a class="nav-cta" href="#arena">Enter Arena <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> VYRO INTERACTIVE EXPERIENCE</div>
+        <h1>EVERY CHOICE<br>CHANGES THE <span>OUTCOME.</span></h1>
+        <p class="hero-copy">Real-world situations. Difficult decisions. Unexpected consequences. Step into the arena and discover how you think.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#arena">Explore challenges <span>→</span></a>
+          <a class="text-btn" href="#how-it-works">How it works ↓</a>
+        </div>
+        <div class="hero-meta">
+          <span>12 SCENARIOS</span><i></i><span>4 CATEGORIES</span><i></i><span>YOUR DECISIONS</span>
+        </div>
+      </div>
+      <div class="hero-side-note">THINK BEFORE YOU CHOOSE / 001</div>
+    </section>
+
+    <section class="ticker" aria-label="Arena motto">
+      <div>QUESTION YOUR INSTINCT <b>✦</b> THINK BEYOND THE OBVIOUS <b>✦</b> EVERY DECISION HAS A CONSEQUENCE <b>✦</b> QUESTION YOUR INSTINCT <b>✦</b></div>
+    </section>
+
+    <section class="arena-section section-wrap" id="arena">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">THE CHALLENGE LIBRARY / 01</div>
+          <h2>Choose your <span>scenario.</span></h2>
+          <p>There isn't always an obvious answer. Explore the situation, weigh your options and make your call.</p>
+        </div>
+        <div class="arena-count"><strong id="scenarioCount">12</strong><span>CHALLENGES</span></div>
+      </div>
+
+      <div class="filter-row" id="filters">
+        <button class="filter active" data-filter="all">All challenges</button>
+        <button class="filter" data-filter="Digital Life">Digital life</button>
+        <button class="filter" data-filter="Real Life">Real life</button>
+        <button class="filter" data-filter="Critical Thinking">Critical thinking</button>
+        <button class="filter" data-filter="Ethical Dilemmas">Ethical dilemmas</button>
+      </div>
+
+      <div class="progress-strip">
+        <div><span>YOUR ARENA PROGRESS</span><strong id="progressText">0 / 12 completed</strong></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+      </div>
+
+      <div class="scenario-grid" id="scenarioGrid"></div>
+    </section>
+
+    <section class="featured section-wrap">
+      <div class="featured-photo"></div>
+      <div class="featured-content">
+        <div class="eyebrow">FEATURED CHALLENGE / 001</div>
+        <h2>Would you trust<br>the <span>message?</span></h2>
+        <p>A message arrives from someone you know. It sounds urgent. It asks you to act quickly. But something doesn't feel right.</p>
+        <button class="primary-btn" id="featuredStart">Face the decision <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="how-section section-wrap" id="how-it-works">
+      <div class="eyebrow">THE ARENA METHOD / 02</div>
+      <h2>Think. Choose. <span>Understand.</span></h2>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><h3>Enter the situation</h3><p>Read a realistic scenario inspired by everyday decisions and modern challenges.</p></article>
+        <article class="step-card"><span class="step-number">02</span><h3>Make your decision</h3><p>Choose the response you believe is most appropriate. Every option has a reason behind it.</p></article>
+        <article class="step-card"><span class="step-number">03</span><h3>Explore the outcome</h3><p>Understand the possible consequences and learn what makes a decision stronger.</p></article>
+      </div>
+    </section>
+
+    <section class="score-section section-wrap">
+      <div>
+        <div class="eyebrow">YOUR PERSONAL RECORD</div>
+        <h2>Your arena <span>statistics.</span></h2>
+        <p>Your progress is saved in this browser on this device.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><strong id="completedStat">0</strong><span>COMPLETED</span></div>
+        <div class="stat-card"><strong id="pointsStat">0</strong><span>POINTS</span></div>
+        <div class="stat-card"><strong id="bestStat">0%</strong><span>BEST ACCURACY</span></div>
+      </div>
+      <button class="reset-btn" id="resetProgress">Reset my progress</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="index.html"><span class="brand-mark">V</span> VYRO<span class="brand-dot">.</span></a>
+    <p>Discover. Compare. Investigate. Verify.</p>
+    <span>© 2026 VYRO. An independent interactive experience.</span>
+  </footer>
+
+  <div class="modal" id="scenarioModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-topline"><span id="modalCategory">CATEGORY</span><span id="modalDifficulty">LEVEL</span></div>
+      <div class="modal-image" id="modalImage"></div>
+      <div class="modal-body">
+        <div class="eyebrow" id="modalNumber">SCENARIO / 001</div>
+        <h2 id="modalTitle">Scenario title</h2>
+        <p id="modalDescription"></p>
+        <div class="choice-heading">WHAT WOULD YOU DO?</div>
+        <div class="choices" id="choices"></div>
+        <div class="feedback" id="feedback" hidden>
+          <div class="feedback-label" id="feedbackLabel">YOUR DECISION</div>
+          <h3 id="feedbackTitle"></h3>
+          <p id="feedbackText"></p>
+          <div class="takeaway" id="takeaway"></div>
+          <div class="feedback-actions">
+            <button class="primary-btn" id="nextScenario">Continue exploring →</button>
+            <button class="secondary-btn" id="retryScenario">Try again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
