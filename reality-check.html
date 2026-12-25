@@ -1098,8 +1098,15 @@ a{text-decoration:none;color:inherit}
    Never put a secret/service_role key here.
 ===================================== */
 
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+/* =====================================
+   VYRO DATABASE CONFIGURATION
+===================================== */
+
+const SUPABASE_URL =
+  "https://qbwkaueqrilxezhtnddc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_Ewu9qRUPRgN2evFCelDaow_sNo4G3g4";
 
 let db = null;
 let realtimeChannel = null;
@@ -1109,13 +1116,12 @@ const databaseConfigured =
   SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") &&
   window.supabase;
 
-if(databaseConfigured){
+if (databaseConfigured) {
   db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
   );
 }
-
 /* =====================================
    DEMO DATA
 
@@ -1494,50 +1500,68 @@ document.getElementById("searchInput").addEventListener("input",event=>{
    SUPABASE: LOAD APPROVED REPORTS
 ===================================== */
 
-async function loadReports(){
-  if(!db){
+/* =====================================
+   SUPABASE: LOAD APPROVED REPORTS
+===================================== */
+
+async function loadReports() {
+
+  const status = document.getElementById("connectionStatus");
+  const subtitle = document.getElementById("reportSubtitle");
+
+  if (!db) {
     reports = [...demoReports];
-    document.getElementById("connectionStatus").textContent =
+
+    status.textContent =
       "DEMO MODE · DATABASE NOT CONNECTED";
-    document.getElementById("reportSubtitle").textContent =
-      "Sample demonstrations · Not real-time public reports";
+
+    subtitle.textContent =
+      "Sample demonstrations · Not real public reports";
+
     renderReports();
     return;
   }
 
-  document.getElementById("connectionStatus").textContent =
-    "CONNECTING TO REPORT DATABASE...";
+  status.textContent = "CONNECTING TO DATABASE...";
 
-  const {data,error} = await db
+  const { data, error } = await db
     .from("reports")
     .select("*")
-    .eq("status","approved")
-    .order("created_at",{ascending:false});
+    .eq("status", "approved")
+    .order("created_at", { ascending: false });
 
-  if(error){
-    console.error("Report database error:",error);
-    document.getElementById("connectionStatus").textContent =
+  if (error) {
+
+    console.error("Supabase error:", error);
+
+    status.textContent =
       "DATABASE CONNECTION ERROR";
-    reports = [...demoReports];
-    document.getElementById("reportSubtitle").textContent =
-      "Database unavailable · Showing sample demonstrations";
+
+    subtitle.textContent =
+      "Unable to load public reports. Please try again later.";
+
+    reports = [];
+
     renderReports();
     return;
   }
 
-  const databaseReports = (data || []).map(item=>({
+  reports = (data || []).map(item => ({
     ...item,
-    image:demoReports.find(d=>d.category===item.category)?.image ||
-          demoReports[0].image
+    image:
+      demoReports.find(
+        demo => demo.category === item.category
+      )?.image ||
+      demoReports[0].image
   }));
 
-  reports = databaseReports;
-
-  document.getElementById("connectionStatus").textContent =
+  status.textContent =
     "DATABASE CONNECTED";
 
-  document.getElementById("reportSubtitle").textContent =
-    "Approved public submissions · Review status does not guarantee truth";
+  subtitle.textContent =
+    reports.length > 0
+      ? "Approved public submissions · Approval does not guarantee truth"
+      : "No approved public reports have been submitted yet.";
 
   renderReports();
 }
