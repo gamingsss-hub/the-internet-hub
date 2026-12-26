@@ -371,5 +371,36 @@ empty.style.display = visible === 0 ? "block" : "none";
 });
 </script>
 
+<script src="affiliate-links.js"></script>
+
+<script>
+document.querySelectorAll(".card").forEach(card => {
+
+  const link = card.querySelector("a");
+  if (!link) return;
+
+  const name = card.dataset.name.toLowerCase();
+
+  let key = "";
+
+  if (name.includes("bus")) key = "bus";
+  else if (name.includes("car")) key = "car";
+  else if (name.includes("flight")) key = "flight";
+  else if (name.includes("hotel")) key = "hotel";
+  else if (name.includes("train")) key = "train";
+  else if (name.includes("travel")) key = "travel";
+
+  const service = window.VYRO_LINKS[key];
+
+  if (service) {
+    link.href = service.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+
+});
+</script>
+
+
 </body>
 </html>
