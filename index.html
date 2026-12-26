@@ -5,1084 +5,371 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>VYRO – Explore the World's Websites</title>
-<meta name="description" content="Explore worldwide government portals, jobs, travel booking, car rentals, education, finance and everyday online services with VYRO.">
-<meta name="keywords" content="worldwide jobs, government portals, car booking, flight booking, hotel booking, international websites, VYRO">
+<title>VYRO – Your World of Websites</title>
+<meta name="description" content="Explore worldwide jobs, government portals, travel booking, education, finance and everyday online services with VYRO.">
+<meta name="keywords" content="VYRO, worldwide jobs, government websites, bus booking, car rental, flight booking, hotel booking, online services">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://YOUR-DOMAIN-HERE/">
-
-<meta property="og:title" content="VYRO – Explore the World's Websites">
-<meta property="og:description" content="Discover useful websites, jobs, government portals and booking services around the world.">
-<meta property="og:type" content="website">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#090909">
 
 <style>
-:root {
-  --bg:#08090d;
-  --panel:#11131b;
-  --red:#ff304f;
-  --blue:#397bff;
-  --text:#f5f6fa;
-  --muted:#9da3b3;
-}
-
 *{margin:0;padding:0;box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Outfit',sans-serif;
-  overflow-x:hidden;
+ background:#090909;color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+ overflow-x:hidden
 }
-
 a{text-decoration:none;color:inherit}
-
-button,input,select{font:inherit}
-
-.navbar{
-  height:76px;
-  padding:0 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(8,9,13,.93);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid rgba(255,255,255,.07);
+header{
+ height:72px;padding:0 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#090909;
+ position:sticky;top:0;z-index:100;
+ border-bottom:1px solid #242424
 }
-
 .logo{
-  font-size:30px;
-  font-weight:900;
-  letter-spacing:2px;
-  background:linear-gradient(110deg,#ff304f,#ff7185,#4e8cff);
-  -webkit-background-clip:text;
-  color:transparent;
+ font-size:30px;font-weight:1000;letter-spacing:3px;
+ color:#e50914
 }
-
-.logo span{font-weight:400}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:28px;
+.logo span{color:white}
+nav{display:flex;gap:23px}
+nav a{font-size:13px;color:#ddd;transition:.2s}
+nav a:hover{color:#e50914}
+.search{
+ background:#191919;border:1px solid #383838;
+ color:white;padding:11px 14px;border-radius:5px;
+ width:180px;outline:none
 }
-
-.nav-links a{
-  color:#c6cad4;
-  font-size:14px;
-  transition:.25s;
-}
-
-.nav-links a:hover{color:white}
-
-.nav-right{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.search-btn{
-  border:1px solid #333744;
-  background:#171a24;
-  color:white;
-  padding:10px 16px;
-  border-radius:30px;
-  cursor:pointer;
-}
-
-.menu-btn{
-  display:none;
-  background:none;
-  color:white;
-  border:0;
-  font-size:26px;
-  cursor:pointer;
-}
-
-/* HERO */
-
 .hero{
-  min-height:510px;
-  padding:100px 7% 75px;
-  position:relative;
-  overflow:hidden;
-  background:
-    linear-gradient(90deg,#08090d 5%,rgba(8,9,13,.94) 40%,rgba(8,9,13,.35) 100%),
-    radial-gradient(ellipse at 80% 30%,rgba(255,48,79,.25),transparent 45%),
-    radial-gradient(ellipse at 70% 80%,rgba(57,123,255,.18),transparent 45%);
+ min-height:470px;padding:90px 7% 65px;
+ display:flex;align-items:center;
+ background:
+ linear-gradient(90deg,#090909 5%,rgba(9,9,9,.94) 40%,rgba(9,9,9,.25) 100%),
+ linear-gradient(130deg,#3b0710,#17080d,#111);
+ position:relative
 }
-
-.hero:after{
-  content:"";
-  position:absolute;
-  width:420px;
-  height:420px;
-  right:9%;
-  top:45px;
-  border-radius:50%;
-  border:1px solid rgba(255,255,255,.08);
-  box-shadow:0 0 100px rgba(255,48,79,.12),inset 0 0 90px rgba(57,123,255,.12);
-  pointer-events:none;
+.hero-content{max-width:680px}
+.hero-tag{
+ color:#ff4350;font-size:12px;letter-spacing:4px;
+ font-weight:bold
 }
-
-.hero-content{
-  position:relative;
-  z-index:2;
-  max-width:680px;
-}
-
-.eyebrow{
-  color:#ff7185;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:20px;
-}
-
 .hero h1{
-  font-size:clamp(42px,6vw,76px);
-  line-height:1.04;
-  font-weight:900;
-  letter-spacing:-2px;
-  margin-bottom:22px;
+ font-size:clamp(42px,7vw,76px);
+ line-height:1.03;margin:20px 0
 }
-
-.hero h1 span{
-  background:linear-gradient(100deg,#ff304f,#ff8294,#5292ff);
-  -webkit-background-clip:text;
-  color:transparent;
-}
-
+.hero h1 span{color:#e50914}
 .hero p{
-  max-width:550px;
-  color:#b9bdca;
-  line-height:1.8;
-  font-size:16px;
-  margin-bottom:30px;
+ color:#ccc;font-size:15px;line-height:1.8;
+ max-width:560px
 }
-
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:13px;
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.btn{
+ padding:14px 24px;border-radius:5px;
+ background:#e50914;color:white;font-weight:bold;
+ display:inline-block;transition:.2s
 }
-
-.primary-btn,.secondary-btn{
-  padding:14px 24px;
-  border-radius:9px;
-  font-weight:700;
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  transition:.25s;
-}
-
-.primary-btn{
-  color:white;
-  background:linear-gradient(110deg,#ff304f,#d91e57);
-  box-shadow:0 8px 30px rgba(255,48,79,.2);
-}
-
-.secondary-btn{
-  color:white;
-  background:#222633;
-  border:1px solid #363b4a;
-}
-
-.primary-btn:hover,.secondary-btn:hover{
-  transform:translateY(-3px);
-}
-
-/* SEARCH AREA */
-
-.explore-area{
-  padding:30px 5% 10px;
-}
-
-.explore-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:16px;
-  margin-bottom:20px;
-}
-
+.btn:hover{background:#b80710;transform:scale(1.03)}
+.btn.secondary{background:#333}
+.btn.secondary:hover{background:#484848}
+.hero-note{margin-top:20px;color:#aaa;font-size:12px}
+main{padding:20px 5% 50px}
+.section{margin:35px 0}
 .section-heading{
-  font-size:24px;
-  font-weight:800;
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:17px
 }
-
-.section-heading span{color:var(--red)}
-
-.search-area{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
+.section-heading h2{font-size:22px}
+.section-heading span{color:#999;font-size:12px}
+.card-row{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:14px
 }
-
-.search-area input,.search-area select{
-  background:#171a24;
-  color:white;
-  border:1px solid #303544;
-  padding:12px 15px;
-  border-radius:9px;
-  outline:none;
+.card{
+ min-height:165px;padding:20px;
+ background:linear-gradient(145deg,#202020,#121212);
+ border:1px solid #303030;border-radius:7px;
+ position:relative;overflow:hidden;
+ transition:transform .25s,border-color .25s,background .25s
 }
-
-.search-area input{width:250px}
-
-.search-area input:focus,.search-area select:focus{
-  border-color:#ff405f;
+.card:hover{
+ transform:translateY(-6px) scale(1.015);
+ border-color:#e50914;
+ background:linear-gradient(145deg,#351116,#171010);
+ box-shadow:0 12px 30px #0009
 }
-
-.search-area select option{background:#171a24}
-
-.quick-filters{
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  padding:5px 0 18px;
-  scrollbar-width:none;
+.card-icon{font-size:33px;margin-bottom:14px;display:block}
+.card h3{font-size:17px;margin-bottom:9px}
+.card p{font-size:12px;line-height:1.6;color:#aaa}
+.card-arrow{
+ position:absolute;right:16px;top:16px;color:#ed3340;
+ font-size:19px
 }
-
-.quick-filters::-webkit-scrollbar{display:none}
-
-.filter-chip{
-  flex-shrink:0;
-  padding:9px 17px;
-  border:1px solid #303544;
-  background:#141721;
-  color:#c8ccda;
-  border-radius:30px;
-  cursor:pointer;
-  transition:.2s;
+.card.featured{
+ background:linear-gradient(145deg,#480d17,#1b1012);
+ border-color:#81212c
 }
-
-.filter-chip:hover,.filter-chip.active{
-  background:var(--red);
-  color:white;
-  border-color:var(--red);
+.card.coming{opacity:.8}
+.coming-label{
+ display:inline-block;margin-top:12px;
+ color:#ff6974;font-size:10px;
+ border:1px solid #76303a;padding:4px 7px;
+ border-radius:3px
 }
-
-/* CATEGORY RAILS */
-
-.content-area{padding:10px 0 60px}
-
-.category-section{
-  margin:27px 0 36px;
-  padding-left:5%;
-}
-
-.category-title-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding-right:5%;
-  margin-bottom:15px;
-}
-
-.category-title{
-  font-size:22px;
-  font-weight:800;
-}
-
-.category-title small{
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-  font-weight:400;
-  margin-top:5px;
-}
-
-.rail-controls{
-  display:flex;
-  gap:8px;
-}
-
-.rail-btn{
-  width:34px;
-  height:34px;
-  border-radius:50%;
-  background:#202431;
-  border:1px solid #353b4c;
-  color:white;
-  cursor:pointer;
-}
-
-.rail-btn:hover{background:var(--red)}
-
-.card-rail{
-  display:flex;
-  gap:15px;
-  overflow-x:auto;
-  padding:5px 5% 15px 0;
-  scroll-behavior:smooth;
-  scrollbar-width:none;
-}
-
-.card-rail::-webkit-scrollbar{display:none}
-
-.web-card{
-  flex:0 0 210px;
-  min-height:170px;
-  padding:18px;
-  background:linear-gradient(145deg,#191d29,#10121a);
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:14px;
-  position:relative;
-  overflow:hidden;
-  transition:.25s;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-}
-
-.web-card:before{
-  content:"";
-  position:absolute;
-  width:120px;
-  height:120px;
-  right:-50px;
-  top:-50px;
-  background:var(--glow,rgba(255,48,79,.18));
-  filter:blur(35px);
-  border-radius:50%;
-}
-
-.web-card:hover{
-  transform:translateY(-6px) scale(1.02);
-  border-color:rgba(255,255,255,.3);
-  box-shadow:0 12px 30px rgba(0,0,0,.3);
-}
-
-.card-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  position:relative;
-  z-index:1;
-}
-
-.card-icon{
-  width:48px;
-  height:48px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  font-size:25px;
-  background:rgba(255,255,255,.07);
-}
-
-.card-tag{
-  font-size:10px;
-  padding:5px 8px;
-  background:rgba(255,255,255,.08);
-  border-radius:20px;
-  color:#c4c9d6;
-}
-
-.card-info{
-  position:relative;
-  z-index:1;
-  margin-top:19px;
-}
-
-.card-info h3{
-  font-size:16px;
-  margin-bottom:6px;
-}
-
-.card-info p{
-  font-size:12px;
-  color:#a6adbd;
-  line-height:1.5;
-}
-
-.card-bottom{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:16px;
-  position:relative;
-  z-index:1;
-}
-
-.card-country{
-  font-size:11px;
-  color:#aab1c0;
-}
-
-.open-link{
-  font-size:12px;
-  color:#ff7185;
-  font-weight:700;
-}
-
-/* FEATURE BANNER */
-
-.feature-banner{
-  margin:50px 5%;
-  padding:35px;
-  border-radius:18px;
-  background:linear-gradient(110deg,#29121d,#171b2d 65%,#101a30);
-  border:1px solid rgba(255,255,255,.09);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.feature-banner h2{
-  font-size:27px;
-  margin-bottom:9px;
-}
-
-.feature-banner p{
-  color:#b7bdca;
-  line-height:1.6;
-  max-width:600px;
-  font-size:14px;
-}
-
-/* COUNTRIES */
-
+.card:not(.coming){cursor:pointer}
 .country-grid{
-  display:grid;
-  grid-template-columns:repeat(8,1fr);
-  gap:12px;
-  padding:0 5%;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px
 }
-
-.country-card{
-  background:#151823;
-  border:1px solid #292e3c;
-  border-radius:12px;
-  padding:18px 10px;
-  text-align:center;
-  cursor:pointer;
-  transition:.2s;
+.country{
+ background:#171717;border:1px solid #303030;
+ padding:17px;border-radius:6px;text-align:center;
+ transition:.2s
 }
-
-.country-card:hover{
-  border-color:var(--red);
-  transform:translateY(-4px);
+.country:hover{border-color:#e50914;transform:translateY(-3px)}
+.country-icon{font-size:29px}
+.country b{display:block;margin-top:9px;font-size:13px}
+.banner{
+ margin:45px 0;padding:35px;
+ background:linear-gradient(110deg,#400b14,#171010);
+ border:1px solid #64202a;border-radius:8px
 }
-
-.country-card .flag{
-  font-size:30px;
-  display:block;
-  margin-bottom:9px;
-}
-
-.country-card strong{font-size:13px}
-
-.country-card small{
-  display:block;
-  font-size:10px;
-  color:#9ca3b3;
-  margin-top:5px;
-}
-
-/* NO RESULTS */
-
-.no-results{
-  display:none;
-  text-align:center;
-  color:#aeb4c3;
-  padding:50px 15px;
-}
-
-/* FOOTER */
-
+.banner h2{font-size:25px;margin-bottom:10px}
+.banner p{color:#ccc;line-height:1.7;font-size:13px}
 footer{
-  border-top:1px solid #252936;
-  padding:40px 5% 25px;
-  background:#090a10;
+ padding:35px 5%;background:#050505;
+ border-top:1px solid #282828;color:#999;
+ font-size:12px;line-height:2
 }
-
-.footer-top{
-  display:flex;
-  justify-content:space-between;
-  gap:30px;
-  flex-wrap:wrap;
-  margin-bottom:30px;
-}
-
-.footer-brand p{
-  max-width:340px;
-  color:#999faf;
-  font-size:13px;
-  line-height:1.7;
-  margin-top:12px;
-}
-
-.footer-links{
-  display:flex;
-  gap:35px;
-  flex-wrap:wrap;
-}
-
-.footer-links div{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
-.footer-links strong{font-size:13px}
-
-.footer-links a{
-  font-size:12px;
-  color:#9da3b3;
-}
-
-.footer-links a:hover{color:white}
-
-.footer-bottom{
-  border-top:1px solid #252936;
-  padding-top:20px;
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  color:#777e90;
-  font-size:11px;
-  line-height:1.6;
-}
-
+footer strong{font-size:25px;color:#e50914}
+footer a{color:#ccc}
+.empty{display:none;color:#aaa;padding:18px}
 @media(max-width:900px){
-  .country-grid{grid-template-columns:repeat(4,1fr)}
-  .nav-links{gap:15px}
+ .card-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav{gap:13px}
+ nav a{font-size:12px}
 }
-
-@media(max-width:650px){
-  .navbar{height:65px;padding:0 5%}
-  .logo{font-size:25px}
-  .nav-links{
-    display:none;
-    position:absolute;
-    top:65px;
-    left:0;
-    right:0;
-    background:#10121a;
-    padding:20px 6%;
-    flex-direction:column;
-    align-items:flex-start;
-    border-bottom:1px solid #303544;
-  }
-  .nav-links.show{display:flex}
-  .menu-btn{display:block}
-  .search-btn{padding:8px 12px;font-size:12px}
-  .hero{min-height:440px;padding:85px 6% 60px}
-  .hero:after{right:-180px;opacity:.5}
-  .hero h1{letter-spacing:-1px}
-  .hero p{font-size:14px}
-  .explore-area{padding:25px 5% 5px}
-  .explore-top{align-items:flex-start}
-  .search-area{width:100%}
-  .search-area input{width:100%;flex:1}
-  .search-area select{width:100%}
-  .category-section{padding-left:5%;margin:24px 0}
-  .category-title{font-size:19px}
-  .web-card{flex-basis:185px;min-height:165px}
-  .country-grid{grid-template-columns:repeat(2,1fr)}
-  .feature-banner{margin:35px 5%;padding:25px}
-  .feature-banner h2{font-size:22px}
-  .footer-links{gap:25px}
+@media(max-width:600px){
+ header{height:auto;min-height:65px;padding:14px 4%;flex-wrap:wrap;gap:12px}
+ .logo{font-size:25px}
+ .search{width:145px;padding:10px}
+ nav{order:3;width:100%;overflow-x:auto;padding:5px 0}
+ nav a{white-space:nowrap;font-size:12px}
+ .hero{min-height:400px;padding:65px 6%}
+ .hero h1{font-size:45px}
+ .hero p{font-size:13px}
+ main{padding:12px 4% 35px}
+ .section{margin:29px 0}
+ .section-heading h2{font-size:18px}
+ .section-heading span{font-size:10px}
+ .card-row{gap:10px}
+ .card{padding:15px;min-height:160px}
+ .card-icon{font-size:29px}
+ .card h3{font-size:14px}
+ .card p{font-size:11px}
+ .country-grid{grid-template-columns:repeat(2,1fr)}
+ .country{padding:14px}
+ .banner{padding:23px}
+ .banner h2{font-size:20px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="navbar">
-  <a href="#" class="logo">VYRO<span>.</span></a>
+<header>
+ <a href="index.html" class="logo">VYRO<span>.</span></a>
 
-  <nav class="nav-links" id="navLinks">
-    <a href="#">Home</a>
-    <a href="#explore">Explore</a>
-    <a href="#categories">Categories</a>
-    <a href="#countries">Countries</a>
-  </nav>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#jobs">Jobs</a>
+  <a href="#booking">Booking</a>
+  <a href="#government">Government</a>
+  <a href="#countries">Countries</a>
+ </nav>
 
-  <div class="nav-right">
-    <button class="search-btn" onclick="document.getElementById('mainSearch').focus()">⌕ Search</button>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-  </div>
+ <input type="search" class="search" id="search"
+ placeholder="Search VYRO...">
 </header>
 
-<main>
-
 <section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">YOUR WORLD. ONE DIRECTORY.</div>
-    <h1>Discover the<br><span>World Wide Web.</span></h1>
-    <p>
-      Explore government portals, international jobs, travel booking,
-      education, finance and thousands of useful online services —
-      all in one place.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#categories" class="primary-btn">✦ Explore Websites</a>
-      <a href="#countries" class="secondary-btn">🌍 Browse Countries</a>
-    </div>
+ <div class="hero-content">
+  <div class="hero-tag">WELCOME TO VYRO WORLD</div>
+  <h1>THE WORLD<br>AT YOUR <span>FINGERTIPS.</span></h1>
+  <p>
+   Discover useful websites from across the globe.
+   Explore jobs, government services, travel bookings,
+   education, finance and everyday online platforms.
+  </p>
+  <div class="hero-buttons">
+   <a href="#explore" class="btn">EXPLORE NOW →</a>
+   <a href="booking.html" class="btn secondary">TRAVEL & BOOKING</a>
   </div>
+  <div class="hero-note">One platform. Worldwide possibilities.</div>
+ </div>
 </section>
 
-<section class="explore-area" id="explore">
-  <div class="explore-top">
-    <h2 class="section-heading">Explore <span>VYRO</span></h2>
+<main id="explore">
 
-    <div class="search-area">
-      <input id="mainSearch" type="search" placeholder="Search jobs, booking, portals..." autocomplete="off">
-      <select id="countryFilter">
-        <option value="all">All Countries</option>
-        <option value="India">India</option>
-        <option value="USA">USA</option>
-        <option value="UK">UK</option>
-        <option value="Canada">Canada</option>
-        <option value="Australia">Australia</option>
-        <option value="Germany">Germany</option>
-        <option value="UAE">UAE</option>
-        <option value="Japan">Japan</option>
-        <option value="Worldwide">Worldwide</option>
-      </select>
-    </div>
+<!-- FEATURED -->
+<section class="section">
+ <div class="section-heading">
+  <h2>🔥 Featured on VYRO</h2>
+  <span>Explore popular categories</span>
+ </div>
+ <div class="card-row">
+  <a class="card featured" href="booking.html">
+   <span class="card-icon">🌍</span>
+   <h3>Travel Booking Hub</h3>
+   <p>Bus, car, flights, hotels and trains in one place.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+  <div class="card coming">
+   <span class="card-icon">💼</span>
+   <h3>Worldwide Jobs</h3>
+   <p>Find career and employment websites.</p>
+   <span class="coming-label">COMING NEXT</span>
   </div>
-
-  <div class="quick-filters">
-    <button class="filter-chip active" data-filter="all">All Websites</button>
-    <button class="filter-chip" data-filter="jobs">Jobs</button>
-    <button class="filter-chip" data-filter="government">Government</button>
-    <button class="filter-chip" data-filter="booking">Booking</button>
-    <button class="filter-chip" data-filter="travel">Travel</button>
-    <button class="filter-chip" data-filter="education">Education</button>
-    <button class="filter-chip" data-filter="finance">Finance</button>
-    <button class="filter-chip" data-filter="services">Services</button>
+  <div class="card coming">
+   <span class="card-icon">🏛️</span>
+   <h3>Government Portals</h3>
+   <p>Explore official government websites.</p>
+   <span class="coming-label">COMING SOON</span>
   </div>
+  <div class="card coming">
+   <span class="card-icon">🎓</span>
+   <h3>Education Hub</h3>
+   <p>Universities, courses and scholarships.</p>
+   <span class="coming-label">COMING SOON</span>
+  </div>
+ </div>
 </section>
 
-<div class="content-area" id="categories">
-
-<!-- ROW 1 -->
-<section class="category-section">
-  <div class="category-title-row">
-    <div>
-      <h2 class="category-title">🔥 Popular Worldwide Websites</h2>
-      <small>Useful websites people visit every day</small>
-    </div>
-    <div class="rail-controls">
-      <button class="rail-btn" onclick="scrollRail('popular',-1)">‹</button>
-      <button class="rail-btn" onclick="scrollRail('popular',1)">›</button>
-    </div>
-  </div>
-  <div class="card-rail" id="popular"></div>
+<!-- JOBS -->
+<section class="section" id="jobs">
+ <div class="section-heading">
+  <h2>💼 Jobs & Careers</h2>
+  <span>Career opportunities</span>
+ </div>
+ <div class="card-row">
+  <div class="card coming"><span class="card-icon">🌎</span><h3>International Jobs</h3><p>Jobs across different countries.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">🏛️</span><h3>Government Jobs</h3><p>Public sector recruitment portals.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">🏢</span><h3>Private Jobs</h3><p>Company career opportunities.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">💻</span><h3>Remote Jobs</h3><p>Remote work and online careers.</p><span class="coming-label">COMING SOON</span></div>
+ </div>
 </section>
 
-<!-- ROW 2 -->
-<section class="category-section">
-  <div class="category-title-row">
-    <div>
-      <h2 class="category-title">💼 Jobs & Careers</h2>
-      <small>Government, private, remote and international jobs</small>
-    </div>
-    <div class="rail-controls">
-      <button class="rail-btn" onclick="scrollRail('jobs',-1)">‹</button>
-      <button class="rail-btn" onclick="scrollRail('jobs',1)">›</button>
-    </div>
-  </div>
-  <div class="card-rail" id="jobs"></div>
+<!-- GOVERNMENT -->
+<section class="section" id="government">
+ <div class="section-heading">
+  <h2>🏛️ Government & Public Services</h2>
+  <span>Official services</span>
+ </div>
+ <div class="card-row">
+  <div class="card coming"><span class="card-icon">🌐</span><h3>World Government</h3><p>Government websites by country.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">🇮🇳</span><h3>India Government</h3><p>Indian official service portals.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">📄</span><h3>Documents & IDs</h3><p>Identity and document services.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">🧾</span><h3>Tax & Public Records</h3><p>Tax and public information portals.</p><span class="coming-label">COMING SOON</span></div>
+ </div>
 </section>
 
-<!-- ROW 3 -->
-<section class="category-section">
-  <div class="category-title-row">
-    <div>
-      <h2 class="category-title">🏛️ Government Portals</h2>
-      <small>Official government websites by country</small>
-    </div>
-    <div class="rail-controls">
-      <button class="rail-btn" onclick="scrollRail('government',-1)">‹</button>
-      <button class="rail-btn" onclick="scrollRail('government',1)">›</button>
-    </div>
-  </div>
-  <div class="card-rail" id="government"></div>
+<!-- BOOKING -->
+<section class="section" id="booking">
+ <div class="section-heading">
+  <h2>✈️ Travel & Booking</h2>
+  <span>Plan your next journey</span>
+ </div>
+ <div class="card-row">
+  <a class="card featured" href="booking.html"><span class="card-icon">🚌</span><h3>Bus Booking</h3><p>Discover bus ticket booking services.</p><span class="card-arrow">↗</span></a>
+  <a class="card featured" href="booking.html"><span class="card-icon">🚗</span><h3>Car Rental</h3><p>Explore car rental and taxi platforms.</p><span class="card-arrow">↗</span></a>
+  <a class="card featured" href="booking.html"><span class="card-icon">✈️</span><h3>Flight Booking</h3><p>Discover flight search platforms.</p><span class="card-arrow">↗</span></a>
+  <a class="card featured" href="booking.html"><span class="card-icon">🏨</span><h3>Hotel Booking</h3><p>Find accommodation booking websites.</p><span class="card-arrow">↗</span></a>
+  <a class="card featured" href="booking.html"><span class="card-icon">🚆</span><h3>Train Booking</h3><p>Explore railway ticket portals.</p><span class="card-arrow">↗</span></a>
+  <div class="card coming"><span class="card-icon">🎟️</span><h3>Events & Tickets</h3><p>Movies, attractions and events.</p><span class="coming-label">COMING SOON</span></div>
+ </div>
 </section>
 
-<!-- ROW 4 -->
-<section class="category-section">
-  <div class="category-title-row">
-    <div>
-      <h2 class="category-title">🚗 Car, Taxi & Transport Booking</h2>
-      <small>Find car rentals, rides and transport services</small>
-    </div>
-    <div class="rail-controls">
-      <button class="rail-btn" onclick="scrollRail('cars',-1)">‹</button>
-      <button class="rail-btn" onclick="scrollRail('cars',1)">›</button>
-    </div>
-  </div>
-  <div class="card-rail" id="cars"></div>
+<!-- EDUCATION -->
+<section class="section">
+ <div class="section-heading">
+  <h2>🎓 Education & Learning</h2>
+  <span>Learn everywhere</span>
+ </div>
+ <div class="card-row">
+  <div class="card coming"><span class="card-icon">🏫</span><h3>Universities</h3><p>University websites worldwide.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">🏅</span><h3>Scholarships</h3><p>Scholarship opportunities.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">📚</span><h3>Online Courses</h3><p>Learn new skills online.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">📝</span><h3>Exam Portals</h3><p>Registration, results and exams.</p><span class="coming-label">COMING SOON</span></div>
+ </div>
 </section>
 
-<!-- ROW 5 -->
-<section class="category-section">
-  <div class="category-title-row">
-    <div>
-      <h2 class="category-title">✈️ Flights, Hotels & Travel</h2>
-      <small>Plan your next trip with online booking websites</small>
-    </div>
-    <div class="rail-controls">
-      <button class="rail-btn" onclick="scrollRail('travel',-1)">‹</button>
-      <button class="rail-btn" onclick="scrollRail('travel',1)">›</button>
-    </div>
-  </div>
-  <div class="card-rail" id="travel"></div>
+<!-- FINANCE -->
+<section class="section">
+ <div class="section-heading">
+  <h2>💳 Finance & Daily Services</h2>
+  <span>Everyday essentials</span>
+ </div>
+ <div class="card-row">
+  <div class="card coming"><span class="card-icon">🏦</span><h3>Banking</h3><p>Bank websites and services.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">💳</span><h3>Payments</h3><p>Payment and money transfer platforms.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">🏥</span><h3>Healthcare</h3><p>Healthcare and appointment services.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">🛍️</span><h3>Shopping</h3><p>Online shopping websites.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">🍔</span><h3>Food Delivery</h3><p>Food ordering and delivery platforms.</p><span class="coming-label">COMING SOON</span></div>
+  <div class="card coming"><span class="card-icon">🧑‍💻</span><h3>Freelancing</h3><p>Freelance and creator platforms.</p><span class="coming-label">COMING SOON</span></div>
+ </div>
 </section>
 
-<!-- ROW 6 -->
-<section class="category-section">
-  <div class="category-title-row">
-    <div>
-      <h2 class="category-title">🎓 Education & Scholarships</h2>
-      <small>Universities, courses, scholarships and learning</small>
-    </div>
-    <div class="rail-controls">
-      <button class="rail-btn" onclick="scrollRail('education',-1)">‹</button>
-      <button class="rail-btn" onclick="scrollRail('education',1)">›</button>
-    </div>
-  </div>
-  <div class="card-rail" id="education"></div>
+<!-- COUNTRIES -->
+<section class="section" id="countries">
+ <div class="section-heading">
+  <h2>🌎 Explore by Country</h2>
+  <span>Global directory</span>
+ </div>
+ <div class="country-grid">
+  <div class="country"><div class="country-icon">🇮🇳</div><b>India</b></div>
+  <div class="country"><div class="country-icon">🇺🇸</div><b>United States</b></div>
+  <div class="country"><div class="country-icon">🇬🇧</div><b>United Kingdom</b></div>
+  <div class="country"><div class="country-icon">🇨🇦</div><b>Canada</b></div>
+  <div class="country"><div class="country-icon">🇦🇺</div><b>Australia</b></div>
+  <div class="country"><div class="country-icon">🇩🇪</div><b>Germany</b></div>
+  <div class="country"><div class="country-icon">🇦🇪</div><b>UAE</b></div>
+  <div class="country"><div class="country-icon">🇯🇵</div><b>Japan</b></div>
+ </div>
 </section>
 
-<!-- ROW 7 -->
-<section class="category-section">
-  <div class="category-title-row">
-    <div>
-      <h2 class="category-title">💳 Finance & Online Payments</h2>
-      <small>Banking, payments and financial services</small>
-    </div>
-    <div class="rail-controls">
-      <button class="rail-btn" onclick="scrollRail('finance',-1)">‹</button>
-      <button class="rail-btn" onclick="scrollRail('finance',1)">›</button>
-    </div>
-  </div>
-  <div class="card-rail" id="finance"></div>
-</section>
-
-<!-- ROW 8 -->
-<section class="category-section">
-  <div class="category-title-row">
-    <div>
-      <h2 class="category-title">🛍️ Shopping & Everyday Services</h2>
-      <small>Shopping, food delivery and useful services</small>
-    </div>
-    <div class="rail-controls">
-      <button class="rail-btn" onclick="scrollRail('services',-1)">‹</button>
-      <button class="rail-btn" onclick="scrollRail('services',1)">›</button>
-    </div>
-  </div>
-  <div class="card-rail" id="services"></div>
-</section>
-
-<div class="no-results" id="noResults">
-  <h2>No websites found</h2>
-  <p>Try another search term or select a different country.</p>
+<div class="banner">
+ <h2>VYRO — Explore Without Limits.</h2>
+ <p>Discover useful services, trusted portals and worldwide opportunities. Always verify official websites before sharing personal details or making payments.</p>
 </div>
-
-</div>
-
-<section class="feature-banner">
-  <div>
-    <h2>🌎 One World. Thousands of Websites.</h2>
-    <p>
-      Find useful websites from different countries.
-      Explore jobs, official portals, travel services and more.
-    </p>
-  </div>
-  <a href="#countries" class="primary-btn">Explore Countries →</a>
-</section>
-
-<section id="countries">
-  <div class="category-title-row" style="padding:0 5%;margin-bottom:20px">
-    <div>
-      <h2 class="category-title">🌍 Explore by Country</h2>
-      <small style="color:#9da3b3;display:block;margin-top:5px">Discover useful websites from around the world</small>
-    </div>
-  </div>
-
-  <div class="country-grid">
-    <a class="country-card" href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer"><span class="flag">🇮🇳</span><strong>India</strong><small>Official portal</small></a>
-    <a class="country-card" href="https://www.usa.gov/" target="_blank" rel="noopener noreferrer"><span class="flag">🇺🇸</span><strong>United States</strong><small>Official portal</small></a>
-    <a class="country-card" href="https://www.gov.uk/" target="_blank" rel="noopener noreferrer"><span class="flag">🇬🇧</span><strong>United Kingdom</strong><small>Official portal</small></a>
-    <a class="country-card" href="https://www.canada.ca/" target="_blank" rel="noopener noreferrer"><span class="flag">🇨🇦</span><strong>Canada</strong><small>Official portal</small></a>
-    <a class="country-card" href="https://www.australia.gov.au/" target="_blank" rel="noopener noreferrer"><span class="flag">🇦🇺</span><strong>Australia</strong><small>Official portal</small></a>
-    <a class="country-card" href="https://www.bund.de/" target="_blank" rel="noopener noreferrer"><span class="flag">🇩🇪</span><strong>Germany</strong><small>Official portal</small></a>
-    <a class="country-card" href="https://u.ae/" target="_blank" rel="noopener noreferrer"><span class="flag">🇦🇪</span><strong>UAE</strong><small>Official portal</small></a>
-    <a class="country-card" href="https://www.japan.go.jp/" target="_blank" rel="noopener noreferrer"><span class="flag">🇯🇵</span><strong>Japan</strong><small>Official portal</small></a>
-  </div>
-</section>
 
 </main>
 
 <footer>
-  <div class="footer-top">
-    <div class="footer-brand">
-      <a href="#" class="logo">VYRO<span>.</span></a>
-      <p>
-        Your gateway to useful websites around the world.
-        Discover jobs, government portals, travel bookings,
-        education and everyday online services.
-      </p>
-    </div>
-
-    <div class="footer-links">
-      <div>
-        <strong>Explore</strong>
-        <a href="#categories">All Categories</a>
-        <a href="#jobs">Jobs & Careers</a>
-        <a href="#government">Government</a>
-        <a href="#travel">Travel Booking</a>
-      </div>
-      <div>
-        <strong>Discover</strong>
-        <a href="#countries">Countries</a>
-        <a href="#education">Education</a>
-        <a href="#finance">Finance</a>
-        <a href="#services">Daily Services</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <span>© 2026 VYRO. All rights reserved.</span>
-    <span>VYRO is an independent website directory, not a government agency or booking provider.</span>
-  </div>
+ <strong>VYRO.</strong>
+ <p>Your world of websites.</p>
+ <p>Independent online directory. VYRO is not affiliated with the listed organizations.</p>
+ <p>© 2026 VYRO. All rights reserved.</p>
 </footer>
 
 <script>
-const websiteData = {
+const search=document.getElementById("search");
 
-popular: [
-  {name:"Google",desc:"Search the world's information",icon:"🔎",tag:"Search",country:"Worldwide",category:"services",url:"https://www.google.com/"},
-  {name:"Wikipedia",desc:"Free online encyclopedia",icon:"📚",tag:"Knowledge",country:"Worldwide",category:"education",url:"https://www.wikipedia.org/"},
-  {name:"LinkedIn",desc:"Professional network and careers",icon:"💼",tag:"Career",country:"Worldwide",category:"jobs",url:"https://www.linkedin.com/"},
-  {name:"Indeed",desc:"Search jobs around the world",icon:"🌐",tag:"Jobs",country:"Worldwide",category:"jobs",url:"https://www.indeed.com/"},
-  {name:"Booking.com",desc:"Hotels and accommodation",icon:"🏨",tag:"Booking",country:"Worldwide",category:"booking",url:"https://www.booking.com/"},
-  {name:"Skyscanner",desc:"Compare flight prices",icon:"✈️",tag:"Travel",country:"Worldwide",category:"travel",url:"https://www.skyscanner.net/"},
-  {name:"Airbnb",desc:"Discover places to stay",icon:"🏡",tag:"Travel",country:"Worldwide",category:"travel",url:"https://www.airbnb.com/"},
-  {name:"Uber",desc:"Ride and mobility services",icon:"🚕",tag:"Transport",country:"Worldwide",category:"booking",url:"https://www.uber.com/"}
-],
+search.addEventListener("input",()=>{
+ const term=search.value.toLowerCase().trim();
 
-jobs: [
-  {name:"National Career Service",desc:"India's government job portal",icon:"🇮🇳",tag:"Government",country:"India",category:"jobs",url:"https://www.ncs.gov.in/"},
-  {name:"UPSC",desc:"Civil services and recruitment",icon:"🏛️",tag:"Government",country:"India",category:"jobs",url:"https://upsc.gov.in/"},
-  {name:"SSC",desc:"Staff Selection Commission",icon:"📋",tag:"Government",country:"India",category:"jobs",url:"https://ssc.gov.in/"},
-  {name:"USAJOBS",desc:"Official US federal job portal",icon:"🇺🇸",tag:"Government",country:"USA",category:"jobs",url:"https://www.usajobs.gov/"},
-  {name:"UK Civil Service Jobs",desc:"UK government job opportunities",icon:"🇬🇧",tag:"Government",country:"UK",category:"jobs",url:"https://www.civilservicejobs.service.gov.uk/"},
-  {name:"Job Bank Canada",desc:"Canadian job search service",icon:"🇨🇦",tag:"Government",country:"Canada",category:"jobs",url:"https://www.jobbank.gc.ca/"},
-  {name:"Workforce Australia",desc:"Australian employment services",icon:"🇦🇺",tag:"Government",country:"Australia",category:"jobs",url:"https://www.workforceaustralia.gov.au/"},
-  {name:"Indeed Worldwide",desc:"Search jobs in many countries",icon:"🌍",tag:"Private",country:"Worldwide",category:"jobs",url:"https://www.indeed.com/worldwide"}
-],
+ document.querySelectorAll(".section").forEach(section=>{
+  let visible=0;
 
-government: [
-  {name:"India.gov.in",desc:"National government services",icon:"🇮🇳",tag:"Official",country:"India",category:"government",url:"https://www.india.gov.in/"},
-  {name:"DigiLocker",desc:"Digital documents and certificates",icon:"📁",tag:"Official",country:"India",category:"government",url:"https://www.digilocker.gov.in/"},
-  {name:"Income Tax India",desc:"Official income tax portal",icon:"💰",tag:"Official",country:"India",category:"government",url:"https://www.incometax.gov.in/"},
-  {name:"USA.gov",desc:"US government information",icon:"🇺🇸",tag:"Official",country:"USA",category:"government",url:"https://www.usa.gov/"},
-  {name:"GOV.UK",desc:"UK government services",icon:"🇬🇧",tag:"Official",country:"UK",category:"government",url:"https://www.gov.uk/"},
-  {name:"Canada.ca",desc:"Canadian government services",icon:"🇨🇦",tag:"Official",country:"Canada",category:"government",url:"https://www.canada.ca/"},
-  {name:"Australia.gov.au",desc:"Australian government portal",icon:"🇦🇺",tag:"Official",country:"Australia",category:"government",url:"https://www.australia.gov.au/"},
-  {name:"UAE Government",desc:"United Arab Emirates services",icon:"🇦🇪",tag:"Official",country:"UAE",category:"government",url:"https://u.ae/"}
-],
-
-cars: [
-  {name:"Uber",desc:"Book a ride in supported cities",icon:"🚕",tag:"Taxi",country:"Worldwide",category:"booking",url:"https://www.uber.com/"},
-  {name:"Rentalcars.com",desc:"Compare rental car options",icon:"🚘",tag:"Car Rental",country:"Worldwide",category:"booking",url:"https://www.rentalcars.com/"},
-  {name:"Enterprise",desc:"Car rental services",icon:"🚗",tag:"Car Rental",country:"Worldwide",category:"booking",url:"https://www.enterprise.com/"},
-  {name:"Avis",desc:"Explore car rental services",icon:"🚙",tag:"Car Rental",country:"Worldwide",category:"booking",url:"https://www.avis.com/"},
-  {name:"Hertz",desc:"Car rental and mobility",icon:"🚘",tag:"Car Rental",country:"Worldwide",category:"booking",url:"https://www.hertz.com/"},
-  {name:"Ola",desc:"Ride booking in supported regions",icon:"🛺",tag:"Taxi",country:"India",category:"booking",url:"https://www.olacabs.com/"},
-  {name:"BlaBlaCar",desc:"Find shared journeys",icon:"🚗",tag:"Car Sharing",country:"Worldwide",category:"booking",url:"https://www.blablacar.com/"},
-  {name:"Getaround",desc:"Car sharing and rentals",icon:"🔑",tag:"Car Sharing",country:"USA",category:"booking",url:"https://www.getaround.com/"}
-],
-
-travel: [
-  {name:"IRCTC",desc:"Official Indian railway booking",icon:"🚆",tag:"Train",country:"India",category:"travel",url:"https://www.irctc.co.in/"},
-  {name:"MakeMyTrip",desc:"Flights, hotels and holidays",icon:"✈️",tag:"Travel",country:"India",category:"travel",url:"https://www.makemytrip.com/"},
-  {name:"Skyscanner",desc:"Compare flights worldwide",icon:"🛫",tag:"Flights",country:"Worldwide",category:"travel",url:"https://www.skyscanner.net/"},
-  {name:"Booking.com",desc:"Hotels and stays",icon:"🏨",tag:"Hotels",country:"Worldwide",category:"travel",url:"https://www.booking.com/"},
-  {name:"Expedia",desc:"Flights, hotels and packages",icon:"🌴",tag:"Travel",country:"Worldwide",category:"travel",url:"https://www.expedia.com/"},
-  {name:"Airbnb",desc:"Homes and unique stays",icon:"🏡",tag:"Accommodation",country:"Worldwide",category:"travel",url:"https://www.airbnb.com/"},
-  {name:"FlixBus",desc:"Bus travel in supported countries",icon:"🚌",tag:"Bus",country:"Worldwide",category:"travel",url:"https://www.flixbus.com/"},
-  {name:"Rome2Rio",desc:"Compare ways to travel",icon:"🗺️",tag:"Journey Planner",country:"Worldwide",category:"travel",url:"https://www.rome2rio.com/"}
-],
-
-education: [
-  {name:"SWAYAM",desc:"Indian online learning platform",icon:"🇮🇳",tag:"Courses",country:"India",category:"education",url:"https://swayam.gov.in/"},
-  {name:"National Scholarship Portal",desc:"Government scholarship information",icon:"🎓",tag:"Scholarships",country:"India",category:"education",url:"https://scholarships.gov.in/"},
-  {name:"Coursera",desc:"Online courses and certificates",icon:"📘",tag:"Courses",country:"Worldwide",category:"education",url:"https://www.coursera.org/"},
-  {name:"edX",desc:"Online courses from institutions",icon:"🎓",tag:"Learning",country:"Worldwide",category:"education",url:"https://www.edx.org/"},
-  {name:"Khan Academy",desc:"Free educational lessons",icon:"📚",tag:"Free Learning",country:"Worldwide",category:"education",url:"https://www.khanacademy.org/"},
-  {name:"UCAS",desc:"UK university applications",icon:"🇬🇧",tag:"Admissions",country:"UK",category:"education",url:"https://www.ucas.com/"},
-  {name:"Common App",desc:"College application platform",icon:"🇺🇸",tag:"Admissions",country:"USA",category:"education",url:"https://www.commonapp.org/"},
-  {name:"DAAD",desc:"Study and scholarship information",icon:"🇩🇪",tag:"Study Abroad",country:"Germany",category:"education",url:"https://www.daad.de/en/"}
-],
-
-finance: [
-  {name:"PayPal",desc:"Online payments and transfers",icon:"💳",tag:"Payments",country:"Worldwide",category:"finance",url:"https://www.paypal.com/"},
-  {name:"Wise",desc:"International money transfers",icon:"🌍",tag:"Transfers",country:"Worldwide",category:"finance",url:"https://wise.com/"},
-  {name:"Western Union",desc:"International money transfer",icon:"💸",tag:"Transfers",country:"Worldwide",category:"finance",url:"https://www.westernunion.com/"},
-  {name:"RBI",desc:"Reserve Bank of India",icon:"🇮🇳",tag:"Central Bank",country:"India",category:"finance",url:"https://www.rbi.org.in/"},
-  {name:"SBI",desc:"State Bank of India",icon:"🏦",tag:"Banking",country:"India",category:"finance",url:"https://sbi.co.in/"},
-  {name:"Bank of America",desc:"Banking and financial services",icon:"🇺🇸",tag:"Banking",country:"USA",category:"finance",url:"https://www.bankofamerica.com/"},
-  {name:"HMRC",desc:"UK tax and revenue services",icon:"🇬🇧",tag:"Tax",country:"UK",category:"finance",url:"https://www.gov.uk/government/organisations/hm-revenue-customs"},
-  {name:"XE",desc:"Currency converter and rates",icon:"💱",tag:"Currency",country:"Worldwide",category:"finance",url:"https://www.xe.com/"}
-],
-
-services: [
-  {name:"Amazon",desc:"Online shopping marketplace",icon:"📦",tag:"Shopping",country:"Worldwide",category:"services",url:"https://www.amazon.com/"},
-  {name:"eBay",desc:"Online marketplace",icon:"🛍️",tag:"Shopping",country:"Worldwide",category:"services",url:"https://www.ebay.com/"},
-  {name:"Walmart",desc:"Shopping and everyday essentials",icon:"🛒",tag:"Shopping",country:"USA",category:"services",url:"https://www.walmart.com/"},
-  {name:"DoorDash",desc:"Food delivery in supported areas",icon:"🍔",tag:"Food",country:"USA",category:"services",url:"https://www.doordash.com/"},
-  {name:"Swiggy",desc:"Food delivery and more",icon:"🍕",tag:"Food",country:"India",category:"services",url:"https://www.swiggy.com/"},
-  {name:"Zomato",desc:"Discover restaurants and food",icon:"🍽️",tag:"Food",country:"India",category:"services",url:"https://www.zomato.com/"},
-  {name:"Docplanner",desc:"Find healthcare professionals",icon:"🩺",tag:"Healthcare",country:"Worldwide",category:"services",url:"https://www.docplanner.com/"},
-  {name:"Zocdoc",desc:"Find doctors and appointments",icon:"👨‍⚕️",tag:"Healthcare",country:"USA",category:"services",url:"https://www.zocdoc.com/"}
-]
-
-};
-
-const allCards = Object.values(websiteData).flat();
-
-function createCard(item){
-  const card = document.createElement("a");
-  card.className = "web-card";
-  card.href = item.url;
-  card.target = "_blank";
-  card.rel = "noopener noreferrer";
-  card.style.setProperty("--glow", item.category === "jobs"
-    ? "rgba(57,123,255,.25)"
-    : "rgba(255,48,79,.2)");
-
-  card.dataset.name = item.name.toLowerCase();
-  card.dataset.desc = item.desc.toLowerCase();
-  card.dataset.country = item.country;
-  card.dataset.category = item.category;
-
-  card.innerHTML = `
-    <div>
-      <div class="card-top">
-        <div class="card-icon">${item.icon}</div>
-        <span class="card-tag">${item.tag}</span>
-      </div>
-      <div class="card-info">
-        <h3>${item.name}</h3>
-        <p>${item.desc}</p>
-      </div>
-    </div>
-    <div class="card-bottom">
-      <span class="card-country">${item.country}</span>
-      <span class="open-link">Visit ↗</span>
-    </div>
-  `;
-  return card;
-}
-
-Object.entries(websiteData).forEach(([section,items])=>{
-  const rail = document.getElementById(section);
-  items.forEach(item=>rail.appendChild(createCard(item)));
-});
-
-function scrollRail(id,direction){
-  const rail = document.getElementById(id);
-  rail.scrollBy({left:direction*450,behavior:"smooth"});
-}
-
-/* SEARCH + FILTER */
-
-let activeCategory = "all";
-
-const searchInput = document.getElementById("mainSearch");
-const countryFilter = document.getElementById("countryFilter");
-const noResults = document.getElementById("noResults");
-
-function filterCards(){
-  const query = searchInput.value.toLowerCase().trim();
-  const country = countryFilter.value;
-  let visibleCount = 0;
-
-  document.querySelectorAll(".web-card").forEach(card=>{
-    const matchesText =
-      card.dataset.name.includes(query) ||
-      card.dataset.desc.includes(query) ||
-      card.dataset.country.toLowerCase().includes(query);
-
-    const matchesCountry =
-      country === "all" ||
-      card.dataset.country === country ||
-      card.dataset.country === "Worldwide";
-
-    const matchesCategory =
-      activeCategory === "all" ||
-      card.dataset.category === activeCategory;
-
-    const show = matchesText && matchesCountry && matchesCategory;
-
-    card.style.display = show ? "flex" : "none";
-
-    if(show) visibleCount++;
+  section.querySelectorAll(".card").forEach(card=>{
+   const match=card.innerText.toLowerCase().includes(term);
+   card.style.display=match?"":"none";
+   if(match) visible++;
   });
 
-  document.querySelectorAll(".category-section").forEach(section=>{
-    const hasVisible = [...section.querySelectorAll(".web-card")]
-      .some(card=>card.style.display !== "none");
-    section.style.display = hasVisible ? "block" : "none";
-  });
+  section.style.display=(!term||visible>0)?"":"none";
+ });
 
-  noResults.style.display = visibleCount === 0 ? "block" : "none";
-}
-
-searchInput.addEventListener("input",filterCards);
-countryFilter.addEventListener("change",filterCards);
-
-document.querySelectorAll(".filter-chip").forEach(button=>{
-  button.addEventListener("click",()=>{
-    document.querySelectorAll(".filter-chip").forEach(btn=>btn.classList.remove("active"));
-    button.classList.add("active");
-    activeCategory = button.dataset.filter;
-    filterCards();
-  });
-});
-
-/* MOBILE MENU */
-
-document.getElementById("menuBtn").addEventListener("click",()=>{
-  document.getElementById("navLinks").classList.toggle("show");
-});
-
-document.querySelectorAll(".nav-links a").forEach(link=>{
-  link.addEventListener("click",()=>{
-    document.getElementById("navLinks").classList.remove("show");
-  });
-});
-
-/* COUNTRY SHORTCUTS */
-
-document.querySelectorAll(".country-card").forEach(card=>{
-  card.addEventListener("click",event=>{
-    // Country cards open the official country portal directly.
-  });
+ document.querySelectorAll(".country").forEach(country=>{
+  country.style.display=country.innerText.toLowerCase().includes(term)||!term?"":"none";
+ });
 });
 </script>
 
