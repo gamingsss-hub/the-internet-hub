@@ -6,169 +6,387 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>VYRO – Your World of Websites</title>
-<meta name="description" content="Explore worldwide jobs, government portals, travel booking, education, finance and everyday online services with VYRO.">
-<meta name="keywords" content="VYRO, worldwide jobs, government websites, bus booking, car rental, flight booking, hotel booking, online services">
+
+<meta name="description" content="Discover worldwide jobs, government portals, travel booking, shopping, education and useful online services with VYRO.">
+
+<meta name="keywords" content="VYRO, worldwide jobs, government portals, travel booking, shopping websites, education, online services">
+
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#090909">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
 html{scroll-behavior:smooth}
+
 body{
- background:#090909;color:#fff;
- font-family:Arial,Helvetica,sans-serif;
- overflow-x:hidden
-}
-a{text-decoration:none;color:inherit}
-header{
- height:72px;padding:0 5%;
- display:flex;align-items:center;justify-content:space-between;
  background:#090909;
- position:sticky;top:0;z-index:100;
- border-bottom:1px solid #242424
+ color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+ overflow-x:hidden;
 }
+
+a{
+ text-decoration:none;
+ color:inherit;
+}
+
+header{
+ min-height:72px;
+ padding:13px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:18px;
+ background:#090909;
+ position:sticky;
+ top:0;
+ z-index:100;
+ border-bottom:1px solid #242424;
+}
+
 .logo{
- font-size:30px;font-weight:1000;letter-spacing:3px;
- color:#e50914
+ font-size:30px;
+ font-weight:1000;
+ letter-spacing:3px;
+ color:#e50914;
+ flex-shrink:0;
 }
+
 .logo span{color:white}
-nav{display:flex;gap:23px}
-nav a{font-size:13px;color:#ddd;transition:.2s}
-nav a:hover{color:#e50914}
-.search{
- background:#191919;border:1px solid #383838;
- color:white;padding:11px 14px;border-radius:5px;
- width:180px;outline:none
+
+nav{
+ display:flex;
+ gap:20px;
+ align-items:center;
 }
+
+nav a{
+ font-size:13px;
+ color:#ddd;
+ transition:.2s;
+ white-space:nowrap;
+}
+
+nav a:hover{color:#e50914}
+
+.search{
+ background:#191919;
+ border:1px solid #383838;
+ color:white;
+ padding:11px 14px;
+ border-radius:5px;
+ width:190px;
+ outline:none;
+}
+
+.search:focus{
+ border-color:#e50914;
+}
+
 .hero{
- min-height:470px;padding:90px 7% 65px;
- display:flex;align-items:center;
+ min-height:470px;
+ padding:90px 7% 65px;
+ display:flex;
+ align-items:center;
  background:
  linear-gradient(90deg,#090909 5%,rgba(9,9,9,.94) 40%,rgba(9,9,9,.25) 100%),
  linear-gradient(130deg,#3b0710,#17080d,#111);
- position:relative
 }
+
 .hero-content{max-width:680px}
+
 .hero-tag{
- color:#ff4350;font-size:12px;letter-spacing:4px;
- font-weight:bold
+ color:#ff4350;
+ font-size:12px;
+ letter-spacing:4px;
+ font-weight:bold;
 }
+
 .hero h1{
  font-size:clamp(42px,7vw,76px);
- line-height:1.03;margin:20px 0
+ line-height:1.03;
+ margin:20px 0;
 }
+
 .hero h1 span{color:#e50914}
+
 .hero p{
- color:#ccc;font-size:15px;line-height:1.8;
- max-width:560px
+ color:#ccc;
+ font-size:15px;
+ line-height:1.8;
+ max-width:560px;
 }
-.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+
+.hero-buttons{
+ display:flex;
+ gap:13px;
+ flex-wrap:wrap;
+ margin-top:28px;
+}
+
 .btn{
- padding:14px 24px;border-radius:5px;
- background:#e50914;color:white;font-weight:bold;
- display:inline-block;transition:.2s
+ padding:14px 24px;
+ border-radius:5px;
+ background:#e50914;
+ color:white;
+ font-weight:bold;
+ display:inline-block;
+ transition:.2s;
 }
-.btn:hover{background:#b80710;transform:scale(1.03)}
+
+.btn:hover{
+ background:#b80710;
+ transform:scale(1.03);
+}
+
 .btn.secondary{background:#333}
+
 .btn.secondary:hover{background:#484848}
-.hero-note{margin-top:20px;color:#aaa;font-size:12px}
+
+.hero-note{
+ margin-top:20px;
+ color:#aaa;
+ font-size:12px;
+}
+
 main{padding:20px 5% 50px}
+
 .section{margin:35px 0}
+
 .section-heading{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:17px
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:17px;
 }
+
 .section-heading h2{font-size:22px}
-.section-heading span{color:#999;font-size:12px}
+
+.section-heading span{
+ color:#999;
+ font-size:12px;
+}
+
 .card-row{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- gap:14px
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:14px;
 }
+
 .card{
- min-height:165px;padding:20px;
+ min-height:165px;
+ padding:20px;
  background:linear-gradient(145deg,#202020,#121212);
- border:1px solid #303030;border-radius:7px;
- position:relative;overflow:hidden;
- transition:transform .25s,border-color .25s,background .25s
+ border:1px solid #303030;
+ border-radius:7px;
+ position:relative;
+ overflow:hidden;
+ transition:transform .25s,border-color .25s,background .25s;
 }
+
 .card:hover{
  transform:translateY(-6px) scale(1.015);
  border-color:#e50914;
  background:linear-gradient(145deg,#351116,#171010);
- box-shadow:0 12px 30px #0009
+ box-shadow:0 12px 30px #0009;
 }
-.card-icon{font-size:33px;margin-bottom:14px;display:block}
-.card h3{font-size:17px;margin-bottom:9px}
-.card p{font-size:12px;line-height:1.6;color:#aaa}
+
+.card-icon{
+ font-size:33px;
+ margin-bottom:14px;
+ display:block;
+}
+
+.card h3{
+ font-size:17px;
+ margin-bottom:9px;
+}
+
+.card p{
+ font-size:12px;
+ line-height:1.6;
+ color:#aaa;
+}
+
 .card-arrow{
- position:absolute;right:16px;top:16px;color:#ed3340;
- font-size:19px
+ position:absolute;
+ right:16px;
+ top:16px;
+ color:#ed3340;
+ font-size:19px;
 }
+
 .card.featured{
  background:linear-gradient(145deg,#480d17,#1b1012);
- border-color:#81212c
+ border-color:#81212c;
 }
+
 .card.coming{opacity:.8}
+
 .coming-label{
- display:inline-block;margin-top:12px;
- color:#ff6974;font-size:10px;
- border:1px solid #76303a;padding:4px 7px;
- border-radius:3px
+ display:inline-block;
+ margin-top:12px;
+ color:#ff6974;
+ font-size:10px;
+ border:1px solid #76303a;
+ padding:4px 7px;
+ border-radius:3px;
 }
+
 .card:not(.coming){cursor:pointer}
+
 .country-grid{
- display:grid;grid-template-columns:repeat(4,1fr);gap:12px
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
 }
+
 .country{
- background:#171717;border:1px solid #303030;
- padding:17px;border-radius:6px;text-align:center;
- transition:.2s
+ background:#171717;
+ border:1px solid #303030;
+ padding:17px;
+ border-radius:6px;
+ text-align:center;
+ transition:.2s;
 }
-.country:hover{border-color:#e50914;transform:translateY(-3px)}
+
+.country:hover{
+ border-color:#e50914;
+ transform:translateY(-3px);
+}
+
 .country-icon{font-size:29px}
-.country b{display:block;margin-top:9px;font-size:13px}
+
+.country b{
+ display:block;
+ margin-top:9px;
+ font-size:13px;
+}
+
 .banner{
- margin:45px 0;padding:35px;
+ margin:45px 0;
+ padding:35px;
  background:linear-gradient(110deg,#400b14,#171010);
- border:1px solid #64202a;border-radius:8px
+ border:1px solid #64202a;
+ border-radius:8px;
 }
-.banner h2{font-size:25px;margin-bottom:10px}
-.banner p{color:#ccc;line-height:1.7;font-size:13px}
+
+.banner h2{
+ font-size:25px;
+ margin-bottom:10px;
+}
+
+.banner p{
+ color:#ccc;
+ line-height:1.7;
+ font-size:13px;
+}
+
+.empty{
+ display:none;
+ color:#aaa;
+ padding:18px;
+}
+
 footer{
- padding:35px 5%;background:#050505;
- border-top:1px solid #282828;color:#999;
- font-size:12px;line-height:2
+ padding:35px 5%;
+ background:#050505;
+ border-top:1px solid #282828;
+ color:#999;
+ font-size:12px;
+ line-height:2;
 }
-footer strong{font-size:25px;color:#e50914}
+
+footer strong{
+ font-size:25px;
+ color:#e50914;
+}
+
 footer a{color:#ccc}
-.empty{display:none;color:#aaa;padding:18px}
-@media(max-width:900px){
- .card-row{grid-template-columns:repeat(2,minmax(0,1fr))}
- nav{gap:13px}
- nav a{font-size:12px}
+
+.footer-link{
+ display:inline-block;
+ margin-top:8px;
+ color:#ff4350;
 }
+
+@media(max-width:1000px){
+ header{flex-wrap:wrap}
+ nav{
+  order:3;
+  width:100%;
+  overflow-x:auto;
+  padding:5px 0;
+ }
+ .card-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 @media(max-width:600px){
- header{height:auto;min-height:65px;padding:14px 4%;flex-wrap:wrap;gap:12px}
+ header{
+  min-height:65px;
+  padding:13px 4%;
+  gap:12px;
+ }
+
  .logo{font-size:25px}
- .search{width:145px;padding:10px}
- nav{order:3;width:100%;overflow-x:auto;padding:5px 0}
- nav a{white-space:nowrap;font-size:12px}
- .hero{min-height:400px;padding:65px 6%}
+
+ .search{
+  width:145px;
+  padding:10px;
+ }
+
+ nav{gap:17px}
+
+ nav a{font-size:12px}
+
+ .hero{
+  min-height:400px;
+  padding:65px 6%;
+ }
+
  .hero h1{font-size:45px}
+
  .hero p{font-size:13px}
+
  main{padding:12px 4% 35px}
+
  .section{margin:29px 0}
+
  .section-heading h2{font-size:18px}
+
  .section-heading span{font-size:10px}
+
  .card-row{gap:10px}
- .card{padding:15px;min-height:160px}
+
+ .card{
+  padding:15px;
+  min-height:160px;
+ }
+
  .card-icon{font-size:29px}
+
  .card h3{font-size:14px}
+
  .card p{font-size:11px}
+
  .country-grid{grid-template-columns:repeat(2,1fr)}
+
  .country{padding:14px}
+
  .banner{padding:23px}
+
  .banner h2{font-size:20px}
+}
+
+@media(max-width:360px){
+ .card-row{grid-template-columns:1fr}
+ .search{width:125px}
 }
 </style>
 </head>
@@ -176,107 +394,185 @@ footer a{color:#ccc}
 <body>
 
 <header>
+
  <a href="index.html" class="logo">VYRO<span>.</span></a>
 
  <nav>
   <a href="#">Home</a>
   <a href="#jobs">Jobs</a>
-  <a href="#shooping">shooping</a>
+  <a href="#shopping">Shopping</a>
   <a href="#booking">Booking</a>
   <a href="#government">Government</a>
   <a href="#countries">Countries</a>
  </nav>
 
  <input type="search" class="search" id="search"
- placeholder="Search VYRO...">
+ placeholder="Search VYRO..." aria-label="Search VYRO">
+
 </header>
 
 <section class="hero">
+
  <div class="hero-content">
+
   <div class="hero-tag">WELCOME TO VYRO WORLD</div>
+
   <h1>THE WORLD<br>AT YOUR <span>FINGERTIPS.</span></h1>
+
   <p>
    Discover useful websites from across the globe.
    Explore jobs, government services, travel bookings,
-   education, finance and everyday online platforms.
+   shopping, education, finance and everyday online platforms.
   </p>
+
   <div class="hero-buttons">
    <a href="#explore" class="btn">EXPLORE NOW →</a>
    <a href="booking.html" class="btn secondary">TRAVEL & BOOKING</a>
   </div>
-  <div class="hero-note">One platform. Worldwide possibilities.</div>
+
+  <div class="hero-note">
+   One platform. Worldwide possibilities.
+  </div>
+
  </div>
+
 </section>
 
 <main id="explore">
 
 <!-- FEATURED -->
+
 <section class="section">
+
  <div class="section-heading">
   <h2>🔥 Featured on VYRO</h2>
   <span>Explore popular categories</span>
  </div>
+
  <div class="card-row">
+
   <a class="card featured" href="booking.html">
    <span class="card-icon">🌍</span>
    <h3>Travel Booking Hub</h3>
    <p>Bus, car, flights, hotels and trains in one place.</p>
    <span class="card-arrow">↗</span>
   </a>
- 
-<a class="card featured" href="jobs.html">
-  <span class="card-icon">🌎</span>
-  <h3>Worldwide Jobs</h3>
-  <p>Explore government, private and international job portals.</p>
-  <span class="card-arrow">↗</span>
-</a>
 
-  <div class="card coming">
+  <a class="card featured" href="jobs.html">
+   <span class="card-icon">🌎</span>
+   <h3>Worldwide Jobs</h3>
+   <p>Explore government, private and international job portals.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card featured" href="government.html">
    <span class="card-icon">🏛️</span>
-   <h3>Government Portals</h3>
-   <p>Explore official government websites.</p>
-   <span class="coming-label">COMING SOON</span>
-  </div>
-  <div class="card coming">
+   <h3>Government Hub</h3>
+   <p>Explore official government websites worldwide.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card featured" href="education.html">
    <span class="card-icon">🎓</span>
    <h3>Education Hub</h3>
-   <p>Universities, courses and scholarships.</p>
-   <span class="coming-label">COMING SOON</span>
-  </div>
+   <p>Universities, courses, exams and scholarships.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
  </div>
+
 </section>
 
 <!-- JOBS -->
+
 <section class="section" id="jobs">
+
  <div class="section-heading">
   <h2>💼 Jobs & Careers</h2>
   <span>Career opportunities</span>
  </div>
+
  <div class="card-row">
-  <div class="card coming"><span class="card-icon">🌎</span><h3>International Jobs</h3><p>Jobs across different countries.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">🏛️</span><h3>Government Jobs</h3><p>Public sector recruitment portals.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">🏢</span><h3>Private Jobs</h3><p>Company career opportunities.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">💻</span><h3>Remote Jobs</h3><p>Remote work and online careers.</p><span class="coming-label">COMING SOON</span></div>
+
+  <a class="card" href="jobs.html">
+   <span class="card-icon">🌎</span>
+   <h3>International Jobs</h3>
+   <p>Jobs across different countries.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="jobs.html">
+   <span class="card-icon">🏛️</span>
+   <h3>Government Jobs</h3>
+   <p>Public sector recruitment portals.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="jobs.html">
+   <span class="card-icon">🏢</span>
+   <h3>Private Jobs</h3>
+   <p>Company career opportunities.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="jobs.html">
+   <span class="card-icon">💻</span>
+   <h3>Remote Jobs</h3>
+   <p>Remote work and online careers.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
  </div>
+
 </section>
 
 <!-- GOVERNMENT -->
+
 <section class="section" id="government">
+
  <div class="section-heading">
   <h2>🏛️ Government & Public Services</h2>
   <span>Official services</span>
  </div>
+
  <div class="card-row">
-  <div class="card coming"><span class="card-icon">🌐</span><h3>World Government</h3><p>Government websites by country.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">🇮🇳</span><h3>India Government</h3><p>Indian official service portals.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">📄</span><h3>Documents & IDs</h3><p>Identity and document services.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">🧾</span><h3>Tax & Public Records</h3><p>Tax and public information portals.</p><span class="coming-label">COMING SOON</span></div>
+
+  <a class="card" href="government.html">
+   <span class="card-icon">🌐</span>
+   <h3>World Government</h3>
+   <p>Government websites by country.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="government.html">
+   <span class="card-icon">🇮🇳</span>
+   <h3>India Government</h3>
+   <p>Indian official service portals.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="government.html">
+   <span class="card-icon">📄</span>
+   <h3>Documents & IDs</h3>
+   <p>Identity and document services.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="government.html">
+   <span class="card-icon">🧾</span>
+   <h3>Tax & Public Records</h3>
+   <p>Tax and public information portals.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
  </div>
+
 </section>
 
- 
 <!-- SHOPPING -->
+
 <section class="section" id="shopping">
+
  <div class="section-heading">
   <h2>🛍️ Shopping & Online Stores</h2>
   <span>Explore shopping platforms</span>
@@ -313,114 +609,292 @@ footer a{color:#ccc}
   </a>
 
  </div>
+
 </section>
 
-
 <!-- BOOKING -->
+
 <section class="section" id="booking">
+
  <div class="section-heading">
   <h2>✈️ Travel & Booking</h2>
   <span>Plan your next journey</span>
  </div>
+
  <div class="card-row">
-  <a class="card featured" href="booking.html"><span class="card-icon">🚌</span><h3>Bus Booking</h3><p>Discover bus ticket booking services.</p><span class="card-arrow">↗</span></a>
-  <a class="card featured" href="booking.html"><span class="card-icon">🚗</span><h3>Car Rental</h3><p>Explore car rental and taxi platforms.</p><span class="card-arrow">↗</span></a>
-  <a class="card featured" href="booking.html"><span class="card-icon">✈️</span><h3>Flight Booking</h3><p>Discover flight search platforms.</p><span class="card-arrow">↗</span></a>
-  <a class="card featured" href="booking.html"><span class="card-icon">🏨</span><h3>Hotel Booking</h3><p>Find accommodation booking websites.</p><span class="card-arrow">↗</span></a>
-  <a class="card featured" href="booking.html"><span class="card-icon">🚆</span><h3>Train Booking</h3><p>Explore railway ticket portals.</p><span class="card-arrow">↗</span></a>
-  <div class="card coming"><span class="card-icon">🎟️</span><h3>Events & Tickets</h3><p>Movies, attractions and events.</p><span class="coming-label">COMING SOON</span></div>
+
+  <a class="card featured" href="booking.html">
+   <span class="card-icon">🚌</span>
+   <h3>Bus Booking</h3>
+   <p>Discover bus ticket booking services.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card featured" href="booking.html">
+   <span class="card-icon">🚗</span>
+   <h3>Car Rental</h3>
+   <p>Explore car rental and taxi platforms.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card featured" href="booking.html">
+   <span class="card-icon">✈️</span>
+   <h3>Flight Booking</h3>
+   <p>Discover flight search platforms.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card featured" href="booking.html">
+   <span class="card-icon">🏨</span>
+   <h3>Hotel Booking</h3>
+   <p>Find accommodation booking websites.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card featured" href="booking.html">
+   <span class="card-icon">🚆</span>
+   <h3>Train Booking</h3>
+   <p>Explore railway ticket portals.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="booking.html">
+   <span class="card-icon">🎟️</span>
+   <h3>Events & Tickets</h3>
+   <p>Explore movies, attractions and events.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
  </div>
+
 </section>
 
 <!-- EDUCATION -->
+
 <section class="section">
+
  <div class="section-heading">
   <h2>🎓 Education & Learning</h2>
   <span>Learn everywhere</span>
  </div>
+
  <div class="card-row">
-  <div class="card coming"><span class="card-icon">🏫</span><h3>Universities</h3><p>University websites worldwide.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">🏅</span><h3>Scholarships</h3><p>Scholarship opportunities.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">📚</span><h3>Online Courses</h3><p>Learn new skills online.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">📝</span><h3>Exam Portals</h3><p>Registration, results and exams.</p><span class="coming-label">COMING SOON</span></div>
+
+  <a class="card" href="education.html">
+   <span class="card-icon">🏫</span>
+   <h3>Universities</h3>
+   <p>University websites worldwide.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="education.html">
+   <span class="card-icon">🏅</span>
+   <h3>Scholarships</h3>
+   <p>Explore scholarship information.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="education.html">
+   <span class="card-icon">📚</span>
+   <h3>Online Courses</h3>
+   <p>Learn new skills online.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="education.html">
+   <span class="card-icon">📝</span>
+   <h3>Exam Portals</h3>
+   <p>Registration, results and exams.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
  </div>
+
 </section>
 
-<!-- FINANCE -->
+<!-- FINANCE & DAILY SERVICES -->
+
 <section class="section">
+
  <div class="section-heading">
   <h2>💳 Finance & Daily Services</h2>
   <span>Everyday essentials</span>
  </div>
+
  <div class="card-row">
-  <div class="card coming"><span class="card-icon">🏦</span><h3>Banking</h3><p>Bank websites and services.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">💳</span><h3>Payments</h3><p>Payment and money transfer platforms.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">🏥</span><h3>Healthcare</h3><p>Healthcare and appointment services.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">🛍️</span><h3>Shopping</h3><p>Online shopping websites.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">🍔</span><h3>Food Delivery</h3><p>Food ordering and delivery platforms.</p><span class="coming-label">COMING SOON</span></div>
-  <div class="card coming"><span class="card-icon">🧑‍💻</span><h3>Freelancing</h3><p>Freelance and creator platforms.</p><span class="coming-label">COMING SOON</span></div>
+
+  <a class="card" href="finance.html">
+   <span class="card-icon">🏦</span>
+   <h3>Banking</h3>
+   <p>Bank websites and services.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="finance.html">
+   <span class="card-icon">💳</span>
+   <h3>Payments</h3>
+   <p>Payment and money transfer information.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="finance.html">
+   <span class="card-icon">🏥</span>
+   <h3>Healthcare</h3>
+   <p>Healthcare and appointment services.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="finance.html">
+   <span class="card-icon">🍔</span>
+   <h3>Food Delivery</h3>
+   <p>Food ordering and delivery platforms.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="finance.html">
+   <span class="card-icon">🧑‍💻</span>
+   <h3>Freelancing</h3>
+   <p>Freelance and creator platforms.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
+  <a class="card" href="shopping.html">
+   <span class="card-icon">🛍️</span>
+   <h3>Online Stores</h3>
+   <p>Discover online shopping websites.</p>
+   <span class="card-arrow">↗</span>
+  </a>
+
  </div>
+
 </section>
 
 <!-- COUNTRIES -->
+
 <section class="section" id="countries">
+
  <div class="section-heading">
   <h2>🌎 Explore by Country</h2>
   <span>Global directory</span>
  </div>
+
  <div class="country-grid">
-  <div class="country"><div class="country-icon">🇮🇳</div><b>India</b></div>
-  <div class="country"><div class="country-icon">🇺🇸</div><b>United States</b></div>
-  <div class="country"><div class="country-icon">🇬🇧</div><b>United Kingdom</b></div>
-  <div class="country"><div class="country-icon">🇨🇦</div><b>Canada</b></div>
-  <div class="country"><div class="country-icon">🇦🇺</div><b>Australia</b></div>
-  <div class="country"><div class="country-icon">🇩🇪</div><b>Germany</b></div>
-  <div class="country"><div class="country-icon">🇦🇪</div><b>UAE</b></div>
-  <div class="country"><div class="country-icon">🇯🇵</div><b>Japan</b></div>
+
+  <a class="country" href="government.html">
+   <div class="country-icon">🇮🇳</div>
+   <b>India</b>
+  </a>
+
+  <a class="country" href="government.html">
+   <div class="country-icon">🇺🇸</div>
+   <b>United States</b>
+  </a>
+
+  <a class="country" href="government.html">
+   <div class="country-icon">🇬🇧</div>
+   <b>United Kingdom</b>
+  </a>
+
+  <a class="country" href="government.html">
+   <div class="country-icon">🇨🇦</div>
+   <b>Canada</b>
+  </a>
+
+  <a class="country" href="government.html">
+   <div class="country-icon">🇦🇺</div>
+   <b>Australia</b>
+  </a>
+
+  <a class="country" href="government.html">
+   <div class="country-icon">🇩🇪</div>
+   <b>Germany</b>
+  </a>
+
+  <a class="country" href="government.html">
+   <div class="country-icon">🇦🇪</div>
+   <b>UAE</b>
+  </a>
+
+  <a class="country" href="government.html">
+   <div class="country-icon">🇯🇵</div>
+   <b>Japan</b>
+  </a>
+
  </div>
+
 </section>
 
 <div class="banner">
+
  <h2>VYRO — Explore Without Limits.</h2>
- <p>Discover useful services, trusted portals and worldwide opportunities. Always verify official websites before sharing personal details or making payments.</p>
+
+ <p>
+ Discover useful services, trusted portals and worldwide opportunities.
+ Always verify official websites before sharing personal details or making payments.
+ </p>
+
 </div>
 
 </main>
 
 <footer>
+
  <strong>VYRO.</strong>
+
  <p>Your world of websites.</p>
- <p>Independent online directory. VYRO is not affiliated with the listed organizations.</p>
+
+ <p>
+ Independent online directory.
+ VYRO is not affiliated with the listed organizations.
+ </p>
+
  <p>© 2026 VYRO. All rights reserved.</p>
- 
-<a href="affiliate-disclosure.html" class="footer-link">
-  Affiliate Disclosure
-</a>
+
+ <a href="affiliate-disclosure.html" class="footer-link">
+ Affiliate Disclosure
+ </a>
 
 </footer>
 
 <script>
-const search=document.getElementById("search");
+const search = document.getElementById("search");
 
-search.addEventListener("input",()=>{
- const term=search.value.toLowerCase().trim();
+search.addEventListener("input", () => {
 
- document.querySelectorAll(".section").forEach(section=>{
-  let visible=0;
+ const term = search.value.toLowerCase().trim();
 
-  section.querySelectorAll(".card").forEach(card=>{
-   const match=card.innerText.toLowerCase().includes(term);
-   card.style.display=match?"":"none";
+ document.querySelectorAll(".section").forEach(section => {
+
+  let visible = 0;
+
+  section.querySelectorAll(".card").forEach(card => {
+
+   const match = card.innerText.toLowerCase().includes(term);
+
+   card.style.display = match ? "" : "none";
+
    if(match) visible++;
+
   });
 
-  section.style.display=(!term||visible>0)?"":"none";
+  const countries = section.querySelectorAll(".country");
+
+  countries.forEach(country => {
+
+   const match = country.innerText.toLowerCase().includes(term);
+
+   country.style.display = match ? "" : "none";
+
+   if(match) visible++;
+
+  });
+
+  section.style.display = (!term || visible > 0) ? "" : "none";
+
  });
 
- document.querySelectorAll(".country").forEach(country=>{
-  country.style.display=country.innerText.toLowerCase().includes(term)||!term?"":"none";
- });
 });
+
 </script>
 
 </body>
