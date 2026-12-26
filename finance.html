@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Finance & Daily Services | VYRO</title>
+<meta name="description" content="Explore banking, digital payments, healthcare, food delivery, freelancing and everyday online services worldwide with VYRO.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#090909">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#090909;color:#fff;
+ font-family:Arial,Helvetica,sans-serif
+}
+a{text-decoration:none;color:inherit}
+
+header{
+ min-height:70px;padding:13px 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;background:#090909;
+ position:sticky;top:0;z-index:100;
+ border-bottom:1px solid #292929
+}
+.logo{font-size:29px;font-weight:1000;letter-spacing:3px;color:#e50914}
+.logo span{color:#fff}
+nav{display:flex;gap:19px}
+nav a{font-size:13px;color:#ddd;white-space:nowrap}
+nav a:hover{color:#e50914}
+
+.hero{
+ padding:75px 7%;
+ background:linear-gradient(110deg,#480b15,#18090d,#090909);
+ border-bottom:1px solid #392027
+}
+.tag{font-size:12px;letter-spacing:4px;color:#ff5260;font-weight:bold}
+.hero h1{font-size:clamp(35px,6vw,65px);margin:18px 0}
+.hero h1 span{color:#e50914}
+.hero p{max-width:650px;color:#ccc;line-height:1.8;font-size:14px}
+.back{
+ display:inline-block;margin-top:25px;
+ padding:12px 20px;background:#e50914;
+ border-radius:5px;font-size:13px;font-weight:bold
+}
+
+main{padding:35px 5% 60px}
+.toolbar{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
+ margin-bottom:25px
+}
+.toolbar h2{font-size:23px}
+.search{
+ width:270px;max-width:100%;
+ background:#191919;border:1px solid #383838;
+ color:white;padding:13px;border-radius:5px;outline:none
+}
+.search:focus{border-color:#e50914}
+
+.category{margin:35px 0}
+.category-heading{
+ display:flex;align-items:center;gap:12px;
+ margin-bottom:16px;padding-bottom:12px;
+ border-bottom:1px solid #292929
+}
+.category-heading h2{font-size:21px}
+.category-heading span{font-size:11px;color:#999;margin-left:auto}
+
+.cards{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:13px
+}
+.card{
+ display:block;padding:20px;
+ background:linear-gradient(145deg,#202020,#111);
+ border:1px solid #303030;border-radius:7px;
+ transition:.2s;min-height:135px
+}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#e50914;
+ background:linear-gradient(145deg,#351116,#151010)
+}
+.card h3{font-size:16px;margin-bottom:9px}
+.card p{font-size:12px;line-height:1.7;color:#aaa}
+.arrow{display:block;color:#ff4350;margin-top:12px;font-size:12px}
+
+.notice{
+ margin:35px 0;padding:22px;
+ background:#171111;border:1px solid #54232b;
+ border-radius:7px;color:#ccc;
+ font-size:12px;line-height:1.8
+}
+.notice strong{color:#ff6974}
+
+.empty{display:none;color:#aaa;padding:25px;text-align:center}
+
+footer{
+ padding:30px 5%;background:#050505;
+ border-top:1px solid #292929;
+ color:#999;font-size:12px;line-height:2
+}
+footer strong{font-size:24px;color:#e50914}
+footer a{color:#ff5260}
+
+@media(max-width:800px){
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:550px){
+ header{flex-wrap:wrap}
+ nav{order:3;width:100%;overflow-x:auto;padding:5px 0}
+ .hero{padding:55px 6%}
+ main{padding:25px 4%}
+ .cards{grid-template-columns:1fr}
+ .toolbar h2{font-size:19px}
+ .category-heading h2{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="index.html" class="logo">VYRO<span>.</span></a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="jobs.html">Jobs</a>
+  <a href="government.html">Government</a>
+  <a href="shopping.html">Shopping</a>
+  <a href="booking.html">Booking</a>
+  <a href="education.html">Education</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="tag">VYRO GLOBAL DIRECTORY</div>
+ <h1>FINANCE &<br><span>DAILY SERVICES.</span></h1>
+ <p>
+ Explore banking, online payments, healthcare services,
+ food delivery, freelancing and useful digital platforms
+ from different countries around the world.
+ </p>
+ <a href="index.html" class="back">← BACK TO VYRO HOME</a>
+</section>
+
+<main>
+
+<div class="toolbar">
+ <h2>🌐 Daily Services Directory</h2>
+ <input type="search" class="search" id="search"
+ placeholder="Search services..." aria-label="Search services">
+</div>
+
+<div id="directory">
+
+<!-- BANKING -->
+
+<section class="category">
+ <div class="category-heading">
+  <h2>🏦 Banking & Financial Services</h2>
+  <span>Worldwide finance</span>
+ </div>
+
+ <div class="cards">
+
+  <a class="card" href="https://www.sbi.co.in/" target="_blank" rel="noopener noreferrer">
+   <h3>State Bank of India</h3>
+   <p>Official SBI banking and customer services website.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.hdfcbank.com/" target="_blank" rel="noopener noreferrer">
+   <h3>HDFC Bank</h3>
+   <p>Banking, cards and financial services in India.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.icicibank.com/" target="_blank" rel="noopener noreferrer">
+   <h3>ICICI Bank</h3>
+   <p>Explore banking and financial products.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.bankofamerica.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Bank of America</h3>
+   <p>Banking and financial services in the USA.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.hsbc.com/" target="_blank" rel="noopener noreferrer">
+   <h3>HSBC</h3>
+   <p>International banking and financial services.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.barclays.co.uk/" target="_blank" rel="noopener noreferrer">
+   <h3>Barclays</h3>
+   <p>Banking and financial services in the UK.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+ </div>
+</section>
+
+<!-- PAYMENTS -->
+
+<section class="category">
+ <div class="category-heading">
+  <h2>💳 Digital Payments & Wallets</h2>
+  <span>Online payment services</span>
+ </div>
+
+ <div class="cards">
+
+  <a class="card" href="https://www.phonepe.com/" target="_blank" rel="noopener noreferrer">
+   <h3>PhonePe</h3>
+   <p>Explore digital payment and UPI services in India.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://pay.google.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Google Pay</h3>
+   <p>Google's digital payment services and information.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://paytm.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Paytm</h3>
+   <p>Explore payment and digital financial services.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.paypal.com/" target="_blank" rel="noopener noreferrer">
+   <h3>PayPal</h3>
+   <p>International online payment platform.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.wise.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Wise</h3>
+   <p>International money transfer and currency services.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://stripe.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Stripe</h3>
+   <p>Online payment infrastructure for businesses.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+ </div>
+</section>
+
+<!-- HEALTHCARE -->
+
+<section class="category">
+ <div class="category-heading">
+  <h2>🏥 Healthcare & Health Portals</h2>
+  <span>Health information</span>
+ </div>
+
+ <div class="cards">
+
+  <a class="card" href="https://www.nhp.gov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>National Health Portal</h3>
+   <p>Indian public health information and resources.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://esanjeevani.mohfw.gov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>eSanjeevani</h3>
+   <p>India's government telemedicine service portal.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.who.int/" target="_blank" rel="noopener noreferrer">
+   <h3>World Health Organization</h3>
+   <p>Global health information and public health resources.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.nhs.uk/" target="_blank" rel="noopener noreferrer">
+   <h3>NHS UK</h3>
+   <p>Health information and healthcare services in the UK.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.cdc.gov/" target="_blank" rel="noopener noreferrer">
+   <h3>CDC USA</h3>
+   <p>Public health information and guidance.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.healthdirect.gov.au/" target="_blank" rel="noopener noreferrer">
+   <h3>Healthdirect Australia</h3>
+   <p>Australian health information and services.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+ </div>
+</section>
+
+<!-- FOOD -->
+
+<section class="category">
+ <div class="category-heading">
+  <h2>🍔 Food Delivery & Restaurants</h2>
+  <span>Food platforms</span>
+ </div>
+
+ <div class="cards">
+
+  <a class="card" href="https://www.zomato.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Zomato</h3>
+   <p>Explore restaurants and food delivery in India.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.swiggy.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Swiggy</h3>
+   <p>Food delivery and restaurant discovery in India.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.ubereats.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Uber Eats</h3>
+   <p>Explore food delivery in supported locations.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.doordash.com/" target="_blank" rel="noopener noreferrer">
+   <h3>DoorDash</h3>
+   <p>Food delivery and local restaurant services.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.deliveroo.co.uk/" target="_blank" rel="noopener noreferrer">
+   <h3>Deliveroo</h3>
+   <p>Food delivery in supported countries and regions.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.just-eat.co.uk/" target="_blank" rel="noopener noreferrer">
+   <h3>Just Eat</h3>
+   <p>Explore restaurants and takeaway services.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+ </div>
+</section>
+
+<!-- FREELANCING -->
+
+<section class="category">
+ <div class="category-heading">
+  <h2>💼 Freelancing & Professional Services</h2>
+  <span>Work platforms</span>
+ </div>
+
+ <div class="cards">
+
+  <a class="card" href="https://www.fiverr.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Fiverr</h3>
+   <p>Explore freelance services and digital skills.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.upwork.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Upwork</h3>
+   <p>Freelance projects and professional opportunities.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.freelancer.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Freelancer</h3>
+   <p>Explore online freelance projects and services.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+   <h3>LinkedIn</h3>
+   <p>Professional networking and career resources.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">
+   <h3>Behance</h3>
+   <p>Creative portfolios and design inspiration.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+   <h3>GitHub</h3>
+   <p>Code hosting, collaboration and software projects.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+ </div>
+</section>
+
+<!-- EVERYDAY SERVICES -->
+
+<section class="category">
+ <div class="category-heading">
+  <h2>📱 Everyday Digital Services</h2>
+  <span>Useful online tools</span>
+ </div>
+
+ <div class="cards">
+
+  <a class="card" href="https://www.google.com/maps/" target="_blank" rel="noopener noreferrer">
+   <h3>Google Maps</h3>
+   <p>Maps, navigation and place discovery.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Google Translate</h3>
+   <p>Translate text and explore different languages.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Canva</h3>
+   <p>Online graphic design and creative tools.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.dropbox.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Dropbox</h3>
+   <p>Cloud storage and file sharing services.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Google Drive</h3>
+   <p>Cloud file storage and collaboration tools.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.microsoft.com/microsoft-365" target="_blank" rel="noopener noreferrer">
+   <h3>Microsoft 365</h3>
+   <p>Productivity and document tools.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+ </div>
+</section>
+
+</div>
+
+<div class="empty" id="empty">
+ No matching services found.
+</div>
+
+<div class="notice">
+ <strong>Safety & Transparency:</strong><br>
+ VYRO is an independent website directory, not a bank, payment
+ provider, healthcare provider or employer. Always verify the
+ official website before sharing personal or financial information.
+ Never share your OTP, PIN or password with anyone.
+ Freelancing platforms have their own minimum-age and eligibility
+ requirements. Follow their official terms and involve a parent
+ or guardian where required.
+</div>
+
+</main>
+
+<footer>
+ <strong>VYRO.</strong>
+ <p>Your world of websites.</p>
+ <p>Independent global website directory.</p>
+ <p>© 2026 VYRO. All rights reserved.</p>
+ <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+ <br>
+ <a href="index.html">← Back to Home</a>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const sections = document.querySelectorAll(".category");
+const empty = document.getElementById("empty");
+
+search.addEventListener("input", () => {
+
+ const term = search.value.toLowerCase().trim();
+ let total = 0;
+
+ sections.forEach(section => {
+
+  let count = 0;
+
+  section.querySelectorAll(".card").forEach(card => {
+
+   const match = card.innerText.toLowerCase().includes(term);
+
+   card.style.display = match ? "" : "none";
+
+   if(match) count++;
+
+  });
+
+  section.style.display = count ? "" : "none";
+  total += count;
+
+ });
+
+ empty.style.display = total ? "none" : "block";
+
+});
+</script>
+
+</body>
+</html>
