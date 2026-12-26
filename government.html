@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Worldwide Government Portals | VYRO</title>
+<meta name="description" content="Explore official government websites and public service portals across India, USA, UK, Canada, Australia, Germany, UAE and Japan.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#090909">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#090909;color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+ overflow-x:hidden
+}
+a{text-decoration:none;color:inherit}
+header{
+ min-height:70px;padding:13px 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;background:#090909;
+ position:sticky;top:0;z-index:100;
+ border-bottom:1px solid #292929
+}
+.logo{font-size:29px;font-weight:1000;letter-spacing:3px;color:#e50914}
+.logo span{color:white}
+nav{display:flex;gap:20px}
+nav a{font-size:13px;color:#ddd}
+nav a:hover{color:#e50914}
+.hero{
+ padding:75px 7%;
+ background:linear-gradient(110deg,#400b14,#150b0d,#090909);
+ border-bottom:1px solid #392027
+}
+.tag{font-size:12px;letter-spacing:4px;color:#ff5260;font-weight:bold}
+.hero h1{font-size:clamp(35px,6vw,65px);margin:18px 0}
+.hero h1 span{color:#e50914}
+.hero p{max-width:650px;color:#ccc;line-height:1.8;font-size:14px}
+.back{
+ display:inline-block;margin-top:25px;
+ padding:12px 20px;background:#e50914;
+ border-radius:5px;font-size:13px;font-weight:bold
+}
+main{padding:35px 5% 60px}
+.toolbar{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
+ margin-bottom:25px
+}
+.toolbar h2{font-size:23px}
+.search{
+ width:260px;max-width:100%;
+ background:#191919;border:1px solid #383838;
+ color:white;padding:13px;border-radius:5px;outline:none
+}
+.search:focus{border-color:#e50914}
+.country-section{margin:35px 0}
+.country-heading{
+ display:flex;align-items:center;gap:12px;
+ margin-bottom:16px;padding-bottom:12px;
+ border-bottom:1px solid #292929
+}
+.flag{font-size:29px}
+.country-heading h2{font-size:21px}
+.country-heading span{font-size:11px;color:#999;margin-left:auto}
+.cards{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:13px
+}
+.card{
+ display:block;padding:20px;
+ background:linear-gradient(145deg,#202020,#111);
+ border:1px solid #303030;border-radius:7px;
+ transition:.2s;min-height:130px
+}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#e50914;
+ background:linear-gradient(145deg,#351116,#151010)
+}
+.card h3{font-size:16px;margin-bottom:9px}
+.card p{font-size:12px;line-height:1.7;color:#aaa}
+.arrow{display:block;color:#ff4350;margin-top:12px;font-size:12px}
+.notice{
+ margin:35px 0;padding:22px;
+ background:#171111;border:1px solid #54232b;
+ border-radius:7px;color:#ccc;
+ font-size:12px;line-height:1.8
+}
+.notice strong{color:#ff6974}
+.empty{display:none;color:#aaa;padding:25px;text-align:center}
+footer{
+ padding:30px 5%;background:#050505;
+ border-top:1px solid #292929;
+ color:#999;font-size:12px;line-height:2
+}
+footer strong{font-size:24px;color:#e50914}
+footer a{color:#ff5260}
+@media(max-width:800px){
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:550px){
+ header{flex-wrap:wrap}
+ nav{order:3;width:100%;overflow-x:auto;padding:5px 0}
+ nav a{white-space:nowrap}
+ .hero{padding:55px 6%}
+ main{padding:25px 4%}
+ .cards{grid-template-columns:1fr}
+ .toolbar h2{font-size:19px}
+ .country-heading h2{font-size:17px}
+ .country-heading span{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="index.html" class="logo">VYRO<span>.</span></a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="jobs.html">Jobs</a>
+  <a href="shopping.html">Shopping</a>
+  <a href="booking.html">Booking</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="tag">VYRO GLOBAL DIRECTORY</div>
+ <h1>WORLD <span>GOVERNMENT</span><br>PORTALS.</h1>
+ <p>
+ Explore official government websites, public services,
+ citizen information and national portals from countries
+ around the world.
+ </p>
+ <a href="index.html" class="back">← BACK TO VYRO HOME</a>
+</section>
+
+<main>
+
+<div class="toolbar">
+ <h2>🌍 Government Directory</h2>
+ <input type="search" class="search" id="search"
+ placeholder="Search country or service..." aria-label="Search government portals">
+</div>
+
+<div id="directory">
+
+<!-- INDIA -->
+<section class="country-section">
+ <div class="country-heading">
+  <span class="flag">🇮🇳</span>
+  <h2>India</h2>
+  <span>Official portals</span>
+ </div>
+ <div class="cards">
+  <a class="card" href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>National Portal of India</h3>
+   <p>Central government information and public services.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.mygov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>MyGov India</h3>
+   <p>Citizen participation and government initiatives.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://uidai.gov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>UIDAI Aadhaar</h3>
+   <p>Official Aadhaar information and services.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.digilocker.gov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>DigiLocker</h3>
+   <p>Digital documents and certificates platform.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.passportindia.gov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>Passport Seva</h3>
+   <p>Passport information and application services.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.incometax.gov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>Income Tax India</h3>
+   <p>Official income tax information and services.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+ </div>
+</section>
+
+<!-- USA -->
+<section class="country-section">
+ <div class="country-heading">
+  <span class="flag">🇺🇸</span>
+  <h2>United States</h2>
+  <span>Official portals</span>
+ </div>
+ <div class="cards">
+  <a class="card" href="https://www.usa.gov/" target="_blank" rel="noopener noreferrer">
+   <h3>USA.gov</h3>
+   <p>Official US government information and services.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.irs.gov/" target="_blank" rel="noopener noreferrer">
+   <h3>Internal Revenue Service</h3>
+   <p>Federal tax information and resources.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.ssa.gov/" target="_blank" rel="noopener noreferrer">
+   <h3>Social Security Administration</h3>
+   <p>Social Security programs and information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+ </div>
+</section>
+
+<!-- UK -->
+<section class="country-section">
+ <div class="country-heading">
+  <span class="flag">🇬🇧</span>
+  <h2>United Kingdom</h2>
+  <span>Official portals</span>
+ </div>
+ <div class="cards">
+  <a class="card" href="https://www.gov.uk/" target="_blank" rel="noopener noreferrer">
+   <h3>GOV.UK</h3>
+   <p>Official UK government services and guidance.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.gov.uk/browse/working" target="_blank" rel="noopener noreferrer">
+   <h3>Working and Jobs</h3>
+   <p>Employment information and work-related services.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.gov.uk/browse/benefits" target="_blank" rel="noopener noreferrer">
+   <h3>Benefits</h3>
+   <p>Official benefits and support information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+ </div>
+</section>
+
+<!-- CANADA -->
+<section class="country-section">
+ <div class="country-heading">
+  <span class="flag">🇨🇦</span>
+  <h2>Canada</h2>
+  <span>Official portals</span>
+ </div>
+ <div class="cards">
+  <a class="card" href="https://www.canada.ca/" target="_blank" rel="noopener noreferrer">
+   <h3>Government of Canada</h3>
+   <p>Federal services and public information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.canada.ca/en/services/immigration-citizenship.html" target="_blank" rel="noopener noreferrer">
+   <h3>Immigration & Citizenship</h3>
+   <p>Official immigration and citizenship information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.jobbank.gc.ca/" target="_blank" rel="noopener noreferrer">
+   <h3>Canada Job Bank</h3>
+   <p>Canadian employment and career information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+ </div>
+</section>
+
+<!-- AUSTRALIA -->
+<section class="country-section">
+ <div class="country-heading">
+  <span class="flag">🇦🇺</span>
+  <h2>Australia</h2>
+  <span>Official portals</span>
+ </div>
+ <div class="cards">
+  <a class="card" href="https://www.australia.gov.au/" target="_blank" rel="noopener noreferrer">
+   <h3>Australian Government</h3>
+   <p>National government information and services.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://my.gov.au/" target="_blank" rel="noopener noreferrer">
+   <h3>myGov</h3>
+   <p>Access connected Australian government services.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.servicesaustralia.gov.au/" target="_blank" rel="noopener noreferrer">
+   <h3>Services Australia</h3>
+   <p>Government payments and service information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+ </div>
+</section>
+
+<!-- GERMANY -->
+<section class="country-section">
+ <div class="country-heading">
+  <span class="flag">🇩🇪</span>
+  <h2>Germany</h2>
+  <span>Official portals</span>
+ </div>
+ <div class="cards">
+  <a class="card" href="https://www.bundesregierung.de/" target="_blank" rel="noopener noreferrer">
+   <h3>Federal Government</h3>
+   <p>German federal government information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://verwaltung.bund.de/" target="_blank" rel="noopener noreferrer">
+   <h3>Federal Administration</h3>
+   <p>Administrative information and public services.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.arbeitsagentur.de/" target="_blank" rel="noopener noreferrer">
+   <h3>Federal Employment Agency</h3>
+   <p>Employment services and career information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+ </div>
+</section>
+
+<!-- UAE -->
+<section class="country-section">
+ <div class="country-heading">
+  <span class="flag">🇦🇪</span>
+  <h2>United Arab Emirates</h2>
+  <span>Official portals</span>
+ </div>
+ <div class="cards">
+  <a class="card" href="https://u.ae/" target="_blank" rel="noopener noreferrer">
+   <h3>UAE Government Portal</h3>
+   <p>Official UAE government information and services.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://icp.gov.ae/" target="_blank" rel="noopener noreferrer">
+   <h3>ICP UAE</h3>
+   <p>Identity, citizenship and residency information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://mohre.gov.ae/" target="_blank" rel="noopener noreferrer">
+   <h3>MOHRE</h3>
+   <p>UAE labour and employment services.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+ </div>
+</section>
+
+<!-- JAPAN -->
+<section class="country-section">
+ <div class="country-heading">
+  <span class="flag">🇯🇵</span>
+  <h2>Japan</h2>
+  <span>Official portals</span>
+ </div>
+ <div class="cards">
+  <a class="card" href="https://www.japan.go.jp/" target="_blank" rel="noopener noreferrer">
+   <h3>Government of Japan</h3>
+   <p>Official national government information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.mofa.go.jp/" target="_blank" rel="noopener noreferrer">
+   <h3>Ministry of Foreign Affairs</h3>
+   <p>Foreign policy and consular information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+  <a class="card" href="https://www.moj.go.jp/isa/" target="_blank" rel="noopener noreferrer">
+   <h3>Immigration Services Agency</h3>
+   <p>Official immigration and residence information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+ </div>
+</section>
+
+</div>
+
+<div class="empty" id="empty">
+ No matching government portals found.
+</div>
+
+<div class="notice">
+ <strong>Important information:</strong><br>
+ VYRO is an independent website directory, not a government organization.
+ Always check the official domain and country requirements before
+ submitting documents, personal information or payments.
+ Some services may have age, residency or eligibility requirements.
+ </div>
+
+</main>
+
+<footer>
+ <strong>VYRO.</strong>
+ <p>Your world of websites.</p>
+ <p>Independent global website directory.</p>
+ <p>© 2026 VYRO. All rights reserved.</p>
+ <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+ <br>
+ <a href="index.html">← Back to Home</a>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const sections = document.querySelectorAll(".country-section");
+const empty = document.getElementById("empty");
+
+search.addEventListener("input", () => {
+
+ const term = search.value.toLowerCase().trim();
+ let total = 0;
+
+ sections.forEach(section => {
+
+  let count = 0;
+
+  section.querySelectorAll(".card").forEach(card => {
+
+   const match = card.innerText.toLowerCase().includes(term);
+
+   card.style.display = match ? "" : "none";
+
+   if(match) count++;
+
+  });
+
+  const headingMatch = section.querySelector(".country-heading")
+   .innerText.toLowerCase().includes(term);
+
+  if(headingMatch && term){
+   section.querySelectorAll(".card").forEach(card => {
+    card.style.display = "";
+   });
+   count = section.querySelectorAll(".card").length;
+  }
+
+  section.style.display = count ? "" : "none";
+
+  total += count;
+
+ });
+
+ empty.style.display = total ? "none" : "block";
+
+});
+</script>
+
+</body>
+</html>
