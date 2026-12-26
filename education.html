@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Worldwide Education Hub | VYRO</title>
+<meta name="description" content="Explore worldwide universities, scholarships, free online courses, competitive exams and study abroad resources with VYRO.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#090909">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#090909;color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+ overflow-x:hidden
+}
+a{text-decoration:none;color:inherit}
+
+header{
+ min-height:70px;padding:13px 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;background:#090909;
+ position:sticky;top:0;z-index:100;
+ border-bottom:1px solid #292929
+}
+.logo{font-size:29px;font-weight:1000;letter-spacing:3px;color:#e50914}
+.logo span{color:white}
+nav{display:flex;gap:20px}
+nav a{font-size:13px;color:#ddd}
+nav a:hover{color:#e50914}
+
+.hero{
+ padding:75px 7%;
+ background:linear-gradient(110deg,#400b14,#150b0d,#090909);
+ border-bottom:1px solid #392027
+}
+.tag{font-size:12px;letter-spacing:4px;color:#ff5260;font-weight:bold}
+.hero h1{font-size:clamp(35px,6vw,65px);margin:18px 0}
+.hero h1 span{color:#e50914}
+.hero p{max-width:650px;color:#ccc;line-height:1.8;font-size:14px}
+.back{
+ display:inline-block;margin-top:25px;
+ padding:12px 20px;background:#e50914;
+ border-radius:5px;font-size:13px;font-weight:bold
+}
+
+main{padding:35px 5% 60px}
+.toolbar{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
+ margin-bottom:25px
+}
+.toolbar h2{font-size:23px}
+.search{
+ width:260px;max-width:100%;
+ background:#191919;border:1px solid #383838;
+ color:white;padding:13px;border-radius:5px;outline:none
+}
+.search:focus{border-color:#e50914}
+
+.category{margin:35px 0}
+.category-heading{
+ display:flex;align-items:center;gap:12px;
+ margin-bottom:16px;padding-bottom:12px;
+ border-bottom:1px solid #292929
+}
+.category-heading h2{font-size:21px}
+.category-heading span{font-size:11px;color:#999;margin-left:auto}
+
+.cards{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:13px
+}
+.card{
+ display:block;padding:20px;
+ background:linear-gradient(145deg,#202020,#111);
+ border:1px solid #303030;border-radius:7px;
+ transition:.2s;min-height:135px
+}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#e50914;
+ background:linear-gradient(145deg,#351116,#151010)
+}
+.card h3{font-size:16px;margin-bottom:9px}
+.card p{font-size:12px;line-height:1.7;color:#aaa}
+.arrow{display:block;color:#ff4350;margin-top:12px;font-size:12px}
+
+.notice{
+ margin:35px 0;padding:22px;
+ background:#171111;border:1px solid #54232b;
+ border-radius:7px;color:#ccc;
+ font-size:12px;line-height:1.8
+}
+.notice strong{color:#ff6974}
+
+.empty{display:none;color:#aaa;padding:25px;text-align:center}
+
+footer{
+ padding:30px 5%;background:#050505;
+ border-top:1px solid #292929;
+ color:#999;font-size:12px;line-height:2
+}
+footer strong{font-size:24px;color:#e50914}
+footer a{color:#ff5260}
+
+@media(max-width:800px){
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:550px){
+ header{flex-wrap:wrap}
+ nav{order:3;width:100%;overflow-x:auto;padding:5px 0}
+ nav a{white-space:nowrap}
+ .hero{padding:55px 6%}
+ main{padding:25px 4%}
+ .cards{grid-template-columns:1fr}
+ .toolbar h2{font-size:19px}
+ .category-heading h2{font-size:17px}
+ .category-heading span{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="index.html" class="logo">VYRO<span>.</span></a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="jobs.html">Jobs</a>
+  <a href="government.html">Government</a>
+  <a href="shopping.html">Shopping</a>
+  <a href="booking.html">Booking</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="tag">VYRO GLOBAL DIRECTORY</div>
+ <h1>WORLD <span>EDUCATION</span><br>HUB.</h1>
+ <p>
+ Discover universities, scholarships, online learning platforms,
+ competitive exams and educational resources from around the world.
+ One place to explore your learning opportunities.
+ </p>
+ <a href="index.html" class="back">← BACK TO VYRO HOME</a>
+</section>
+
+<main>
+
+<div class="toolbar">
+ <h2>🎓 Education Directory</h2>
+ <input type="search" class="search" id="search"
+ placeholder="Search education websites..." aria-label="Search education websites">
+</div>
+
+<div id="directory">
+
+<!-- UNIVERSITIES -->
+
+<section class="category">
+ <div class="category-heading">
+  <h2>🏫 Universities & Colleges</h2>
+  <span>Higher education</span>
+ </div>
+
+ <div class="cards">
+
+  <a class="card" href="https://www.harvard.edu/" target="_blank" rel="noopener noreferrer">
+   <h3>Harvard University</h3>
+   <p>Official university website and academic information.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.mit.edu/" target="_blank" rel="noopener noreferrer">
+   <h3>MIT</h3>
+   <p>Science, technology, research and education.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.ox.ac.uk/" target="_blank" rel="noopener noreferrer">
+   <h3>University of Oxford</h3>
+   <p>Courses, admissions and research information.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.cam.ac.uk/" target="_blank" rel="noopener noreferrer">
+   <h3>University of Cambridge</h3>
+   <p>Academic programmes and university resources.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.stanford.edu/" target="_blank" rel="noopener noreferrer">
+   <h3>Stanford University</h3>
+   <p>Education, research and admissions information.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.du.ac.in/" target="_blank" rel="noopener noreferrer">
+   <h3>University of Delhi</h3>
+   <p>Indian university admissions and academic resources.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+ </div>
+</section>
+
+<!-- SCHOLARSHIPS -->
+
+<section class="category">
+ <div class="category-heading">
+  <h2>🏅 Scholarships & Financial Aid</h2>
+  <span>Study support</span>
+ </div>
+
+ <div class="cards">
+
+  <a class="card" href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>National Scholarship Portal</h3>
+   <p>Indian government scholarship information and applications.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.chevening.org/" target="_blank" rel="noopener noreferrer">
+   <h3>Chevening Scholarships</h3>
+   <p>UK government international scholarship programme.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.daad.de/" target="_blank" rel="noopener noreferrer">
+   <h3>DAAD Scholarships</h3>
+   <p>German academic exchange and scholarship information.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.fulbrightprogram.org/" target="_blank" rel="noopener noreferrer">
+   <h3>Fulbright Program</h3>
+   <p>International educational exchange opportunities.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.educanada.ca/" target="_blank" rel="noopener noreferrer">
+   <h3>EduCanada</h3>
+   <p>Study in Canada and scholarship information.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.inlaksfoundation.org/" target="_blank" rel="noopener noreferrer">
+   <h3>Inlaks Scholarships</h3>
+   <p>Scholarship opportunities for eligible Indian students.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+ </div>
+</section>
+
+<!-- ONLINE COURSES -->
+
+<section class="category">
+ <div class="category-heading">
+  <h2>💻 Online Courses & Learning</h2>
+  <span>Learn new skills</span>
+ </div>
+
+ <div class="cards">
+
+  <a class="card" href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">
+   <h3>Coursera</h3>
+   <p>Online courses from universities and institutions.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.edx.org/" target="_blank" rel="noopener noreferrer">
+   <h3>edX</h3>
+   <p>Explore online courses and professional learning.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.khanacademy.org/" target="_blank" rel="noopener noreferrer">
+   <h3>Khan Academy</h3>
+   <p>Free educational lessons and practice resources.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.udemy.com/" target="_blank" rel="noopener noreferrer">
+   <h3>Udemy</h3>
+   <p>Explore courses in technology, business and creativity.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://swayam.gov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>SWAYAM</h3>
+   <p>Indian online learning platform and courses.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.futurelearn.com/" target="_blank" rel="noopener noreferrer">
+   <h3>FutureLearn</h3>
+   <p>Online courses and learning programmes.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+ </div>
+</section>
+
+<!-- EXAMS -->
+
+<section class="category">
+ <div class="category-heading">
+  <h2>📝 Competitive Exams & Tests</h2>
+  <span>Exam preparation</span>
+ </div>
+
+ <div class="cards">
+
+  <a class="card" href="https://upsc.gov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>UPSC</h3>
+   <p>Official civil services examination information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer">
+   <h3>JEE Main</h3>
+   <p>Official engineering entrance examination portal.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://neet.nta.nic.in/" target="_blank" rel="noopener noreferrer">
+   <h3>NEET</h3>
+   <p>Official medical entrance examination portal.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.nielit.gov.in/" target="_blank" rel="noopener noreferrer">
+   <h3>NIELIT</h3>
+   <p>Digital education and computer certification information.</p>
+   <span class="arrow">VISIT OFFICIAL WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.collegeboard.org/" target="_blank" rel="noopener noreferrer">
+   <h3>College Board</h3>
+   <p>International education and assessment resources.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.ets.org/" target="_blank" rel="noopener noreferrer">
+   <h3>ETS</h3>
+   <p>Information about TOEFL, GRE and other assessments.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+ </div>
+</section>
+
+<!-- STUDY ABROAD -->
+
+<section class="category">
+ <div class="category-heading">
+  <h2>🌍 Study Abroad</h2>
+  <span>International education</span>
+ </div>
+
+ <div class="cards">
+
+  <a class="card" href="https://educationusa.state.gov/" target="_blank" rel="noopener noreferrer">
+   <h3>EducationUSA</h3>
+   <p>Official information about studying in the USA.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://study-uk.britishcouncil.org/" target="_blank" rel="noopener noreferrer">
+   <h3>Study UK</h3>
+   <p>Explore UK universities and study opportunities.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.studyinaustralia.gov.au/" target="_blank" rel="noopener noreferrer">
+   <h3>Study Australia</h3>
+   <p>Information about Australian education options.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.studyinjapan.go.jp/" target="_blank" rel="noopener noreferrer">
+   <h3>Study in Japan</h3>
+   <p>Japanese education and international student resources.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.studyinnl.org/" target="_blank" rel="noopener noreferrer">
+   <h3>Study in NL</h3>
+   <p>Explore higher education in the Netherlands.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+  <a class="card" href="https://www.daad.de/en/" target="_blank" rel="noopener noreferrer">
+   <h3>Study in Germany</h3>
+   <p>German universities and international study guidance.</p>
+   <span class="arrow">VISIT WEBSITE ↗</span>
+  </a>
+
+ </div>
+</section>
+
+</div>
+
+<div class="empty" id="empty">
+ No matching education websites found.
+</div>
+
+<div class="notice">
+ <strong>Important information:</strong><br>
+ VYRO is an independent educational website directory.
+ Course fees, admission requirements, scholarships and eligibility
+ can change. Always check the official institution website before
+ applying or making payments. Some programmes have age and
+ qualification requirements.
+</div>
+
+</main>
+
+<footer>
+ <strong>VYRO.</strong>
+ <p>Your world of websites.</p>
+ <p>Independent global website directory.</p>
+ <p>© 2026 VYRO. All rights reserved.</p>
+ <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+ <br>
+ <a href="index.html">← Back to Home</a>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const sections = document.querySelectorAll(".category");
+const empty = document.getElementById("empty");
+
+search.addEventListener("input", () => {
+
+ const term = search.value.toLowerCase().trim();
+ let total = 0;
+
+ sections.forEach(section => {
+
+  let count = 0;
+
+  section.querySelectorAll(".card").forEach(card => {
+
+   const match = card.innerText.toLowerCase().includes(term);
+
+   card.style.display = match ? "" : "none";
+
+   if(match) count++;
+
+  });
+
+  section.style.display = count ? "" : "none";
+  total += count;
+
+ });
+
+ empty.style.display = total ? "none" : "block";
+
+});
+</script>
+
+</body>
+</html>
