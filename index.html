@@ -862,44 +862,30 @@ footer a{color:#ccc}
 
 <script>
 const search = document.getElementById("search");
+const empty = document.getElementById("empty");
 
 search.addEventListener("input", () => {
+  const term = search.value.toLowerCase().trim();
+  let total = 0;
 
- const term = search.value.toLowerCase().trim();
+  document.querySelectorAll(".section").forEach(section => {
+    let visible = 0;
 
- document.querySelectorAll(".section").forEach(section => {
+    section.querySelectorAll(".card, .country").forEach(item => {
+      const match = item.innerText.toLowerCase().includes(term);
+      item.style.display = match ? "" : "none";
 
-  let visible = 0;
+      if(match) visible++;
+    });
 
-  section.querySelectorAll(".card").forEach(card => {
-
-   const match = card.innerText.toLowerCase().includes(term);
-
-   card.style.display = match ? "" : "none";
-
-   if(match) visible++;
-
+    section.style.display = (!term || visible > 0) ? "" : "none";
+    total += visible;
   });
 
-  const countries = section.querySelectorAll(".country");
-
-  countries.forEach(country => {
-
-   const match = country.innerText.toLowerCase().includes(term);
-
-   country.style.display = match ? "" : "none";
-
-   if(match) visible++;
-
-  });
-
-  section.style.display = (!term || visible > 0) ? "" : "none";
-
- });
-
+  empty.style.display = (term && total === 0) ? "block" : "none";
 });
-
 </script>
+
 
 </body>
 </html>
