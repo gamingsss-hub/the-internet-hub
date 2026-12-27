@@ -2068,9 +2068,10 @@
   );
 
 })();
+
 /* =========================================================
    VYRO GLOBAL DATABASE
-   PART 6 — INDIA COUNTRY WEBSITES
+   PART 6 — INDIA OFFICIAL SERVICES
 ========================================================= */
 
 (function () {
@@ -2079,118 +2080,114 @@
   const DB = window.VYRO_GLOBAL_DATA;
 
   if (!DB) {
-    console.error("VYRO: Global database not found.");
+    console.error("VYRO: Global database not loaded.");
     return;
   }
 
-  /* ---------- ENSURE INDIA PROFILE EXISTS ---------- */
+  /* ---------- INDIA COUNTRY PROFILE ---------- */
 
   if (!DB.getCountryProfile("IN")) {
     DB.registerCountry({
-      code: "IN",
       name: "India",
+      code: "IN",
       flag: "🇮🇳",
-      region: "Asia",
-      description: "Official and country-specific online services for India."
+      region: "South Asia",
+      description:
+        "Official Indian government services, financial portals and public online facilities."
     });
   }
 
-  /* ---------- INDIA WEBSITE RECORDS ---------- */
+  /* ---------- INDIA OFFICIAL WEBSITES ---------- */
 
   const indiaWebsites = [
 
     {
       id: "india-income-tax",
       name: "Income Tax e-Filing Portal",
-      url: "https://www.incometax.gov.in/iec/foportal/",
-
+      url: "https://www.incometax.gov.in/",
       category: "government",
-      subcategory: "Tax & Revenue",
-
+      subcategory: "Tax Services",
       description:
-        "Official Income Tax Department portal for income-tax e-filing, tax forms, refund-related services, e-verification and taxpayer information.",
-
+        "Official Indian Income Tax Department portal for income tax returns, tax payments and taxpayer services.",
       services: [
-        "Income tax return e-filing",
-        "Tax forms and online services",
-        "Refund-related services",
-        "Return e-verification",
-        "Taxpayer information"
+        "Income Tax Return Filing",
+        "PAN Related Services",
+        "Tax Payments",
+        "Refund Status",
+        "Form 26AS",
+        "AIS Information"
       ],
-
       official: true,
-
+      countryAvailability: ["IN"],
       verification: {
-        status: "verified",
-        lastChecked: "2026-12-27",
-        notes: "Official Income Tax Department portal."
+        status: "not_checked",
+        lastChecked: null
       }
     },
 
     {
       id: "india-gst",
-      name: "GST Portal",
+      name: "GST Official Portal",
       url: "https://www.gst.gov.in/",
-
-      category: "finance",
-      subcategory: "Tax & Business Finance",
-
+      category: "government",
+      subcategory: "Business and Tax Services",
       description:
-        "India's Goods and Services Tax online portal. Provides access to GST-related taxpayer services, registration information, returns and other GST facilities.",
-
+        "Government GST portal for taxpayer registration, GST returns, payments and related services.",
       services: [
-        "GST registration services",
-        "GST return filing",
-        "Taxpayer services",
-        "GST information",
-        "Online GST facilities"
+        "GST Registration",
+        "GST Return Filing",
+        "GST Payment",
+        "GSTIN Search",
+        "Application Tracking",
+        "Taxpayer Services"
       ],
-
       official: true,
-
+      countryAvailability: ["IN"],
       verification: {
-        status: "verified",
-        lastChecked: "2026-12-27",
-        notes: "Government of India GST portal referenced by official government material."
+        status: "not_checked",
+        lastChecked: null
       }
     },
 
     {
       id: "india-epfo",
-      name: "EPFO",
+      name: "EPFO Official Portal",
       url: "https://www.epfindia.gov.in/",
-
-      category: "government",
-      subcategory: "Employment & Social Security",
-
+      category: "finance",
+      subcategory: "Provident Fund Services",
       description:
-        "Official Employees' Provident Fund Organisation website. Provides information and online-service access related to provident fund and employee social-security services.",
-
+        "Employees' Provident Fund Organisation portal for provident fund information and member services.",
       services: [
-        "Provident fund information",
-        "Employee services",
-        "Employer services",
-        "EPFO online facilities",
-        "Social security information"
+        "EPF Information",
+        "Member Services",
+        "PF Claim Information",
+        "Pension Services",
+        "Employer Services",
+        "EPFO Updates"
       ],
-
       official: true,
-
+      countryAvailability: ["IN"],
       verification: {
-        status: "verified",
-        lastChecked: "2026-12-27",
-        notes: "Official EPFO website referenced by government material."
+        status: "not_checked",
+        lastChecked: null
       }
     }
 
   ];
 
-  /* ---------- ADD WEBSITES TO INDIA ---------- */
+  /* ---------- REGISTER WEBSITES ---------- */
 
   let added = 0;
   let skipped = 0;
 
   indiaWebsites.forEach(function (website) {
+
+    const existing = DB.getWebsite(website.id);
+
+    if (existing) {
+      skipped++;
+      return;
+    }
 
     const success = DB.addLocalWebsite("IN", website);
 
@@ -2206,21 +2203,13 @@
 
   const indiaPortal = DB.getCountryPortal("IN");
 
-  console.log("VYRO PART 6 — INDIA DATA LOADED");
-
+  console.log("VYRO INDIA DATABASE");
   console.log("New websites added:", added);
-  console.log("Websites skipped:", skipped);
+  console.log("Existing or skipped:", skipped);
 
   console.log(
     "Total India websites:",
     indiaPortal ? indiaPortal.totalWebsites : 0
   );
-
-  console.log(
-    "India country profile:",
-    DB.getCountryProfile("IN")
-  );
-
-  console.log("VYRO Part 6 loaded successfully.");
 
 })();
