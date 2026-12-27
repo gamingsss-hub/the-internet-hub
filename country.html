@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Explore All Countries Worldwide | VYRO</title>
+<meta name="description" content="Explore countries worldwide with VYRO. Discover country information, government portals, jobs, education, travel and useful websites.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#080808;
+  color:#fff;
+  font-family:Arial, sans-serif;
+}
+
+header{
+  background:#090909;
+  border-bottom:1px solid #292929;
+  padding:20px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:900;
+  color:#e50914;
+  letter-spacing:3px;
+}
+
+nav a{
+  color:#ddd;
+  text-decoration:none;
+  margin-left:22px;
+  font-size:14px;
+}
+
+nav a:hover{color:#e50914}
+
+.hero{
+  padding:75px 6% 45px;
+  background:
+  linear-gradient(90deg,#080808 15%,#080808dd 60%,#08080888),
+  radial-gradient(circle at 80% 30%,#4a080e,transparent 55%);
+}
+
+.tag{
+  color:#e50914;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+
+.hero h1{
+  font-size:clamp(36px,6vw,65px);
+  margin:18px 0;
+  font-weight:900;
+}
+
+.hero h1 span{color:#e50914}
+
+.hero p{
+  color:#aaa;
+  max-width:650px;
+  line-height:1.7;
+}
+
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:35px;
+  margin-top:35px;
+}
+
+.stat strong{
+  display:block;
+  font-size:25px;
+  color:#e50914;
+}
+
+.stat span{
+  font-size:12px;
+  color:#999;
+}
+
+.container{padding:35px 6% 70px}
+
+.searchbox{
+  display:flex;
+  gap:10px;
+  margin-bottom:25px;
+}
+
+.searchbox input{
+  flex:1;
+  min-width:0;
+  padding:16px;
+  background:#191919;
+  border:1px solid #383838;
+  border-radius:7px;
+  color:white;
+  outline:none;
+  font-size:15px;
+}
+
+.searchbox input:focus{border-color:#e50914}
+
+.searchbox button{
+  padding:0 20px;
+  border:0;
+  background:#e50914;
+  color:white;
+  border-radius:7px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.filters{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.filter{
+  background:#191919;
+  color:#ccc;
+  border:1px solid #333;
+  border-radius:25px;
+  padding:10px 16px;
+  cursor:pointer;
+  font-size:12px;
+}
+
+.filter.active,.filter:hover{
+  background:#e50914;
+  color:white;
+  border-color:#e50914;
+}
+
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+
+.toolbar h2{font-size:22px}
+
+.toolbar select{
+  background:#191919;
+  border:1px solid #383838;
+  color:white;
+  padding:10px;
+  border-radius:6px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:14px;
+}
+
+.country{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  background:linear-gradient(135deg,#191919,#101010);
+  border:1px solid #292929;
+  border-radius:9px;
+  padding:17px 13px;
+  color:white;
+  text-decoration:none;
+  transition:.25s;
+  min-width:0;
+}
+
+.country:hover{
+  border-color:#e50914;
+  background:#241013;
+  transform:translateY(-4px);
+  box-shadow:0 8px 22px #e509141c;
+}
+
+.flag{font-size:30px}
+
+.country-info{min-width:0}
+
+.country-info h3{
+  font-size:13px;
+  margin-bottom:5px;
+  overflow-wrap:anywhere;
+}
+
+.country-info span{
+  color:#888;
+  font-size:11px;
+}
+
+.empty{
+  display:none;
+  text-align:center;
+  padding:50px 10px;
+  color:#aaa;
+}
+
+footer{
+  border-top:1px solid #292929;
+  padding:30px 6%;
+  color:#888;
+  font-size:12px;
+  text-align:center;
+  line-height:2;
+}
+
+footer a{
+  color:#e50914;
+  text-decoration:none;
+}
+
+@media(max-width:650px){
+  header{padding:17px 5%;flex-wrap:wrap;gap:13px}
+  nav{width:100%;display:flex;flex-wrap:wrap;gap:13px}
+  nav a{margin:0;font-size:12px}
+  .hero{padding:55px 5% 35px}
+  .container{padding:30px 5% 55px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .country{padding:13px 9px;gap:9px}
+  .flag{font-size:25px}
+  .country-info h3{font-size:12px}
+  .searchbox button{padding:0 13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VYRO</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="government.html">Government</a>
+    <a href="education.html">Education</a>
+    <a href="booking.html">Travel</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tag">VYRO WORLD EXPLORER</div>
+  <h1>EXPLORE THE <span>WORLD.</span></h1>
+  <p>
+    Discover countries across the globe. Find useful country information,
+    government services, career opportunities, education and more.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="totalCount">195</strong>
+      <span>COUNTRIES & STATES</span>
+    </div>
+    <div class="stat">
+      <strong>6</strong>
+      <span>CONTINENTS</span>
+    </div>
+    <div class="stat">
+      <strong>GLOBAL</strong>
+      <span>DISCOVERY</span>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <div class="searchbox">
+    <input id="search" type="search"
+      placeholder="Search any country... e.g. India, Japan, Canada">
+    <button onclick="clearSearch()">CLEAR</button>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter active" data-region="All">All Countries</button>
+    <button class="filter" data-region="Asia">Asia</button>
+    <button class="filter" data-region="Europe">Europe</button>
+    <button class="filter" data-region="Africa">Africa</button>
+    <button class="filter" data-region="North America">North America</button>
+    <button class="filter" data-region="South America">South America</button>
+    <button class="filter" data-region="Oceania">Oceania</button>
+  </div>
+
+  <div class="toolbar">
+    <h2>🌍 All Countries</h2>
+    <select id="sort">
+      <option value="az">Name: A to Z</option>
+      <option value="za">Name: Z to A</option>
+    </select>
+    <span id="resultCount" style="color:#999;font-size:12px">
+      195 countries
+    </span>
+  </div>
+
+  <div class="grid" id="countryGrid"></div>
+
+  <div class="empty" id="empty">
+    <h2>No country found</h2>
+    <p>Try another country name.</p>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 VYRO — Your World of Websites</p>
+  <p>Explore opportunities and useful resources worldwide.</p>
+  <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+</footer>
+
+<script>
+const countries = [
+["Afghanistan","🇦🇫","Asia"],
+["Albania","🇦🇱","Europe"],
+["Algeria","🇩🇿","Africa"],
+["Andorra","🇦🇩","Europe"],
+["Angola","🇦🇴","Africa"],
+["Antigua and Barbuda","🇦🇬","North America"],
+["Argentina","🇦🇷","South America"],
+["Armenia","🇦🇲","Asia"],
+["Australia","🇦🇺","Oceania"],
+["Austria","🇦🇹","Europe"],
+["Azerbaijan","🇦🇿","Asia"],
+["Bahamas","🇧🇸","North America"],
+["Bahrain","🇧🇭","Asia"],
+["Bangladesh","🇧🇩","Asia"],
+["Barbados","🇧🇧","North America"],
+["Belarus","🇧🇾","Europe"],
+["Belgium","🇧🇪","Europe"],
+["Belize","🇧🇿","North America"],
+["Benin","🇧🇯","Africa"],
+["Bhutan","🇧🇹","Asia"],
+["Bolivia","🇧🇴","South America"],
+["Bosnia and Herzegovina","🇧🇦","Europe"],
+["Botswana","🇧🇼","Africa"],
+["Brazil","🇧🇷","South America"],
+["Brunei","🇧🇳","Asia"],
+["Bulgaria","🇧🇬","Europe"],
+["Burkina Faso","🇧🇫","Africa"],
+["Burundi","🇧🇮","Africa"],
+["Cabo Verde","🇨🇻","Africa"],
+["Cambodia","🇰🇭","Asia"],
+["Cameroon","🇨🇲","Africa"],
+["Canada","🇨🇦","North America"],
+["Central African Republic","🇨🇫","Africa"],
+["Chad","🇹🇩","Africa"],
+["Chile","🇨🇱","South America"],
+["China","🇨🇳","Asia"],
+["Colombia","🇨🇴","South America"],
+["Comoros","🇰🇲","Africa"],
+["Congo","🇨🇬","Africa"],
+["Costa Rica","🇨🇷","North America"],
+["Côte d'Ivoire","🇨🇮","Africa"],
+["Croatia","🇭🇷","Europe"],
+["Cuba","🇨🇺","North America"],
+["Cyprus","🇨🇾","Europe"],
+["Czechia","🇨🇿","Europe"],
+["Democratic Republic of the Congo","🇨🇩","Africa"],
+["Denmark","🇩🇰","Europe"],
+["Djibouti","🇩🇯","Africa"],
+["Dominica","🇩🇲","North America"],
+["Dominican Republic","🇩🇴","North America"],
+["Ecuador","🇪🇨","South America"],
+["Egypt","🇪🇬","Africa"],
+["El Salvador","🇸🇻","North America"],
+["Equatorial Guinea","🇬🇶","Africa"],
+["Eritrea","🇪🇷","Africa"],
+["Estonia","🇪🇪","Europe"],
+["Eswatini","🇸🇿","Africa"],
+["Ethiopia","🇪🇹","Africa"],
+["Fiji","🇫🇯","Oceania"],
+["Finland","🇫🇮","Europe"],
+["France","🇫🇷","Europe"],
+["Gabon","🇬🇦","Africa"],
+["Gambia","🇬🇲","Africa"],
+["Georgia","🇬🇪","Asia"],
+["Germany","🇩🇪","Europe"],
+["Ghana","🇬🇭","Africa"],
+["Greece","🇬🇷","Europe"],
+["Grenada","🇬🇩","North America"],
+["Guatemala","🇬🇹","North America"],
+["Guinea","🇬🇳","Africa"],
+["Guinea-Bissau","🇬🇼","Africa"],
+["Guyana","🇬🇾","South America"],
+["Haiti","🇭🇹","North America"],
+["Honduras","🇭🇳","North America"],
+["Hungary","🇭🇺","Europe"],
+["Iceland","🇮🇸","Europe"],
+["India","🇮🇳","Asia"],
+["Indonesia","🇮🇩","Asia"],
+["Iran","🇮🇷","Asia"],
+["Iraq","🇮🇶","Asia"],
+["Ireland","🇮🇪","Europe"],
+["Israel","🇮🇱","Asia"],
+["Italy","🇮🇹","Europe"],
+["Jamaica","🇯🇲","North America"],
+["Japan","🇯🇵","Asia"],
+["Jordan","🇯🇴","Asia"],
+["Kazakhstan","🇰🇿","Asia"],
+["Kenya","🇰🇪","Africa"],
+["Kiribati","🇰🇮","Oceania"],
+["Kuwait","🇰🇼","Asia"],
+["Kyrgyzstan","🇰🇬","Asia"],
+["Laos","🇱🇦","Asia"],
+["Latvia","🇱🇻","Europe"],
+["Lebanon","🇱🇧","Asia"],
+["Lesotho","🇱🇸","Africa"],
+["Liberia","🇱🇷","Africa"],
+["Libya","🇱🇾","Africa"],
+["Liechtenstein","🇱🇮","Europe"],
+["Lithuania","🇱🇹","Europe"],
+["Luxembourg","🇱🇺","Europe"],
+["Madagascar","🇲🇬","Africa"],
+["Malawi","🇲🇼","Africa"],
+["Malaysia","🇲🇾","Asia"],
+["Maldives","🇲🇻","Asia"],
+["Mali","🇲🇱","Africa"],
+["Malta","🇲🇹","Europe"],
+["Marshall Islands","🇲🇭","Oceania"],
+["Mauritania","🇲🇷","Africa"],
+["Mauritius","🇲🇺","Africa"],
+["Mexico","🇲🇽","North America"],
+["Micronesia","🇫🇲","Oceania"],
+["Moldova","🇲🇩","Europe"],
+["Monaco","🇲🇨","Europe"],
+["Mongolia","🇲🇳","Asia"],
+["Montenegro","🇲🇪","Europe"],
+["Morocco","🇲🇦","Africa"],
+["Mozambique","🇲🇿","Africa"],
+["Myanmar","🇲🇲","Asia"],
+["Namibia","🇳🇦","Africa"],
+["Nauru","🇳🇷","Oceania"],
+["Nepal","🇳🇵","Asia"],
+["Netherlands","🇳🇱","Europe"],
+["New Zealand","🇳🇿","Oceania"],
+["Nicaragua","🇳🇮","North America"],
+["Niger","🇳🇪","Africa"],
+["Nigeria","🇳🇬","Africa"],
+["North Korea","🇰🇵","Asia"],
+["North Macedonia","🇲🇰","Europe"],
+["Norway","🇳🇴","Europe"],
+["Oman","🇴🇲","Asia"],
+["Pakistan","🇵🇰","Asia"],
+["Palau","🇵🇼","Oceania"],
+["Palestine","🇵🇸","Asia"],
+["Panama","🇵🇦","North America"],
+["Papua New Guinea","🇵🇬","Oceania"],
+["Paraguay","🇵🇾","South America"],
+["Peru","🇵🇪","South America"],
+["Philippines","🇵🇭","Asia"],
+["Poland","🇵🇱","Europe"],
+["Portugal","🇵🇹","Europe"],
+["Qatar","🇶🇦","Asia"],
+["Romania","🇷🇴","Europe"],
+["Russia","🇷🇺","Europe"],
+["Rwanda","🇷🇼","Africa"],
+["Saint Kitts and Nevis","🇰🇳","North America"],
+["Saint Lucia","🇱🇨","North America"],
+["Saint Vincent and the Grenadines","🇻🇨","North America"],
+["Samoa","🇼🇸","Oceania"],
+["San Marino","🇸🇲","Europe"],
+["Sao Tome and Principe","🇸🇹","Africa"],
+["Saudi Arabia","🇸🇦","Asia"],
+["Senegal","🇸🇳","Africa"],
+["Serbia","🇷🇸","Europe"],
+["Seychelles","🇸🇨","Africa"],
+["Sierra Leone","🇸🇱","Africa"],
+["Singapore","🇸🇬","Asia"],
+["Slovakia","🇸🇰","Europe"],
+["Slovenia","🇸🇮","Europe"],
+["Solomon Islands","🇸🇧","Oceania"],
+["Somalia","🇸🇴","Africa"],
+["South Africa","🇿🇦","Africa"],
+["South Korea","🇰🇷","Asia"],
+["South Sudan","🇸🇸","Africa"],
+["Spain","🇪🇸","Europe"],
+["Sri Lanka","🇱🇰","Asia"],
+["Sudan","🇸🇩","Africa"],
+["Suriname","🇸🇷","South America"],
+["Sweden","🇸🇪","Europe"],
+["Switzerland","🇨🇭","Europe"],
+["Syria","🇸🇾","Asia"],
+["Tajikistan","🇹🇯","Asia"],
+["Tanzania","🇹🇿","Africa"],
+["Thailand","🇹🇭","Asia"],
+["Timor-Leste","🇹🇱","Asia"],
+["Togo","🇹🇬","Africa"],
+["Tonga","🇹🇴","Oceania"],
+["Trinidad and Tobago","🇹🇹","North America"],
+["Tunisia","🇹🇳","Africa"],
+["Türkiye","🇹🇷","Asia"],
+["Turkmenistan","🇹🇲","Asia"],
+["Tuvalu","🇹🇻","Oceania"],
+["Uganda","🇺🇬","Africa"],
+["Ukraine","🇺🇦","Europe"],
+["United Arab Emirates","🇦🇪","Asia"],
+["United Kingdom","🇬🇧","Europe"],
+["United States","🇺🇸","North America"],
+["Uruguay","🇺🇾","South America"],
+["Uzbekistan","🇺🇿","Asia"],
+["Vanuatu","🇻🇺","Oceania"],
+["Vatican City","🇻🇦","Europe"],
+["Venezuela","🇻🇪","South America"],
+["Vietnam","🇻🇳","Asia"],
+["Yemen","🇾🇪","Asia"],
+["Zambia","🇿🇲","Africa"],
+["Zimbabwe","🇿🇼","Africa"]
+];
+
+let activeRegion = "All";
+
+const grid = document.getElementById("countryGrid");
+const search = document.getElementById("search");
+const sort = document.getElementById("sort");
+
+function renderCountries(){
+  const term = search.value.toLowerCase().trim();
+
+  let list = countries.filter(country=>{
+    const nameMatch = country[0].toLowerCase().includes(term);
+    const regionMatch =
+      activeRegion === "All" || country[2] === activeRegion;
+    return nameMatch && regionMatch;
+  });
+
+  list.sort((a,b)=>{
+    return sort.value === "az"
+      ? a[0].localeCompare(b[0])
+      : b[0].localeCompare(a[0]);
+  });
+
+  grid.innerHTML = "";
+
+  list.forEach(country=>{
+    const card = document.createElement("a");
+    card.className = "country";
+    card.href = "country-detail.html?name=" +
+      encodeURIComponent(country[0]);
+
+    const flag = document.createElement("div");
+    flag.className = "flag";
+    flag.textContent = country[1];
+
+    const info = document.createElement("div");
+    info.className = "country-info";
+
+    const heading = document.createElement("h3");
+    heading.textContent = country[0];
+
+    const region = document.createElement("span");
+    region.textContent = country[2];
+
+    info.append(heading,region);
+    card.append(flag,info);
+    grid.appendChild(card);
+  });
+
+  document.getElementById("resultCount").textContent =
+    list.length + " countries";
+
+  document.getElementById("empty").style.display =
+    list.length ? "none" : "block";
+}
+
+document.querySelectorAll(".filter").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelector(".filter.active")
+      .classList.remove("active");
+
+    button.classList.add("active");
+    activeRegion = button.dataset.region;
+    renderCountries();
+  });
+});
+
+search.addEventListener("input",renderCountries);
+sort.addEventListener("change",renderCountries);
+
+function clearSearch(){
+  search.value="";
+  activeRegion="All";
+
+  document.querySelectorAll(".filter").forEach(button=>{
+    button.classList.toggle(
+      "active",button.dataset.region==="All"
+    );
+  });
+
+  renderCountries();
+}
+
+renderCountries();
+</script>
+
+</body>
+</html>
