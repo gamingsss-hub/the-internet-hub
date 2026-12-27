@@ -388,6 +388,81 @@ footer a{color:#ccc}
  .card-row{grid-template-columns:1fr}
  .search{width:125px}
 }
+ 
+.hero-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 570px;
+  margin-top: 25px;
+  padding: 5px 14px;
+  background: #191919;
+  border: 1px solid #493039;
+  border-radius: 8px;
+}
+
+.hero-search:focus-within {
+  border-color: #e50914;
+  box-shadow: 0 0 15px #e5091433;
+}
+
+.hero-search span {
+  color: #e50914;
+  font-size: 27px;
+}
+
+.hero-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 14px;
+}
+
+.hero-search button {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.search-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.search-suggestions button {
+  background: #211518;
+  border: 1px solid #49212b;
+  color: white;
+  padding: 7px 11px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.search-suggestions button:hover {
+  background: #e50914;
+}
+
+@media(max-width:600px) {
+  .hero-search {
+    width: 100%;
+  }
+
+  .search-suggestions {
+    gap: 6px;
+  }
+}
+
 </style>
 </head>
 
@@ -409,9 +484,6 @@ footer a{color:#ccc}
   <a href="#countries">Countries</a>
 </nav>
 
-
- <input type="search" class="search" id="search"
- placeholder="Search VYRO..." aria-label="Search VYRO">
 
 </header>
 
@@ -863,7 +935,9 @@ footer a{color:#ccc}
  </p>
 
 </div>
-
+<div class="empty" id="empty">
+  No matching websites found. Try another search.
+</div>
 </main>
 
 <footer>
