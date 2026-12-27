@@ -417,28 +417,53 @@ footer a{color:#ccc}
 
 <section class="hero">
 
- <div class="hero-content">
+
+<div class="hero-content">
 
   <div class="hero-tag">WELCOME TO VYRO WORLD</div>
 
-  <h1>THE WORLD<br>AT YOUR <span>FINGERTIPS.</span></h1>
+  <h1>
+    THE WORLD<br>
+    AT YOUR <span>FINGERTIPS.</span>
+  </h1>
 
   <p>
-   Discover useful websites from across the globe.
-   Explore jobs, government services, travel bookings,
-   shopping, education, finance and everyday online platforms.
+    Discover useful websites from across the globe.
+    Explore jobs, government services, travel bookings,
+    shopping, education, finance and everyday online platforms.
   </p>
 
+  <div class="hero-search">
+    <span>⌕</span>
+    <input
+      type="text"
+      id="search"
+      placeholder="Search jobs, travel, education, tools..."
+      autocomplete="off"
+    >
+    <button type="button" id="clearSearch">✕</button>
+  </div>
+
+  <div class="search-suggestions" id="searchSuggestions">
+    <span>Popular:</span>
+    <button type="button" data-search="jobs">Jobs</button>
+    <button type="button" data-search="scholarships">Scholarships</button>
+    <button type="button" data-search="flight">Flights</button>
+    <button type="button" data-search="AI tools">AI Tools</button>
+    <button type="button" data-search="government">Government</button>
+  </div>
+
   <div class="hero-buttons">
-   <a href="#explore" class="btn">EXPLORE NOW →</a>
-   <a href="booking.html" class="btn secondary">TRAVEL & BOOKING</a>
+    <a href="#explore" class="btn">EXPLORE NOW →</a>
+    <a href="booking.html" class="btn secondary">TRAVEL & BOOKING</a>
   </div>
 
   <div class="hero-note">
-   One platform. Worldwide possibilities.
+    One platform. Worldwide possibilities.
   </div>
 
- </div>
+</div>
+
 
 </section>
 
