@@ -5,11 +5,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Country Portal | VYRO</title>
-<meta name="description" content="Explore government, jobs, shopping, education, travel, finance and useful websites worldwide with VYRO.">
+<title>Country Websites Directory | VYRO</title>
+
+<meta name="description" content="Explore useful country-specific government portals, jobs, education, shopping, travel and online services with VYRO.">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#080808">
 
+<link rel="canonical" id="canonicalUrl"
+href="https://gamingsss-hub.github.io/the-internet-hub/country-detail.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VYRO">
+<meta property="og:title" id="ogTitle" content="Country Websites Directory | VYRO">
+<meta property="og:description" id="ogDescription" content="Explore useful country-specific websites and online resources with VYRO.">
+<meta property="og:url" id="ogUrl" content="https://gamingsss-hub.github.io/the-internet-hub/country-detail.html">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" id="twitterTitle" content="Country Websites Directory | VYRO">
+<meta name="twitter:description" id="twitterDescription" content="Explore useful country-specific websites and online resources with VYRO.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
@@ -307,6 +324,7 @@ footer a:hover {
   .category-grid {
     grid-template-columns:repeat(3,1fr);
   }
+
   .resource-grid {
     grid-template-columns:repeat(2,1fr);
   }
@@ -385,6 +403,7 @@ footer a:hover {
 <main class="container">
 
   <h2 class="section-title">Explore Categories</h2>
+
   <p class="section-subtitle">
     Discover useful websites and services available for this country.
   </p>
@@ -425,6 +444,9 @@ footer a:hover {
 <script src="country-data.js"></script>
 
 <script>
+
+/* ---------- CATEGORY DATABASE ---------- */
+
 const categories = [
   {id:"government",name:"Government",icon:"🏛️"},
   {id:"jobs",name:"Jobs & Careers",icon:"💼"},
@@ -440,7 +462,13 @@ const categories = [
   {id:"freelancing",name:"Freelancing",icon:"🌐"}
 ];
 
+
+/* ---------- COUNTRY DATABASE ---------- */
+
 const countryData = window.VYRO_COUNTRIES || {};
+
+
+/* ---------- COUNTRY FLAGS ---------- */
 
 const countryFlags = {
   "China":"🇨🇳",
@@ -491,9 +519,74 @@ const countryFlags = {
   "Cyprus":"🇨🇾"
 };
 
+
+/* ---------- SELECT COUNTRY ---------- */
+
 const params = new URLSearchParams(window.location.search);
 const countryName = params.get("name") || "India";
 const country = countryData[countryName];
+
+
+/* ---------- DYNAMIC COUNTRY SEO ---------- */
+
+const pageTitle = country
+  ? `${countryName} Websites, Jobs & Government Services | VYRO`
+  : `${countryName} Country Resources | VYRO`;
+
+const pageDescription = country
+  ? `Explore ${countryName} websites for government services, jobs, education, shopping, travel and more. Discover useful online resources with VYRO.`
+  : `Explore the VYRO directory for ${countryName}. Country-specific government, jobs, education, travel and other useful resources are being added.`;
+
+const canonicalURL =
+  "https://gamingsss-hub.github.io/the-internet-hub/country-detail.html?name=" +
+  encodeURIComponent(countryName);
+
+document.title = pageTitle;
+
+document.querySelector('meta[name="description"]')
+  .setAttribute("content", pageDescription);
+
+document.getElementById("canonicalUrl")
+  .setAttribute("href", canonicalURL);
+
+document.getElementById("ogTitle")
+  .setAttribute("content", pageTitle);
+
+document.getElementById("ogDescription")
+  .setAttribute("content", pageDescription);
+
+document.getElementById("ogUrl")
+  .setAttribute("content", canonicalURL);
+
+document.getElementById("twitterTitle")
+  .setAttribute("content", pageTitle);
+
+document.getElementById("twitterDescription")
+  .setAttribute("content", pageDescription);
+
+
+/* ---------- STRUCTURED DATA ---------- */
+
+const countrySchema = {
+  "@context":"https://schema.org",
+  "@type":"WebPage",
+  "name":pageTitle,
+  "description":pageDescription,
+  "url":canonicalURL,
+  "isPartOf":{
+    "@type":"WebSite",
+    "name":"VYRO",
+    "url":"https://gamingsss-hub.github.io/the-internet-hub/"
+  }
+};
+
+const schemaScript = document.createElement("script");
+schemaScript.type = "application/ld+json";
+schemaScript.textContent = JSON.stringify(countrySchema);
+document.head.appendChild(schemaScript);
+
+
+/* ---------- HTML ELEMENTS ---------- */
 
 const flagElement = document.getElementById("flag");
 const nameElement = document.getElementById("countryName");
@@ -512,6 +605,9 @@ descriptionElement.textContent =
   country?.description ||
   "Explore the VYRO country directory. Country-specific resources are being added.";
 
+
+/* ---------- MAIN ELEMENTS ---------- */
+
 const categoryGrid = document.getElementById("categoryGrid");
 const resourceGrid = document.getElementById("resourceGrid");
 const searchInput = document.getElementById("searchInput");
@@ -521,7 +617,11 @@ const resultCount = document.getElementById("resultCount");
 
 let activeCategory = "all";
 
+
+/* ---------- RENDER CATEGORIES ---------- */
+
 function renderCategories() {
+
   categoryGrid.innerHTML = "";
 
   const allCategories = [
@@ -530,7 +630,9 @@ function renderCategories() {
   ];
 
   allCategories.forEach(category => {
+
     const card = document.createElement("button");
+
     card.type = "button";
     card.className = "category";
     card.dataset.category = category.id;
@@ -545,8 +647,10 @@ function renderCategories() {
     card.append(emoji, heading);
 
     card.addEventListener("click", () => {
+
       activeCategory = category.id;
       searchInput.value = "";
+
       renderCategories();
       renderResources();
 
@@ -554,34 +658,45 @@ function renderCategories() {
         behavior:"smooth",
         block:"start"
       });
+
     });
 
     categoryGrid.appendChild(card);
+
   });
 
   categoryGrid.querySelectorAll(".category").forEach(card => {
+
     card.classList.toggle(
       "active",
       card.dataset.category === activeCategory
     );
+
   });
+
 }
 
 
+/* ---------- GET COUNTRY RESOURCES ---------- */
+
 function getResources() {
+
   if (!country || !country.resources) return [];
 
   const output = [];
 
   Object.entries(country.resources).forEach(([category, items]) => {
+
     if (activeCategory !== "all" && activeCategory !== category) return;
 
     if (!Array.isArray(items)) return;
 
     items.forEach(item => {
+
       if (!item) return;
 
       // Supports both object format and old array format
+
       const name = String(
         item.name ?? item[0] ?? ""
       );
@@ -602,23 +717,32 @@ function getResources() {
         url,
         category
       });
+
     });
+
   });
 
   return output;
+
 }
 
+
+/* ---------- RENDER RESOURCES ---------- */
+
 function renderResources() {
+
   const query = searchInput.value.trim().toLowerCase();
 
   let resources = getResources();
 
   if (query) {
+
     resources = resources.filter(item =>
       item.name.toLowerCase().includes(query) ||
       item.description.toLowerCase().includes(query) ||
       item.category.toLowerCase().includes(query)
     );
+
   }
 
   const selected = categories.find(c => c.id === activeCategory);
@@ -637,6 +761,7 @@ function renderResources() {
   resourceGrid.innerHTML = "";
 
   if (!country) {
+
     resourceGrid.innerHTML = `
       <div class="empty">
         <h3>Country data not found</h3>
@@ -646,11 +771,14 @@ function renderResources() {
         </p>
       </div>
     `;
+
     resultCount.textContent = "";
     return;
+
   }
 
   if (!resources.length) {
+
     resourceGrid.innerHTML = `
       <div class="empty">
         <h3>No resources found</h3>
@@ -661,15 +789,19 @@ function renderResources() {
         </p>
       </div>
     `;
+
     return;
+
   }
 
   resources.forEach(item => {
+
     const card = document.createElement("article");
     card.className = "resource";
 
     const categoryLabel = document.createElement("span");
     categoryLabel.className = "category-label";
+
     categoryLabel.textContent =
       categories.find(c => c.id === item.category)?.name || item.category;
 
@@ -680,20 +812,31 @@ function renderResources() {
     description.textContent = item.description;
 
     const link = document.createElement("a");
+
     link.href = item.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "Visit Website ↗";
 
     card.append(categoryLabel, heading, description, link);
+
     resourceGrid.appendChild(card);
+
   });
+
 }
+
+
+/* ---------- SEARCH ---------- */
 
 searchInput.addEventListener("input", renderResources);
 
+
+/* ---------- INITIALIZE ---------- */
+
 renderCategories();
 renderResources();
+
 </script>
 
 </body>
