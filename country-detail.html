@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Country Portal | VYRO</title>
-<meta name="description" content="Explore useful government, jobs, shopping, education, travel and other websites by country with VYRO.">
+<meta name="description" content="Explore government, jobs, shopping, education, travel, finance and useful websites worldwide with VYRO.">
 <meta name="theme-color" content="#080808">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,10 +27,15 @@
   box-sizing:border-box;
 }
 
+html {
+  scroll-behavior:smooth;
+}
+
 body {
   background:var(--bg);
   color:#fff;
   font-family:'Outfit',sans-serif;
+  min-height:100vh;
 }
 
 a {
@@ -49,7 +54,7 @@ header {
   border-bottom:1px solid var(--border);
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:100;
 }
 
 .logo {
@@ -144,6 +149,7 @@ nav a:hover {
   color:var(--muted);
   font-size:14px;
   margin-bottom:25px;
+  line-height:1.6;
 }
 
 .category-grid {
@@ -161,6 +167,9 @@ nav a:hover {
   cursor:pointer;
   transition:.25s;
   min-height:105px;
+  color:white;
+  font-family:inherit;
+  text-align:left;
 }
 
 .category:hover,
@@ -234,6 +243,14 @@ nav a:hover {
   flex:1;
 }
 
+.resource .category-label {
+  color:#ff646b;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:10px;
+}
+
 .resource a {
   display:inline-block;
   margin-top:18px;
@@ -257,12 +274,24 @@ nav a:hover {
   line-height:1.7;
 }
 
+.empty h3 {
+  color:white;
+  margin-bottom:8px;
+}
+
+.status {
+  margin-bottom:18px;
+  color:#999;
+  font-size:13px;
+}
+
 footer {
   border-top:1px solid var(--border);
   padding:25px 6%;
   color:#888;
   font-size:13px;
   text-align:center;
+  line-height:2;
 }
 
 footer a {
@@ -289,28 +318,36 @@ footer a:hover {
     align-items:flex-start;
     flex-direction:column;
   }
+
   nav {
     gap:14px;
   }
+
   nav a {
     font-size:12px;
   }
+
   .hero {
     padding:40px 5%;
   }
+
   .container {
     padding:28px 5% 45px;
   }
+
   .category-grid {
     grid-template-columns:repeat(2,1fr);
     gap:10px;
   }
+
   .category {
     padding:15px 12px;
   }
+
   .resource-grid {
     grid-template-columns:1fr;
   }
+
   .flag {
     font-size:50px;
   }
@@ -355,6 +392,7 @@ footer a:hover {
   <div class="category-grid" id="categoryGrid"></div>
 
   <h2 class="section-title" id="resourceHeading">Popular Websites</h2>
+
   <p class="section-subtitle" id="resourceSubtitle">
     Explore useful online resources.
   </p>
@@ -368,17 +406,23 @@ footer a:hover {
     >
   </div>
 
+  <p class="status" id="resultCount" aria-live="polite"></p>
+
   <div class="resource-grid" id="resourceGrid"></div>
 
 </main>
 
 <footer>
   <p>© 2026 VYRO — Your World of Websites</p>
-  <br>
-  <a href="index.html">Home</a>
-  <a href="country.html">Countries</a>
-  <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+  <p>
+    <a href="index.html">Home</a>
+    <a href="country.html">Countries</a>
+    <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+  </p>
 </footer>
+
+<!-- Country database MUST load before the main JavaScript -->
+<script src="country-data.js"></script>
 
 <script>
 const categories = [
@@ -396,7 +440,7 @@ const categories = [
   {id:"freelancing",name:"Freelancing",icon:"🌐"}
 ];
 
-const countryData = window.VYRO_COUNTRIES;
+const countryData = window.VYRO_COUNTRIES || {};
 
 const countryFlags = {
   "China":"🇨🇳",
@@ -451,14 +495,20 @@ const params = new URLSearchParams(window.location.search);
 const countryName = params.get("name") || "India";
 const country = countryData[countryName];
 
-document.getElementById("countryName").textContent = countryName;
-document.getElementById("flag").textContent =
+const flagElement = document.getElementById("flag");
+const nameElement = document.getElementById("countryName");
+const descriptionElement = document.getElementById("countryDescription");
+const regionElement = document.getElementById("region");
+
+nameElement.textContent = countryName;
+
+flagElement.textContent =
   country?.flag || countryFlags[countryName] || "🌍";
 
-document.getElementById("region").textContent =
+regionElement.textContent =
   country?.region || "VYRO COUNTRY DIRECTORY";
 
-document.getElementById("countryDescription").textContent =
+descriptionElement.textContent =
   country?.description ||
   "Explore the VYRO country directory. Country-specific resources are being added.";
 
@@ -467,27 +517,39 @@ const resourceGrid = document.getElementById("resourceGrid");
 const searchInput = document.getElementById("searchInput");
 const resourceHeading = document.getElementById("resourceHeading");
 const resourceSubtitle = document.getElementById("resourceSubtitle");
+const resultCount = document.getElementById("resultCount");
 
 let activeCategory = "all";
 
 function renderCategories() {
   categoryGrid.innerHTML = "";
 
-  categories.forEach(category => {
-    const card = document.createElement("div");
+  const allCategories = [
+    {id:"all",name:"All Categories",icon:"🌐"},
+    ...categories
+  ];
+
+  allCategories.forEach(category => {
+    const card = document.createElement("button");
+    card.type = "button";
     card.className = "category";
     card.dataset.category = category.id;
 
-    card.innerHTML = `
-      <span class="emoji">${category.icon}</span>
-      <h3>${category.name}</h3>
-    `;
+    const emoji = document.createElement("span");
+    emoji.className = "emoji";
+    emoji.textContent = category.icon;
+
+    const heading = document.createElement("h3");
+    heading.textContent = category.name;
+
+    card.append(emoji, heading);
 
     card.addEventListener("click", () => {
       activeCategory = category.id;
       searchInput.value = "";
       renderCategories();
       renderResources();
+
       document.getElementById("resourceHeading").scrollIntoView({
         behavior:"smooth",
         block:"start"
@@ -496,23 +558,6 @@ function renderCategories() {
 
     categoryGrid.appendChild(card);
   });
-
-  const allCard = document.createElement("div");
-  allCard.className = "category";
-  allCard.dataset.category = "all";
-  allCard.innerHTML = `
-    <span class="emoji">🌐</span>
-    <h3>All Categories</h3>
-  `;
-
-  allCard.addEventListener("click", () => {
-    activeCategory = "all";
-    searchInput.value = "";
-    renderCategories();
-    renderResources();
-  });
-
-  categoryGrid.prepend(allCard);
 
   categoryGrid.querySelectorAll(".category").forEach(card => {
     card.classList.toggle(
@@ -523,18 +568,28 @@ function renderCategories() {
 }
 
 function getResources() {
-  if (!country) return [];
+  if (!country || !country.resources) return [];
 
   const output = [];
 
-  Object.entries(country.resources).forEach(([category, items]) => {
+  Object.entries(country.resources || {}).forEach(([category, items]) => {
     if (activeCategory !== "all" && activeCategory !== category) return;
 
+    if (!Array.isArray(items)) return;
+
     items.forEach(item => {
+      if (!Array.isArray(item)) return;
+
+      const name = String(item[0] || "");
+      const description = String(item[1] || "");
+      const url = String(item[2] || "");
+
+      if (!name || !url) return;
+
       output.push({
-        name:item[0],
-        description:item[1],
-        url:item[2],
+        name,
+        description,
+        url,
         category
       });
     });
@@ -545,6 +600,7 @@ function getResources() {
 
 function renderResources() {
   const query = searchInput.value.trim().toLowerCase();
+
   let resources = getResources();
 
   if (query) {
@@ -560,20 +616,38 @@ function renderResources() {
   resourceHeading.textContent =
     activeCategory === "all"
       ? "Popular Websites"
-      : selected.name;
+      : selected?.name || "Popular Websites";
 
   resourceSubtitle.textContent =
-    `${country ? countryName : "This country"} — Explore useful online resources.`;
+    `${countryName} — Explore useful online resources.`;
+
+  resultCount.textContent =
+    `${resources.length} resource${resources.length === 1 ? "" : "s"} found`;
 
   resourceGrid.innerHTML = "";
+
+  if (!country) {
+    resourceGrid.innerHTML = `
+      <div class="empty">
+        <h3>Country data not found</h3>
+        <p>
+          This country is not currently available in the VYRO database.
+          Check the country name or return to Country Explorer.
+        </p>
+      </div>
+    `;
+    resultCount.textContent = "";
+    return;
+  }
 
   if (!resources.length) {
     resourceGrid.innerHTML = `
       <div class="empty">
-        <h3>No country-specific resources added yet.</h3>
+        <h3>No resources found</h3>
         <p>
-          VYRO is expanding its verified country directory.
-          More websites and services for this country will be added.
+          No matching country-specific resources are currently listed.
+          Try another category or search term. More resources will be added
+          as the VYRO directory expands.
         </p>
       </div>
     `;
@@ -583,6 +657,11 @@ function renderResources() {
   resources.forEach(item => {
     const card = document.createElement("article");
     card.className = "resource";
+
+    const categoryLabel = document.createElement("span");
+    categoryLabel.className = "category-label";
+    categoryLabel.textContent =
+      categories.find(c => c.id === item.category)?.name || item.category;
 
     const heading = document.createElement("h3");
     heading.textContent = item.name;
@@ -596,7 +675,7 @@ function renderResources() {
     link.rel = "noopener noreferrer";
     link.textContent = "Visit Website ↗";
 
-    card.append(heading, description, link);
+    card.append(categoryLabel, heading, description, link);
     resourceGrid.appendChild(card);
   });
 }
@@ -606,7 +685,6 @@ searchInput.addEventListener("input", renderResources);
 renderCategories();
 renderResources();
 </script>
-  <script src="country-data.js"></script>
 
 </body>
 </html>
