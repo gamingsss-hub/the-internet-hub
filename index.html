@@ -885,11 +885,14 @@ footer a{color:#ccc}
 
 </footer>
 
+
 <script>
 const search = document.getElementById("search");
 const empty = document.getElementById("empty");
+const clearSearch = document.getElementById("clearSearch");
+const suggestions = document.querySelectorAll("[data-search]");
 
-search.addEventListener("input", () => {
+function filterWebsites() {
   const term = search.value.toLowerCase().trim();
   let total = 0;
 
@@ -898,18 +901,43 @@ search.addEventListener("input", () => {
 
     section.querySelectorAll(".card, .country").forEach(item => {
       const match = item.innerText.toLowerCase().includes(term);
+
       item.style.display = match ? "" : "none";
 
-      if(match) visible++;
+      if (match) visible++;
     });
 
-    section.style.display = (!term || visible > 0) ? "" : "none";
+    section.style.display =
+      (!term || visible > 0) ? "" : "none";
+
     total += visible;
   });
 
-  empty.style.display = (term && total === 0) ? "block" : "none";
+  if (empty) {
+    empty.style.display =
+      (term && total === 0) ? "block" : "none";
+  }
+}
+
+search.addEventListener("input", filterWebsites);
+
+suggestions.forEach(button => {
+  button.addEventListener("click", () => {
+    search.value = button.dataset.search;
+    filterWebsites();
+    search.focus();
+  });
 });
+
+if (clearSearch) {
+  clearSearch.addEventListener("click", () => {
+    search.value = "";
+    filterWebsites();
+    search.focus();
+  });
+}
 </script>
+
 
 
 </body>
