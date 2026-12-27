@@ -207,6 +207,27 @@ signupForm.addEventListener("submit", async (e) => {
     showMessage("Account created! Please check your email to verify your account, then log in.");
   }
 });
+  document.getElementById("resendBtn").addEventListener("click", async () => {
+  const email = document.getElementById("loginEmail").value.trim();
+
+  if (!email) {
+    showMessage("Please enter your signup email first.");
+    return;
+  }
+
+  showMessage("Sending verification email...");
+
+  const { error } = await supabaseClient.auth.resend({
+    type: "signup",
+    email: email
+  });
+
+  if (error) {
+    showMessage(error.message);
+  } else {
+    showMessage("Verification email requested! Check your inbox and spam folder.");
+  }
+});
 </script>
 </body>
 </html>
