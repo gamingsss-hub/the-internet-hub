@@ -1674,6 +1674,7 @@ window.VYRO_COUNTRIES["Japan"] = {
 
 /* ---------- AFGHANISTAN 🇦🇫 ---------- */
 
+
 window.VYRO_COUNTRIES["Afghanistan"] = {
   name: "Afghanistan",
   flag: "🇦🇫",
@@ -1686,38 +1687,64 @@ window.VYRO_COUNTRIES["Afghanistan"] = {
       ["Ministry of Foreign Affairs", "Foreign affairs and consular information.", "https://mfa.gov.af/"],
       ["Afghanistan Central Statistics", "National statistics and data resources.", "https://nsia.gov.af/"]
     ],
+
     jobs: [
       ["UN Careers", "Employment opportunities with the United Nations.", "https://careers.un.org/"],
       ["ReliefWeb Jobs", "Humanitarian and development-sector opportunities.", "https://reliefweb.int/jobs"]
     ],
-    shopping: [],
+
+    shopping: [
+      ["Sawdagar", "Afghanistan online shopping marketplace connecting local suppliers and customers.", "https://sawdagar.com/"],
+      ["Sale.af", "Afghanistan online shopping marketplace for electronics, clothing, books and more.", "https://sale.af/"]
+    ],
+
     education: [
       ["UNESCO Afghanistan", "Education and learning information.", "https://www.unesco.org/en/countries/afghanistan"],
       ["Kabul University", "University information and academic programmes.", "https://ku.edu.af/"]
     ],
+
     travel: [
       ["Ministry of Foreign Affairs", "Official consular and travel-related information.", "https://mfa.gov.af/"],
       ["UN Tourism", "International tourism information.", "https://www.unwto.org/"]
     ],
+
     finance: [
       ["Da Afghanistan Bank", "Central banking and financial information.", "https://dab.gov.af/"]
     ],
+
     healthcare: [
       ["Ministry of Public Health", "Public health information and services.", "https://moph.gov.af/"],
       ["WHO Afghanistan", "Public health information and programmes.", "https://www.who.int/countries/afg"]
     ],
-    food: [],
+
+    food: [
+      ["Naan App", "Online food ordering platform in Afghanistan.", "https://www.naanapp.af/en"],
+      ["Zhmary", "Food and grocery delivery in supported Afghan cities.", "https://www.zhmary.com/"],
+      ["Loqma", "Restaurant discovery and food delivery platform.", "https://www.loqma.af/?lang=en"],
+      ["Mizban", "Restaurant food ordering, delivery and pickup platform.", "https://dev.mizbanapp.com/en/faq"]
+    ],
+
     technology: [
       ["Afghanistan Telecom Regulatory Authority", "Telecommunications information and regulation.", "https://atra.gov.af/"]
     ],
-    property: [],
-    transport: [],
+
+    property: [
+      ["Home.af", "Property listings for buying and renting homes, land and commercial spaces.", "https://home.af/"],
+      ["Maskanyab.af", "Afghanistan real estate listings and property marketplace.", "https://maskanyab.af/"]
+    ],
+
+    transport: [
+      ["Ministry of Transport and Aviation", "Official transport and aviation information.", "https://www.mota.gov.af/eng"],
+      ["Ministry of Public Works", "Roads, highways, bridges and transport infrastructure.", "https://mopw.gov.af/"]
+    ],
+
     freelancing: [
       ["Fiverr", "International freelance services marketplace.", "https://www.fiverr.com/"],
       ["Upwork", "International freelance project marketplace.", "https://www.upwork.com/"]
     ]
   }
 };
+
 
 /* ---------- ARMENIA 🇦🇲 ---------- */
 
