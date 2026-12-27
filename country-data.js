@@ -1746,6 +1746,90 @@ window.VYRO_COUNTRIES["Afghanistan"] = {
 };
 
 
+
+window.VYRO_COUNTRIES["Albania"] = {
+  name: "Albania",
+  flag: "🇦🇱",
+  code: "AL",
+  region: "Europe",
+  description: "Government, jobs, education, shopping, finance, travel and public services for Albania.",
+
+  resources: {
+    government: [
+      ["e-Albania", "Official government portal for public digital services.", "https://e-albania.al/"],
+      ["Prime Minister of Albania", "Government announcements, policies and public information.", "https://www.kryeministria.al/en/"],
+      ["INSTAT", "Albanian national statistics and official data.", "https://www.instat.gov.al/en/"]
+    ],
+
+    jobs: [
+      ["Puna.gov.al", "National employment portal for jobs and employment services.", "https://puna.gov.al/"],
+      ["Jobs.al", "Job vacancies and career opportunities across Albania.", "https://jobs.al/"],
+      ["Staff.al", "Recruitment and employment opportunities in Albania.", "https://www.staff.al/en"]
+    ],
+
+    shopping: [
+      ["Tana", "Albanian online marketplace for fashion, electronics and home products.", "https://www.tana.al/"],
+      ["Alemiin", "Online marketplace for products from shops and private sellers.", "https://www.alemiin.com/en"],
+      ["Jiji Albania", "Marketplace for electronics, fashion, household goods and more.", "https://jiji.al/en"]
+    ],
+
+    education: [
+      ["University of Tirana", "University information, faculties and academic programmes.", "https://unitir.edu.al/"],
+      ["UNESCO Albania", "Education, culture and learning information for Albania.", "https://www.unesco.org/en/countries/albania"],
+      ["TUMO Tirana", "Technology and creative learning programmes for young people.", "https://tirana.tumo.al/"]
+    ],
+
+    travel: [
+      ["Official Tourism Albania", "Tourism information, destinations and travel inspiration.", "https://albania.al/"],
+      ["Albanian Ministry of Tourism", "Government tourism and environment information.", "https://turizmi.gov.al/"],
+      ["UN Tourism", "International tourism information and resources.", "https://www.unwto.org/"]
+    ],
+
+    finance: [
+      ["Bank of Albania", "Central bank, monetary policy and financial information.", "https://www.bankofalbania.org/"],
+      ["Albanian Financial Supervisory Authority", "Information about financial markets and supervision.", "https://amf.gov.al/"],
+      ["Deposit Insurance Agency Albania", "Information about insured bank deposits.", "https://asd.gov.al/"]
+    ],
+
+    healthcare: [
+      ["Ministry of Health and Social Protection", "Official public health and social protection information.", "https://shendetesia.gov.al/"],
+      ["WHO Albania", "Health information and public health programmes.", "https://www.who.int/countries/alb"],
+      ["Institute of Public Health Albania", "Public health information, research and prevention resources.", "https://www.ishp.gov.al/"]
+    ],
+
+    food: [
+      ["Wolt Albania", "Restaurant, grocery and food delivery in supported Albanian cities.", "https://wolt.com/en/alb"],
+      ["Tani.al", "Discover food businesses, restaurants and local service providers.", "https://tani.al/en/"],
+      ["Explore Albania", "Discover restaurants, food places and local experiences.", "https://www.explore.com.al/"]
+    ],
+
+    technology: [
+      ["AKEP", "Albanian Electronic and Postal Communications Authority.", "https://akep.al/"],
+      ["National Agency for Information Society", "Digital government and information society services.", "https://akshi.gov.al/"],
+      ["TUMO Tirana", "Technology, programming, design and digital skills learning.", "https://tirana.tumo.al/"]
+    ],
+
+    property: [
+      ["Tani.al Real Estate", "Property listings and real estate services across Albania.", "https://tani.al/en/"],
+      ["Jiji Albania Property", "Houses, apartments, land and commercial property listings.", "https://jiji.al/en"],
+      ["Alemiin Real Estate", "Marketplace with property and rental listings.", "https://www.alemiin.com/en"]
+    ],
+
+    transport: [
+      ["Albanian Ministry of Infrastructure and Energy", "Official infrastructure, energy and transport information.", "https://www.infrastruktura.gov.al/"],
+      ["Tirana International Airport", "Airport information, flights and passenger services.", "https://www.tirana-airport.com/"],
+      ["Albanian Railways", "Information about railway services and rail transport.", "https://hekurudha.al/"]
+    ],
+
+    freelancing: [
+      ["Fiverr", "International freelance services marketplace.", "https://www.fiverr.com/"],
+      ["Upwork", "International freelance project marketplace.", "https://www.upwork.com/"],
+      ["Freelancer", "International platform for freelance projects and services.", "https://www.freelancer.com/"]
+    ]
+  }
+};
+
+
 /* ---------- ARMENIA 🇦🇲 ---------- */
 
 window.VYRO_COUNTRIES["Armenia"] = {
@@ -3369,27 +3453,89 @@ window.VYRO_COUNTRIES["Yemen"] = {
 
 /* ---------- PART 4: AFRICA ---------- */
 
-Object.assign(window.VYRO_COUNTRIES, {
 
-  "Algeria": {
-    flag: "🇩🇿", region: "North Africa",
-    description: "Official services, education and useful resources for Algeria.",
-    resources: {
-      government: [
-        ["Algeria Government", "Official government portal.", "https://www.el-mouradia.dz/"],
-        ["Ministry of Interior", "Interior administration and public services.", "https://www.interieur.gov.dz/"]
-      ],
-      jobs: [
-        ["ANEM", "National employment agency.", "https://www.anem.dz/"]
-      ],
-      education: [
-        ["Ministry of Higher Education", "Higher education information.", "https://www.mesrs.dz/"]
-      ],
-      travel: [
-        ["Air Algérie", "National airline and flight information.", "https://airalgerie.dz/"]
-      ]
-    }
-  },
+window.VYRO_COUNTRIES["Algeria"] = {
+  name: "Algeria",
+  flag: "🇩🇿",
+  code: "DZ",
+  region: "North Africa",
+  description: "Government, employment, education, shopping, finance and public services for Algeria.",
+
+  resources: {
+    government: [
+      ["BAWABATIC", "Official Algerian public services and e-government portal.", "https://bawabatic.dz/"],
+      ["Ministry of Interior", "Civil status, local administration and citizen services.", "https://www.interieur.gov.dz/"],
+      ["National Office of Statistics", "Official national statistics and economic data.", "https://www.ons.dz/"]
+    ],
+
+    jobs: [
+      ["ANEM Employment Services", "National employment and job-seeker services.", "https://www.anem.dz/"],
+      ["Khadamati", "Online employment and labour-related public services.", "https://khadamati.mtess.gov.dz/"],
+      ["ReliefWeb Jobs", "International humanitarian and development job opportunities.", "https://reliefweb.int/jobs"]
+    ],
+
+    shopping: [
+      ["Ouedkniss", "Algerian classified marketplace for products and services.", "https://www.ouedkniss.com/"],
+      ["Qdia", "Algerian shopping application and marketplace.", "https://qdia.com/"],
+      ["Jumia", "International online shopping marketplace; check Algeria availability.", "https://www.jumia.com/"]
+    ],
+
+    education: [
+      ["Ministry of Higher Education", "Official higher education and university information.", "https://www.mesrs.dz/"],
+      ["Study in Algeria", "Information and application portal for international students.", "https://studyinalgeria.dz/"],
+      ["Ministry of National Education", "National school education information and services.", "https://www.education.gov.dz/"],
+      ["University of Algiers 1", "University programmes and academic information.", "https://www.univ-alger.dz/"]
+    ],
+
+    travel: [
+      ["Algeria Tourism", "Tourism information, destinations and travel inspiration.", "https://www.algeria.com/"],
+      ["Ministry of Tourism and Handicrafts", "Official tourism-sector information and services.", "https://www.mta.gov.dz/"],
+      ["Air Algérie", "National airline information and flight services.", "https://airalgerie.dz/"]
+    ],
+
+    finance: [
+      ["Bank of Algeria", "Central banking, monetary policy and financial information.", "https://www.bank-of-algeria.dz/"],
+      ["Ministry of Finance", "Public finance, budget and government financial information.", "https://www.mf.gov.dz/"],
+      ["Algérie Poste", "Postal financial services and account information.", "https://www.poste.dz/"]
+    ],
+
+    healthcare: [
+      ["Ministry of Health", "Official public healthcare information and services.", "https://www.sante.gov.dz/"],
+      ["National Institute of Public Health", "Public health research and information.", "https://www.insp.dz/"],
+      ["WHO Algeria", "Health programmes and country health information.", "https://www.who.int/countries/dza"]
+    ],
+
+    food: [
+      ["Family Market", "Online grocery shopping and delivery in supported Algerian areas.", "https://familymarket.dz/"],
+      ["Wolt", "International restaurant and grocery delivery platform; check local availability.", "https://wolt.com/"],
+      ["Tripadvisor Restaurants", "Restaurant discovery and reviews in Algeria.", "https://www.tripadvisor.com/Restaurants-g293717-Algeria.html"]
+    ],
+
+    technology: [
+      ["Algeria Telecom", "Internet, fixed-line and telecommunications services.", "https://www.algerietelecom.dz/"],
+      ["Startup Algeria", "National startup ecosystem and entrepreneurship resources.", "https://startup.dz/"],
+      ["National Agency for Digitalisation", "Digital transformation and public technology initiatives.", "https://dzds.dz/"]
+    ],
+
+    property: [
+      ["Ouedkniss Real Estate", "Property advertisements for buying and renting.", "https://www.ouedkniss.com/"],
+      ["Dealyly", "Algerian classifieds marketplace with buy, sell and rent listings.", "https://dealyly.com/"],
+      ["International Property Portal", "International property search and real estate information.", "https://www.rightmove.co.uk/"]
+    ],
+
+    transport: [
+      ["Ministry of Transport", "Official transport policy and public transport information.", "https://www.mt.gov.dz/"],
+      ["SOGRAL", "Intercity bus station and passenger transport information.", "https://www.sogral.dz/"],
+      ["Air Algérie", "Air travel, flight information and passenger services.", "https://airalgerie.dz/"]
+    ],
+
+    freelancing: [
+      ["Fiverr", "International freelance services marketplace.", "https://www.fiverr.com/"],
+      ["Upwork", "International freelance project marketplace.", "https://www.upwork.com/"],
+      ["Freelancer", "International platform for freelance projects and services.", "https://www.freelancer.com/"]
+    ]
+  }
+};
 
   "Angola": {
     flag: "🇦🇴", region: "Central Africa",
