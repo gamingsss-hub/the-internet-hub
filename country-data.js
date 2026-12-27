@@ -5140,5 +5140,94 @@ Object.assign(window.VYRO_COUNTRIES, {
   }
 
 });
+javascript
+/* =========================================
+   VYRO DATABASE COMPLETION
+   BATCH 1 — AFGHANISTAN
+========================================= */
+
+(function () {
+  const af = window.VYRO_COUNTRIES["Afghanistan"];
+
+  if (!af) {
+    console.error("VYRO: Afghanistan entry not found.");
+    return;
+  }
+
+  af.resources = af.resources || {};
+
+  // SHOPPING
+  af.resources.shopping = [
+    [
+      "Sawdagar",
+      "Afghanistan online shopping marketplace connecting local suppliers, retailers and customers.",
+      "https://sawdagar.com/"
+    ],
+    [
+      "Sale.af",
+      "Afghanistan e-commerce marketplace for electronics, home appliances, books, clothing and other products.",
+      "https://sale.af/"
+    ]
+  ];
+
+  // FOOD
+  af.resources.food = [
+    [
+      "Zhmary",
+      "Food and grocery delivery platform serving multiple Afghan cities.",
+      "https://www.zhmary.com/"
+    ],
+    [
+      "Loqma",
+      "Online restaurant discovery and food ordering platform in Afghanistan.",
+      "https://www.loqma.af/en"
+    ],
+    [
+      "Mizban",
+      "Food ordering platform for restaurant discovery, delivery and pickup in supported Afghan cities.",
+      "https://dev.mizbanapp.com/en/faq"
+    ]
+  ];
+
+  // PROPERTY
+  af.resources.property = [
+    [
+      "Home.af",
+      "Afghanistan property platform for houses, apartments, land and commercial properties.",
+      "https://home.af/"
+    ],
+    [
+      "Afghanabad",
+      "Property listings for buying and renting houses, apartments, land and shops in Afghanistan.",
+      "https://www.afghanabad.com/en/"
+    ],
+    [
+      "Asoda",
+      "Real estate marketplace for buying, selling and renting properties across Afghanistan.",
+      "https://asoda.app/en"
+    ]
+  ];
+
+  // TRANSPORT
+  af.resources.transport = [
+    [
+      "Ministry of Transport and Civil Aviation",
+      "Official transport and civil aviation information, regulation and passenger transport resources.",
+      "https://mot.gov.af/en"
+    ],
+    [
+      "Ministry of Public Works",
+      "Government information about roads, highways, bridges and transport infrastructure.",
+      "https://mopw.gov.af/"
+    ],
+    [
+      "Afghanistan Rail Network",
+      "Information about Afghanistan's national railway network and regional rail connectivity.",
+      "https://recca.mfa.gov.af/afghanistan-rail-network/"
+    ]
+  ];
+
+  console.log("VYRO: Afghanistan missing categories updated.");
+})();
 
 /* ---------- PART 6 END ---------- */
