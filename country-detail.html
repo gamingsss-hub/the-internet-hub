@@ -5,225 +5,315 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Country Explorer | VYRO</title>
-<meta name="description" content="Explore useful country resources, jobs, government services, education, travel and websites with VYRO.">
+<title>Country Portal | VYRO</title>
+<meta name="description" content="Explore useful government, jobs, shopping, education, travel and other websites by country with VYRO.">
+<meta name="theme-color" content="#080808">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-  background:#080808;
-  color:#fff;
-  font-family:Arial,sans-serif;
+:root {
+  --red:#e50914;
+  --bg:#080808;
+  --card:#171717;
+  --muted:#aaa;
+  --border:#292929;
 }
 
-header{
-  padding:19px 6%;
-  background:#090909;
-  border-bottom:1px solid #292929;
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:var(--bg);
+  color:#fff;
+  font-family:'Outfit',sans-serif;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+header {
+  min-height:72px;
+  padding:15px 6%;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
+  justify-content:space-between;
+  gap:20px;
+  background:#080808;
+  border-bottom:1px solid var(--border);
   position:sticky;
   top:0;
   z-index:10;
 }
 
-.logo{
-  color:#e50914;
-  font-size:28px;
-  font-weight:900;
-  letter-spacing:3px;
+.logo {
+  font-size:29px;
+  font-weight:800;
+  letter-spacing:2px;
 }
 
-nav{display:flex;flex-wrap:wrap;gap:20px}
-
-nav a{
-  text-decoration:none;
-  color:#ddd;
-  font-size:13px;
+.logo span {
+  color:var(--red);
 }
 
-nav a:hover{color:#e50914}
-
-.hero{
-  padding:65px 6% 55px;
-  background:radial-gradient(circle at 80% 20%,#450b12,transparent 55%),#101010;
-  border-bottom:1px solid #292929;
-}
-
-.back{
-  color:#aaa;
-  text-decoration:none;
-  font-size:13px;
-}
-
-.back:hover{color:#e50914}
-
-.country-heading{
+nav {
   display:flex;
-  align-items:center;
   gap:22px;
-  margin-top:35px;
   flex-wrap:wrap;
 }
 
-.big-flag{font-size:75px}
-
-.hero h1{
-  font-size:clamp(34px,6vw,60px);
-  margin-bottom:10px;
+nav a {
+  color:#ccc;
+  font-size:14px;
+  transition:.2s;
 }
 
-.hero h1 span{color:#e50914}
-
-.hero p{
-  color:#aaa;
-  line-height:1.7;
+nav a:hover {
+  color:var(--red);
 }
 
-.tag{
-  color:#e50914;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:3px;
+.hero {
+  padding:65px 6% 45px;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.97),rgba(0,0,0,.62)),
+    radial-gradient(circle at 80% 20%,#550000,transparent 45%);
+  border-bottom:1px solid var(--border);
 }
 
-.content{padding:40px 6% 70px}
-
-.section-title{
-  margin-bottom:22px;
+.back {
+  display:inline-block;
+  color:#ddd;
+  margin-bottom:28px;
+  font-size:14px;
 }
 
-.section-title h2{font-size:25px}
+.back:hover {
+  color:var(--red);
+}
 
-.section-title p{
-  color:#999;
-  font-size:13px;
+.country-info {
+  display:flex;
+  align-items:center;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
+.flag {
+  font-size:65px;
+  line-height:1;
+}
+
+.country-info h1 {
+  font-size:clamp(32px,6vw,55px);
+  font-weight:800;
+}
+
+.country-info p {
+  color:var(--muted);
   margin-top:8px;
-  line-height:1.6;
+  font-size:15px;
 }
 
-.categories{
+.tag {
+  display:inline-block;
+  background:#26090b;
+  color:#ff646b;
+  border:1px solid #641319;
+  padding:7px 13px;
+  border-radius:30px;
+  margin-top:14px;
+  font-size:12px;
+}
+
+.container {
+  padding:35px 6% 65px;
+}
+
+.section-title {
+  font-size:25px;
+  margin-bottom:8px;
+}
+
+.section-subtitle {
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+.category-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:17px;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
   margin-bottom:45px;
 }
 
-.category{
-  background:linear-gradient(145deg,#1c1c1c,#101010);
-  border:1px solid #303030;
-  border-radius:10px;
-  padding:23px;
+.category {
+  background:linear-gradient(145deg,#202020,#111);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:20px 15px;
+  cursor:pointer;
   transition:.25s;
+  min-height:105px;
 }
 
-.category:hover{
-  border-color:#e50914;
-  transform:translateY(-4px);
+.category:hover,
+.category.active {
+  border-color:var(--red);
+  background:linear-gradient(145deg,#351012,#171010);
+  transform:translateY(-3px);
 }
 
-.category .emoji{font-size:30px}
-
-.category h3{
-  margin:15px 0 8px;
-  font-size:18px;
+.category .emoji {
+  font-size:25px;
+  display:block;
+  margin-bottom:9px;
 }
 
-.category p{
-  color:#999;
-  font-size:12px;
-  line-height:1.6;
+.category h3 {
+  font-size:15px;
 }
 
-.category a{
-  display:inline-block;
-  margin-top:17px;
-  color:#e50914;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
+.search-area {
+  margin:25px 0 30px;
 }
 
-.resource-section{margin-top:35px}
+.search-area input {
+  width:100%;
+  padding:16px 18px;
+  border-radius:9px;
+  border:1px solid #393939;
+  outline:none;
+  background:#171717;
+  color:white;
+  font-family:inherit;
+  font-size:15px;
+}
 
-.resource-grid{
+.search-area input:focus {
+  border-color:var(--red);
+}
+
+.resource-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:13px;
-  margin-top:20px;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
 }
 
-.resource{
-  background:#151515;
-  border:1px solid #292929;
-  border-radius:8px;
-  padding:17px;
+.resource {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+  transition:.25s;
   display:flex;
   flex-direction:column;
-  gap:9px;
+  min-height:190px;
 }
 
-.resource h3{font-size:15px}
-
-.resource p{
-  color:#999;
-  font-size:12px;
-  line-height:1.5;
+.resource:hover {
+  transform:translateY(-4px);
+  border-color:#a51b22;
 }
 
-.resource a{
-  color:#e50914;
-  font-size:12px;
-  text-decoration:none;
-  font-weight:bold;
-  margin-top:5px;
+.resource h3 {
+  font-size:18px;
+  margin-bottom:10px;
 }
 
-.resource a:hover{text-decoration:underline}
+.resource p {
+  color:#aaa;
+  font-size:13px;
+  line-height:1.6;
+  flex:1;
+}
 
-.notice{
-  margin-top:40px;
-  padding:18px;
-  background:#171111;
-  border:1px solid #492126;
-  border-radius:8px;
+.resource a {
+  display:inline-block;
+  margin-top:18px;
+  color:#ff555d;
+  font-size:13px;
+  font-weight:700;
+}
+
+.resource a:hover {
+  color:white;
+}
+
+.empty {
+  grid-column:1/-1;
+  padding:35px 20px;
+  background:#151515;
+  border:1px solid var(--border);
+  border-radius:12px;
   color:#bbb;
-  font-size:12px;
+  text-align:center;
   line-height:1.7;
 }
 
-footer{
-  padding:30px 6%;
-  border-top:1px solid #292929;
+footer {
+  border-top:1px solid var(--border);
+  padding:25px 6%;
   color:#888;
+  font-size:13px;
   text-align:center;
-  font-size:12px;
-  line-height:2;
 }
 
-footer a{color:#e50914;text-decoration:none}
-
-@media(max-width:600px){
-  header{padding:16px 5%}
-  nav{gap:12px}
-  nav a{font-size:11px}
-  .hero{padding:45px 5%}
-  .content{padding:30px 5% 55px}
-  .big-flag{font-size:58px}
-  .categories{grid-template-columns:1fr 1fr;gap:10px}
-  .category{padding:15px}
-  .category h3{font-size:15px}
-  .resource-grid{grid-template-columns:1fr 1fr;gap:9px}
-  .resource{padding:12px}
-  .resource h3{font-size:13px}
+footer a {
+  color:#ddd;
+  margin:0 8px;
 }
 
-@media(max-width:370px){
-  .categories,.resource-grid{grid-template-columns:1fr}
+footer a:hover {
+  color:var(--red);
+}
+
+@media(max-width:900px) {
+  .category-grid {
+    grid-template-columns:repeat(3,1fr);
+  }
+  .resource-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px) {
+  header {
+    padding:14px 5%;
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  nav {
+    gap:14px;
+  }
+  nav a {
+    font-size:12px;
+  }
+  .hero {
+    padding:40px 5%;
+  }
+  .container {
+    padding:28px 5% 45px;
+  }
+  .category-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+  .category {
+    padding:15px 12px;
+  }
+  .resource-grid {
+    grid-template-columns:1fr;
+  }
+  .flag {
+    font-size:50px;
+  }
 }
 </style>
 </head>
@@ -231,7 +321,8 @@ footer a{color:#e50914;text-decoration:none}
 <body>
 
 <header>
-  <div class="logo">VYRO</div>
+  <a class="logo" href="index.html">VYRO<span>.</span></a>
+
   <nav>
     <a href="index.html">Home</a>
     <a href="country.html">Countries</a>
@@ -242,568 +333,806 @@ footer a{color:#e50914;text-decoration:none}
 </header>
 
 <section class="hero">
-  <a href="country.html" class="back">← Back to All Countries</a>
+  <a class="back" href="country.html">← Back to Country Explorer</a>
 
-  <div class="country-heading">
-    <div class="big-flag" id="flag">🌍</div>
+  <div class="country-info">
+    <div class="flag" id="flag">🌍</div>
     <div>
-      <div class="tag">VYRO COUNTRY EXPLORER</div>
-      <h1 id="countryName">Explore <span>Country</span></h1>
-      <p id="region">Discover useful resources and services.</p>
+      <h1 id="countryName">Country Portal</h1>
+      <p id="countryDescription">Explore useful websites and services.</p>
+      <span class="tag" id="region">VYRO COUNTRY DIRECTORY</span>
     </div>
   </div>
 </section>
 
-<main class="content">
+<main class="container">
 
-  <div class="section-title">
-    <h2>Explore <span style="color:#e50914">Categories</span></h2>
-    <p>Find useful websites and services for this country.</p>
+  <h2 class="section-title">Explore Categories</h2>
+  <p class="section-subtitle">
+    Discover useful websites and services available for this country.
+  </p>
+
+  <div class="category-grid" id="categoryGrid"></div>
+
+  <h2 class="section-title" id="resourceHeading">Popular Websites</h2>
+  <p class="section-subtitle" id="resourceSubtitle">
+    Explore useful online resources.
+  </p>
+
+  <div class="search-area">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search websites, services or categories..."
+      aria-label="Search websites"
+    >
   </div>
 
-  <div class="categories">
-    <div class="category">
-      <div class="emoji">💼</div>
-      <h3>Jobs & Careers</h3>
-      <p>Explore employment websites, career opportunities and job portals.</p>
-      <a href="jobs.html">Explore Jobs →</a>
-    </div>
-
-    <div class="category">
-      <div class="emoji">🏛️</div>
-      <h3>Government</h3>
-      <p>Find public services and government information.</p>
-      <a href="government.html">Explore Government →</a>
-    </div>
-
-    <div class="category">
-      <div class="emoji">🎓</div>
-      <h3>Education</h3>
-      <p>Discover universities, online courses and scholarships.</p>
-      <a href="education.html">Explore Education →</a>
-    </div>
-
-    <div class="category">
-      <div class="emoji">✈️</div>
-      <h3>Travel & Booking</h3>
-      <p>Discover flights, hotels, buses, trains and travel services.</p>
-      <a href="booking.html">Explore Travel →</a>
-    </div>
-
-    <div class="category">
-      <div class="emoji">🛍️</div>
-      <h3>Shopping</h3>
-      <p>Explore online stores and shopping platforms.</p>
-      <a href="shopping.html">Explore Shopping →</a>
-    </div>
-
-    <div class="category">
-      <div class="emoji">💳</div>
-      <h3>Finance & Services</h3>
-      <p>Discover banking, payments and everyday digital services.</p>
-      <a href="finance.html">Explore Finance →</a>
-    </div>
-  </div>
-
-  <div class="resource-section">
-    <div class="section-title">
-      <h2>Useful <span style="color:#e50914">Websites</span></h2>
-      <p id="resourceDescription">
-        Explore selected country-related websites.
-      </p>
-    </div>
-
-    <div class="resource-grid" id="resourceGrid"></div>
-  </div>
-
-  <div class="notice">
-    <strong>Important information:</strong>
-    VYRO is an independent website discovery platform.
-    External websites are operated by their respective organizations.
-    Always check official eligibility, fees, location requirements and
-    website authenticity before using any service.
-  </div>
+  <div class="resource-grid" id="resourceGrid"></div>
 
 </main>
 
 <footer>
   <p>© 2026 VYRO — Your World of Websites</p>
-  <p><a href="index.html">Home</a> ·
-  <a href="country.html">All Countries</a> ·
-  <a href="affiliate-disclosure.html">Affiliate Disclosure</a></p>
+  <br>
+  <a href="index.html">Home</a>
+  <a href="country.html">Countries</a>
+  <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
 </footer>
 
 <script>
+const categories = [
+  {id:"government",name:"Government",icon:"🏛️"},
+  {id:"jobs",name:"Jobs & Careers",icon:"💼"},
+  {id:"shopping",name:"Shopping",icon:"🛍️"},
+  {id:"education",name:"Education",icon:"🎓"},
+  {id:"travel",name:"Travel & Booking",icon:"✈️"},
+  {id:"banking",name:"Banking & Finance",icon:"🏦"},
+  {id:"healthcare",name:"Healthcare",icon:"🏥"},
+  {id:"food",name:"Food Delivery",icon:"🍔"},
+  {id:"technology",name:"Technology",icon:"💻"},
+  {id:"property",name:"Property",icon:"🏠"},
+  {id:"transport",name:"Transport",icon:"🚘"},
+  {id:"freelancing",name:"Freelancing",icon:"🌐"}
+];
+
 const countryData = {
-"India":{
-flag:"🇮🇳",region:"Asia",
-description:"Government, education and useful websites for India.",
-resources:[
-["National Portal of India","Government information","https://www.india.gov.in/"],
-["MyGov India","Citizen participation portal","https://www.mygov.in/"],
-["UIDAI","Aadhaar services","https://uidai.gov.in/"],
-["DigiLocker","Digital documents","https://www.digilocker.gov.in/"],
-["Passport Seva","Passport services","https://www.passportindia.gov.in/"],
-["National Career Service","Employment services","https://www.ncs.gov.in/"],
-["UPSC","Civil services examinations","https://upsc.gov.in/"],
-["National Scholarship Portal","Scholarship information","https://scholarships.gov.in/"]
-]},
-"United States":{
-flag:"🇺🇸",region:"North America",
-description:"Government, employment and education resources for the United States.",
-resources:[
-["USA.gov","Official government information","https://www.usa.gov/"],
-["USAJOBS","Federal government jobs","https://www.usajobs.gov/"],
-["IRS","Tax information and services","https://www.irs.gov/"],
-["Social Security Administration","Social security services","https://www.ssa.gov/"],
-["College Board","College and exam information","https://www.collegeboard.org/"],
-["EducationUSA","Study in the USA","https://educationusa.state.gov/"]
-]},
-"United Kingdom":{
-flag:"🇬🇧",region:"Europe",
-description:"Official public services, jobs and education resources for the UK.",
-resources:[
-["GOV.UK","Official government services","https://www.gov.uk/"],
-["Find a Job","Government job search","https://findajob.dwp.gov.uk/"],
-["Civil Service Jobs","Public sector careers","https://www.civilservicejobs.service.gov.uk/"],
-["UCAS","University applications","https://www.ucas.com/"],
-["Study UK","Study opportunities","https://study-uk.britishcouncil.org/"]
-]},
-"Canada":{
-flag:"🇨🇦",region:"North America",
-description:"Canadian government, jobs and education resources.",
-resources:[
-["Canada.ca","Official government portal","https://www.canada.ca/"],
-["Job Bank","Employment opportunities","https://www.jobbank.gc.ca/"],
-["IRCC","Immigration information","https://www.canada.ca/en/immigration-refugees-citizenship.html"],
-["EduCanada","Study in Canada","https://www.educanada.ca/"]
-]},
-"Australia":{
-flag:"🇦🇺",region:"Oceania",
-description:"Australian government, employment and education resources.",
-resources:[
-["Australia.gov.au","Government information","https://www.australia.gov.au/"],
-["APS Jobs","Australian public service jobs","https://www.apsjobs.gov.au/"],
-["myGov","Government online services","https://my.gov.au/"],
-["Study Australia","Study opportunities","https://www.studyaustralia.gov.au/"]
-]},
-"Germany":{
-flag:"🇩🇪",region:"Europe",
-description:"German public services, career and education resources.",
-resources:[
-["Federal Government","Government information","https://www.bundesregierung.de/"],
-["Federal Employment Agency","Employment services","https://www.arbeitsagentur.de/"],
-["Make it in Germany","Working in Germany","https://www.make-it-in-germany.com/"],
-["DAAD","Study and scholarships","https://www.daad.de/"]
-]},
-"United Arab Emirates":{
-flag:"🇦🇪",region:"Asia",
-description:"UAE government, employment and education resources.",
-resources:[
-["UAE Government","Official government portal","https://u.ae/"],
-["ICP","Identity and residency services","https://icp.gov.ae/"],
-["MOHRE","Labour and employment services","https://www.mohre.gov.ae/"]
-]},
 
-"Japan":{
-flag:"🇯🇵",region:"Asia",
-description:"Japanese government, immigration and education resources.",
-resources:[
-["JapanGov","Government information","https://www.japan.go.jp/"],
-["MOFA Japan","Foreign affairs","https://www.mofa.go.jp/"],
-["JETRO","Business and investment information","https://www.jetro.go.jp/"],
-["Study in Japan","Education information","https://www.studyinjapan.go.jp/"]
-]},
+  "India": {
+    flag:"🇮🇳",
+    region:"South Asia",
+    description:"Discover India's official portals, jobs, shopping, education and everyday services.",
+    resources:{
 
-"China":{
-flag:"🇨🇳",region:"Asia",
-description:"Government information and public resources for China.",
-resources:[
-["Chinese Government Portal","Official government information","https://english.www.gov.cn/"]
-]},
+      government:[
+        ["National Portal of India","Official government information and public services.","https://www.india.gov.in/"],
+        ["DigiLocker","Access and store digital documents.","https://www.digilocker.gov.in/"],
+        ["UIDAI","Official Aadhaar services and information.","https://uidai.gov.in/"],
+        ["Passport Seva","Passport application and related services.","https://www.passportindia.gov.in/"],
+        ["Income Tax India","Official income tax portal.","https://www.incometax.gov.in/"],
+        ["MyGov India","Government initiatives and citizen participation.","https://www.mygov.in/"]
+      ],
 
-"Pakistan":{
-flag:"🇵🇰",region:"Asia",
-description:"Government, employment and higher education resources for Pakistan.",
-resources:[
-["Government of Pakistan","National government portal","https://pakistan.gov.pk/"],
-["National Job Portal","Federal public sector job listings","https://njp.gov.pk/"],
-["Higher Education Commission","Higher education and scholarships","https://www.hec.gov.pk/english/Pages/default.aspx"]
-]},
+      jobs:[
+        ["National Career Service","Government-supported career and employment portal.","https://www.ncs.gov.in/"],
+        ["UPSC","Civil services and other recruitment examinations.","https://upsc.gov.in/"],
+        ["SSC","Staff Selection Commission examinations and notices.","https://ssc.gov.in/"],
+        ["Indian Railways Recruitment","Railway recruitment information and notices.","https://www.rrbapply.gov.in/"],
+        ["LinkedIn Jobs","Explore professional job opportunities.","https://www.linkedin.com/jobs/"],
+        ["Indeed India","Search employment opportunities across India.","https://in.indeed.com/"]
+      ],
 
-"Bangladesh":{
-flag:"🇧🇩",region:"Asia",
-description:"Government information and public services for Bangladesh.",
-resources:[
-["Bangladesh National Portal","Government information","https://bangladesh.gov.bd/"]
-]},
+      shopping:[
+        ["Amazon India","Online shopping across multiple product categories.","https://www.amazon.in/"],
+        ["Flipkart","Electronics, fashion and everyday shopping.","https://www.flipkart.com/"],
+        ["Myntra","Fashion, clothing and accessories.","https://www.myntra.com/"],
+        ["AJIO","Fashion and lifestyle shopping.","https://www.ajio.com/"],
+        ["Nykaa","Beauty, skincare and personal care products.","https://www.nykaa.com/"],
+        ["Croma","Electronics and technology products.","https://www.croma.com/"]
+      ],
 
-"Nepal":{
-flag:"🇳🇵",region:"Asia",
-description:"Foreign affairs and government information for Nepal.",
-resources:[
-["Ministry of Foreign Affairs","Official foreign affairs information","https://www.mofa.gov.np/"]
-]},
+      education:[
+        ["SWAYAM","Government-supported online learning courses.","https://swayam.gov.in/"],
+        ["National Scholarship Portal","Scholarship information and applications.","https://scholarships.gov.in/"],
+        ["NTA","National testing and examination information.","https://nta.ac.in/"],
+        ["IGNOU","Open and distance learning programmes.","https://www.ignou.ac.in/"],
+        ["Khan Academy","Free educational lessons and practice.","https://www.khanacademy.org/"],
+        ["NPTEL","Online courses from Indian institutions.","https://nptel.ac.in/"]
+      ],
 
-"Bhutan":{
-flag:"🇧🇹",region:"Asia",
-description:"Government information and public services for Bhutan.",
-resources:[
-["National Portal of Bhutan","Government information","https://www.gov.bt/"]
-]},
+      travel:[
+        ["IRCTC","Official Indian railway ticket booking.","https://www.irctc.co.in/"],
+        ["RedBus","Search and book bus journeys.","https://www.redbus.in/"],
+        ["MakeMyTrip","Explore flights, hotels and travel services.","https://www.makemytrip.com/"],
+        ["Goibibo","Travel and hotel booking services.","https://www.goibibo.com/"],
+        ["Skyscanner","Compare flight options and prices.","https://www.skyscanner.co.in/"],
+        ["Booking.com","Explore accommodation options.","https://www.booking.com/"]
+      ],
 
-"Sri Lanka":{
-flag:"🇱🇰",region:"Asia",
-description:"Government information and public services for Sri Lanka.",
-resources:[
-["Government of Sri Lanka","National government portal","https://www.gov.lk/"]
-]},
+      banking:[
+        ["State Bank of India","Official banking and financial services.","https://sbi.co.in/"],
+        ["HDFC Bank","Personal and business banking services.","https://www.hdfcbank.com/"],
+        ["ICICI Bank","Banking, cards and financial services.","https://www.icicibank.com/"],
+        ["RBI","Reserve Bank of India's official website.","https://www.rbi.org.in/"],
+        ["PhonePe","Digital payments and financial services.","https://www.phonepe.com/"],
+        ["Paytm","Digital payment and financial services.","https://paytm.com/"]
+      ],
 
-"Maldives":{
-flag:"🇲🇻",region:"Asia",
-description:"Government information and public services for Maldives.",
-resources:[
-["Government of Maldives","National government portal","https://www.gov.mv/"]
-]},
+      healthcare:[
+        ["National Health Portal","Public health information and resources.","https://www.nhp.gov.in/"],
+        ["eSanjeevani","Government telemedicine platform.","https://esanjeevani.mohfw.gov.in/"],
+        ["Ayushman Bharat","Official health scheme information.","https://pmjay.gov.in/"],
+        ["WHO India","World Health Organization India information.","https://www.who.int/india"]
+      ],
 
-"Singapore":{
-flag:"🇸🇬",region:"Asia",
-description:"Government information and digital public services for Singapore.",
-resources:[
-["Gov.sg","Government information","https://www.gov.sg/"]
-]},
+      food:[
+        ["Zomato","Discover restaurants and food delivery options.","https://www.zomato.com/"],
+        ["Swiggy","Explore food delivery and restaurant services.","https://www.swiggy.com/"]
+      ],
 
-"Malaysia":{
-flag:"🇲🇾",region:"Asia",
-description:"Government information and public services for Malaysia.",
-resources:[
-["MyGOV Malaysia","Government services portal","https://www.malaysia.gov.my/"]
-]},
+      technology:[
+        ["C-DAC","Advanced computing and technology information.","https://www.cdac.in/"],
+        ["Digital India","Government digital transformation initiatives.","https://www.digitalindia.gov.in/"],
+        ["GitHub","Explore software development and coding projects.","https://github.com/"]
+      ],
 
-"Indonesia":{
-flag:"🇮🇩",region:"Asia",
-description:"Government information and public resources for Indonesia.",
-resources:[
-["Indonesia Government Portal","Government information","https://www.indonesia.go.id/"]
-]}
-,
-"Thailand":{
-flag:"🇹🇭",region:"Asia",
-description:"Government and public information for Thailand.",
-resources:[
-["Thai Government","Government information","https://www.thaigov.go.th/"]
-]},
+      property:[
+        ["99acres","Explore property listings across India.","https://www.99acres.com/"],
+        ["MagicBricks","Search residential and commercial properties.","https://www.magicbricks.com/"],
+        ["Housing.com","Explore homes and property listings.","https://housing.com/"]
+      ],
 
-"Philippines":{
-flag:"🇵🇭",region:"Asia",
-description:"Government and public services for the Philippines.",
-resources:[
-["Official Gazette","Government information","https://www.officialgazette.gov.ph/"],
-["Civil Service Commission","Public service information","https://www.csc.gov.ph/"]
-]},
+      transport:[
+        ["Indian Railways","Railway information and services.","https://indianrailways.gov.in/"],
+        ["Delhi Metro","Delhi Metro official information.","https://delhimetrorail.com/"],
+        ["NHAI","National highway authority information.","https://nhai.gov.in/"]
+      ],
 
-"Vietnam":{
-flag:"🇻🇳",region:"Asia",
-description:"Government information and public resources for Vietnam.",
-resources:[
-["Government Portal","Official government information","https://en.baochinhphu.vn/"]
-]},
+      freelancing:[
+        ["Fiverr","Explore freelance services and opportunities.","https://www.fiverr.com/"],
+        ["Upwork","Connect with clients and freelance projects.","https://www.upwork.com/"],
+        ["Freelancer","Explore online freelance projects.","https://www.freelancer.com/"],
+        ["Behance","Showcase creative portfolios and projects.","https://www.behance.net/"]
+      ]
+    }
+  },
 
-"South Korea":{
-flag:"🇰🇷",region:"Asia",
-description:"Government, immigration and education resources for South Korea.",
-resources:[
-["Korea.net","Government information","https://www.korea.net/"],
-["Study in Korea","International education information","https://www.studyinkorea.go.kr/"],
-["Hi Korea","Immigration services","https://www.hikorea.go.kr/"]
-]},
+  "United States": {
+    flag:"🇺🇸",
+    region:"North America",
+    description:"Explore useful official portals, services and websites in the United States.",
+    resources:{
+      government:[
+        ["USA.gov","Official US government information and services.","https://www.usa.gov/"],
+        ["IRS","Official tax information and services.","https://www.irs.gov/"],
+        ["Social Security","Social Security Administration services.","https://www.ssa.gov/"]
+      ],
+      jobs:[
+        ["USAJOBS","Official US federal government job portal.","https://www.usajobs.gov/"],
+        ["Indeed","Search jobs across the United States.","https://www.indeed.com/"],
+        ["LinkedIn Jobs","Explore professional job opportunities.","https://www.linkedin.com/jobs/"]
+      ],
+      shopping:[
+        ["Amazon US","Online shopping and product discovery.","https://www.amazon.com/"],
+        ["Walmart","Retail shopping and everyday products.","https://www.walmart.com/"],
+        ["Target","Shopping across home, fashion and electronics.","https://www.target.com/"],
+        ["Best Buy","Electronics and technology shopping.","https://www.bestbuy.com/"]
+      ],
+      education:[
+        ["Federal Student Aid","Official student financial aid information.","https://studentaid.gov/"],
+        ["College Board","College planning and examination resources.","https://www.collegeboard.org/"],
+        ["MIT OpenCourseWare","Free educational course materials.","https://ocw.mit.edu/"]
+      ],
+      travel:[
+        ["Amtrak","Passenger train travel information and booking.","https://www.amtrak.com/"],
+        ["Greyhound","Intercity bus travel services.","https://www.greyhound.com/"],
+        ["Booking.com","Explore accommodation options.","https://www.booking.com/"]
+      ],
+      banking:[
+        ["Bank of America","Banking and financial services.","https://www.bankofamerica.com/"],
+        ["Chase","Personal and business banking.","https://www.chase.com/"]
+      ],
+      healthcare:[
+        ["HealthCare.gov","Official health insurance marketplace.","https://www.healthcare.gov/"],
+        ["CDC","Public health information and resources.","https://www.cdc.gov/"]
+      ],
+      food:[
+        ["DoorDash","Restaurant discovery and food delivery.","https://www.doordash.com/"],
+        ["Uber Eats","Explore restaurant delivery options.","https://www.ubereats.com/"]
+      ],
+      technology:[
+        ["USA.gov Technology","Government technology information.","https://www.usa.gov/"],
+        ["GitHub","Software development and coding projects.","https://github.com/"]
+      ],
+      property:[
+        ["Zillow","Explore property listings and housing information.","https://www.zillow.com/"],
+        ["Realtor.com","Search homes and property listings.","https://www.realtor.com/"]
+      ],
+      transport:[
+        ["Amtrak","Rail travel information.","https://www.amtrak.com/"],
+        ["Greyhound","Bus travel services.","https://www.greyhound.com/"]
+      ],
+      freelancing:[
+        ["Upwork","Freelance projects and client connections.","https://www.upwork.com/"],
+        ["Fiverr","Explore freelance services.","https://www.fiverr.com/"]
+      ]
+    }
+  },
 
-"North Korea":{
-flag:"🇰🇵",region:"Asia",
-description:"Limited publicly accessible international information.",
-resources:[
-["United Nations","International country information","https://www.un.org/"]
-]},
+  "United Kingdom": {
+    flag:"🇬🇧",
+    region:"Europe",
+    description:"Explore official UK services, employment, education and shopping websites.",
+    resources:{
+      government:[
+        ["GOV.UK","Official UK government services and information.","https://www.gov.uk/"],
+        ["HMRC","Tax and customs information.","https://www.gov.uk/government/organisations/hm-revenue-customs"],
+        ["NHS","Official National Health Service information.","https://www.nhs.uk/"]
+      ],
+      jobs:[
+        ["Find a Job","UK government job search service.","https://www.gov.uk/find-a-job"],
+        ["Civil Service Jobs","UK civil service vacancies.","https://www.civilservicejobs.service.gov.uk/"],
+        ["Indeed UK","Search jobs across the UK.","https://uk.indeed.com/"]
+      ],
+      shopping:[
+        ["Amazon UK","Online shopping and product discovery.","https://www.amazon.co.uk/"],
+        ["Argos","Home, electronics and general retail.","https://www.argos.co.uk/"],
+        ["ASOS","Fashion and clothing shopping.","https://www.asos.com/"],
+        ["John Lewis","Home, fashion and lifestyle products.","https://www.johnlewis.com/"]
+      ],
+      education:[
+        ["UCAS","University application and course information.","https://www.ucas.com/"],
+        ["Open University","Distance learning and education.","https://www.open.ac.uk/"],
+        ["Chevening","UK government scholarship programme.","https://www.chevening.org/"]
+      ],
+      travel:[
+        ["National Rail","Train journey information and tickets.","https://www.nationalrail.co.uk/"],
+        ["Trainline","Explore train and coach journeys.","https://www.thetrainline.com/"],
+        ["National Express","Coach travel services.","https://www.nationalexpress.com/"]
+      ],
+      banking:[
+        ["Barclays","Banking and financial services.","https://www.barclays.co.uk/"],
+        ["HSBC UK","Personal and business banking.","https://www.hsbc.co.uk/"]
+      ],
+      healthcare:[
+        ["NHS","Health information and NHS services.","https://www.nhs.uk/"],
+        ["GOV.UK Health","Government health information.","https://www.gov.uk/health"]
+      ],
+      food:[
+        ["Deliveroo","Restaurant and food delivery.","https://deliveroo.co.uk/"],
+        ["Just Eat","Restaurant discovery and delivery.","https://www.just-eat.co.uk/"]
+      ],
+      technology:[
+        ["GOV.UK Digital","Government digital services.","https://www.gov.uk/"],
+        ["GitHub","Software development resources.","https://github.com/"]
+      ],
+      property:[
+        ["Rightmove","Explore UK property listings.","https://www.rightmove.co.uk/"],
+        ["Zoopla","Property search and housing information.","https://www.zoopla.co.uk/"]
+      ],
+      transport:[
+        ["National Rail","Rail travel information.","https://www.nationalrail.co.uk/"],
+        ["Transport for London","London public transport information.","https://tfl.gov.uk/"]
+      ],
+      freelancing:[
+        ["Upwork","Freelance projects and opportunities.","https://www.upwork.com/"],
+        ["Fiverr","Explore freelance services.","https://www.fiverr.com/"]
+      ]
+    }
+  },
 
-"Myanmar":{
-flag:"🇲🇲",region:"Asia",
-description:"International and regional information about Myanmar.",
-resources:[
-["ASEAN","Regional information","https://asean.org/"],
-["United Nations","International information","https://www.un.org/"]
-]},
+  "Canada": {
+    flag:"🇨🇦",
+    region:"North America",
+    description:"Explore Canadian government services, employment, education and more.",
+    resources:{
+      government:[
+        ["Canada.ca","Official Government of Canada portal.","https://www.canada.ca/"],
+        ["IRCC","Immigration and citizenship information.","https://www.canada.ca/en/immigration-refugees-citizenship.html"],
+        ["CRA","Canada Revenue Agency services.","https://www.canada.ca/en/revenue-agency.html"]
+      ],
+      jobs:[
+        ["Job Bank","Official Canadian job search portal.","https://www.jobbank.gc.ca/"],
+        ["GC Jobs","Federal government employment opportunities.","https://www.canada.ca/en/services/jobs/opportunities/government.html"],
+        ["Indeed Canada","Search jobs across Canada.","https://ca.indeed.com/"]
+      ],
+      shopping:[
+        ["Amazon Canada","Online shopping.","https://www.amazon.ca/"],
+        ["Walmart Canada","Retail and everyday shopping.","https://www.walmart.ca/"],
+        ["Best Buy Canada","Electronics and technology products.","https://www.bestbuy.ca/"]
+      ],
+      education:[
+        ["EduCanada","Study in Canada information.","https://www.educanada.ca/"],
+        ["Universities Canada","Canadian university information.","https://www.univcan.ca/"],
+        ["Scholarships Canada","Explore scholarship information.","https://www.scholarshipscanada.com/"]
+      ],
+      travel:[
+        ["VIA Rail","Canadian passenger rail travel.","https://www.viarail.ca/"],
+        ["Air Canada","Air travel and booking.","https://www.aircanada.com/"],
+        ["Booking.com","Explore accommodation options.","https://www.booking.com/"]
+      ],
+      banking:[
+        ["RBC","Banking and financial services.","https://www.rbc.com/"],
+        ["TD Canada Trust","Canadian banking services.","https://www.td.com/"]
+      ],
+      healthcare:[
+        ["Health Canada","Official Canadian health information.","https://www.canada.ca/en/health-canada.html"],
+        ["Public Health Agency","Public health resources.","https://www.canada.ca/en/public-health.html"]
+      ],
+      food:[
+        ["DoorDash Canada","Restaurant delivery services.","https://www.doordash.com/"],
+        ["Uber Eats Canada","Food delivery options.","https://www.ubereats.com/"]
+      ],
+      technology:[
+        ["Canada.ca Technology","Government technology information.","https://www.canada.ca/"],
+        ["GitHub","Software development resources.","https://github.com/"]
+      ],
+      property:[
+        ["REALTOR.ca","Canadian property listings.","https://www.realtor.ca/"],
+        ["Zillow","Property discovery and housing information.","https://www.zillow.com/"]
+      ],
+      transport:[
+        ["VIA Rail","Rail travel information.","https://www.viarail.ca/"],
+        ["GO Transit","Regional public transport information.","https://www.gotransit.com/"]
+      ],
+      freelancing:[
+        ["Upwork","Freelance projects and opportunities.","https://www.upwork.com/"],
+        ["Fiverr","Explore freelance services.","https://www.fiverr.com/"]
+      ]
+    }
+  },
 
-"Cambodia":{
-flag:"🇰🇭",region:"Asia",
-description:"Government information and public resources for Cambodia.",
-resources:[
-["Cambodia Government","Government portal","https://www.gov.kh/"]
-]},
+  "Australia": {
+    flag:"🇦🇺",
+    region:"Oceania",
+    description:"Explore Australian government, jobs, education and everyday services.",
+    resources:{
+      government:[
+        ["Australia.gov.au","Australian government information.","https://www.australia.gov.au/"],
+        ["myGov","Access linked Australian government services.","https://my.gov.au/"],
+        ["Services Australia","Government payments and services.","https://www.servicesaustralia.gov.au/"]
+      ],
+      jobs:[
+        ["Workforce Australia","Australian employment services.","https://www.workforceaustralia.gov.au/"],
+        ["APS Jobs","Australian Public Service vacancies.","https://www.apsjobs.gov.au/"],
+        ["SEEK","Explore Australian job opportunities.","https://www.seek.com.au/"]
+      ],
+      shopping:[
+        ["Amazon Australia","Online shopping.","https://www.amazon.com.au/"],
+        ["Kmart Australia","Retail and everyday shopping.","https://www.kmart.com.au/"],
+        ["JB Hi-Fi","Electronics and entertainment products.","https://www.jbhifi.com.au/"]
+      ],
+      education:[
+        ["Study Australia","Official study information for Australia.","https://www.studyaustralia.gov.au/"],
+        ["Tertiary Admission Centres","University admission information.","https://www.education.gov.au/"]
+      ],
+      travel:[
+        ["Transport NSW","Transport information and trip planning.","https://transportnsw.info/"],
+        ["Qantas","Flights and travel services.","https://www.qantas.com/"],
+        ["Booking.com","Accommodation discovery.","https://www.booking.com/"]
+      ],
+      banking:[
+        ["Commonwealth Bank","Banking and financial services.","https://www.commbank.com.au/"],
+        ["ANZ","Australian banking services.","https://www.anz.com.au/"]
+      ],
+      healthcare:[
+        ["Healthdirect Australia","Health information and services.","https://www.healthdirect.gov.au/"],
+        ["Health.gov.au","Australian government health information.","https://www.health.gov.au/"]
+      ],
+      food:[
+        ["Menulog","Restaurant and food delivery.","https://www.menulog.com.au/"],
+        ["Uber Eats","Food delivery services.","https://www.ubereats.com/"]
+      ],
+      technology:[
+        ["Digital Transformation Agency","Australian government digital services.","https://www.dta.gov.au/"],
+        ["GitHub","Software development resources.","https://github.com/"]
+      ],
+      property:[
+        ["realestate.com.au","Australian property listings.","https://www.realestate.com.au/"],
+        ["Domain","Property search and listings.","https://www.domain.com.au/"]
+      ],
+      transport:[
+        ["Transport NSW","Public transport information.","https://transportnsw.info/"],
+        ["PTV Victoria","Public transport information for Victoria.","https://www.ptv.vic.gov.au/"]
+      ],
+      freelancing:[
+        ["Upwork","Freelance projects.","https://www.upwork.com/"],
+        ["Fiverr","Freelance services.","https://www.fiverr.com/"]
+      ]
+    }
+  },
 
-"Laos":{
-flag:"🇱🇦",region:"Asia",
-description:"Government and international information for Laos.",
-resources:[
-["Lao Government","Government information","https://www.gov.la/"]
-]},
+  "Germany": {
+    flag:"🇩🇪",
+    region:"Europe",
+    description:"Explore Germany's government portals, jobs, education and services.",
+    resources:{
+      government:[
+        ["Federal Government","Official German federal government information.","https://www.bundesregierung.de/"],
+        ["Federal Portal","German administrative services and information.","https://verwaltung.bund.de/"],
+        ["Make it in Germany","Information for skilled workers.","https://www.make-it-in-germany.com/"]
+      ],
+      jobs:[
+        ["Federal Employment Agency","Official employment services.","https://www.arbeitsagentur.de/"],
+        ["Make it in Germany Jobs","Job information for skilled workers.","https://www.make-it-in-germany.com/"],
+        ["StepStone","Explore German job opportunities.","https://www.stepstone.de/"]
+      ],
+      shopping:[
+        ["Amazon Germany","Online shopping.","https://www.amazon.de/"],
+        ["OTTO","Retail and online shopping.","https://www.otto.de/"],
+        ["MediaMarkt","Electronics and technology shopping.","https://www.mediamarkt.de/"]
+      ],
+      education:[
+        ["DAAD","German academic exchange and study information.","https://www.daad.de/"],
+        ["Study in Germany","Information for international students.","https://www.study-in-germany.de/"],
+        ["Hochschulkompass","German higher education information.","https://www.hochschulkompass.de/"]
+      ],
+      travel:[
+        ["Deutsche Bahn","Train information and booking.","https://www.bahn.de/"],
+        ["FlixBus","Intercity bus travel.","https://www.flixbus.com/"],
+        ["Lufthansa","Flights and travel services.","https://www.lufthansa.com/"]
+      ],
+      banking:[
+        ["Deutsche Bank","Banking and financial services.","https://www.deutsche-bank.de/"],
+        ["Commerzbank","German banking services.","https://www.commerzbank.de/"]
+      ],
+      healthcare:[
+        ["Federal Ministry of Health","Official German health information.","https://www.bundesgesundheitsministerium.de/"],
+        ["gesund.bund.de","German health information portal.","https://gesund.bund.de/"]
+      ],
+      food:[
+        ["Lieferando","Restaurant and food delivery.","https://www.lieferando.de/"],
+        ["Wolt","Food and local delivery services.","https://wolt.com/"]
+      ],
+      technology:[
+        ["Federal Digital Services","German government digital information.","https://www.bundesregierung.de/"],
+        ["GitHub","Software development resources.","https://github.com/"]
+      ],
+      property:[
+        ["ImmobilienScout24","German property listings.","https://www.immobilienscout24.de/"],
+        ["Immowelt","Property search and listings.","https://www.immowelt.de/"]
+      ],
+      transport:[
+        ["Deutsche Bahn","Railway information and tickets.","https://www.bahn.de/"],
+        ["BVG","Berlin public transport information.","https://www.bvg.de/"]
+      ],
+      freelancing:[
+        ["Upwork","Freelance opportunities.","https://www.upwork.com/"],
+        ["Fiverr","Explore freelance services.","https://www.fiverr.com/"]
+      ]
+    }
+  },
 
-"Brunei":{
-flag:"🇧🇳",region:"Asia",
-description:"Government and public service information for Brunei.",
-resources:[
-["Brunei Government","Official government portal","https://www.gov.bn/"]
-]},
+  "United Arab Emirates": {
+    flag:"🇦🇪",
+    region:"Middle East",
+    description:"Explore UAE government portals, jobs, shopping and services.",
+    resources:{
+      government:[
+        ["UAE Government Portal","Official UAE government information.","https://u.ae/"],
+        ["ICP","Identity, citizenship and residency services.","https://icp.gov.ae/"],
+        ["MOHRE","Ministry of Human Resources and Emiratisation.","https://www.mohre.gov.ae/"]
+      ],
+      jobs:[
+        ["Bayt","Explore jobs across the Middle East.","https://www.bayt.com/"],
+        ["Naukrigulf","Search Gulf employment opportunities.","https://www.naukrigulf.com/"],
+        ["LinkedIn Jobs","Explore professional vacancies.","https://www.linkedin.com/jobs/"]
+      ],
+      shopping:[
+        ["Amazon UAE","Online shopping.","https://www.amazon.ae/"],
+        ["Noon","Retail and online shopping.","https://www.noon.com/uae-en/"],
+        ["Carrefour UAE","Grocery and general shopping.","https://www.carrefouruae.com/"]
+      ],
+      education:[
+        ["UAE Ministry of Education","Official education information.","https://www.moe.gov.ae/"],
+        ["Study in UAE","Explore UAE higher education information.","https://www.moe.gov.ae/"]
+      ],
+      travel:[
+        ["Emirates","Flights and travel services.","https://www.emirates.com/"],
+        ["Etihad Airways","Flight booking and travel information.","https://www.etihad.com/"],
+        ["RTA Dubai","Dubai transport and travel services.","https://www.rta.ae/"]
+      ],
+      banking:[
+        ["Emirates NBD","Banking and financial services.","https://www.emiratesnbd.com/"],
+        ["First Abu Dhabi Bank","UAE banking services.","https://www.bankfab.com/"]
+      ],
+      healthcare:[
+        ["UAE Ministry of Health","Official health information.","https://mohap.gov.ae/"],
+        ["Dubai Health Authority","Dubai health services.","https://www.dha.gov.ae/"]
+      ],
+      food:[
+        ["Talabat UAE","Restaurant and food delivery.","https://www.talabat.com/uae"],
+        ["Deliveroo UAE","Food delivery services.","https://deliveroo.ae/"]
+      ],
+      technology:[
+        ["UAE Digital Government","Digital government services.","https://u.ae/"],
+        ["GitHub","Software development resources.","https://github.com/"]
+      ],
+      property:[
+        ["Property Finder","UAE property listings.","https://www.propertyfinder.ae/"],
+        ["Bayut","Property search in the UAE.","https://www.bayut.com/"]
+      ],
+      transport:[
+        ["RTA Dubai","Dubai public transport services.","https://www.rta.ae/"],
+        ["Abu Dhabi Mobility","Abu Dhabi transport information.","https://admobility.gov.ae/"]
+      ],
+      freelancing:[
+        ["Upwork","Freelance projects.","https://www.upwork.com/"],
+        ["Fiverr","Freelance services.","https://www.fiverr.com/"]
+      ]
+    }
+  },
 
-"Timor-Leste":{
-flag:"🇹🇱",region:"Asia",
-description:"Government information and public resources for Timor-Leste.",
-resources:[
-["Government of Timor-Leste","Government portal","https://timor-leste.gov.tl/"]
-]}
-"Afghanistan":{
-flag:"🇦🇫",region:"Asia",
-description:"Government information and public resources for Afghanistan.",
-resources:[
-["Afghanistan National Portal","Government information portal","https://afg.gov.af/"]
-]},
-
-"Armenia":{
-flag:"🇦🇲",region:"Asia",
-description:"Government and digital public services for Armenia.",
-resources:[
-["Armenian E-Government","Digital government services","https://www.e-gov.am/"],
-["Government of Armenia","Government information","https://www.gov.am/"]
-]},
-
-"Azerbaijan":{
-flag:"🇦🇿",region:"Asia",
-description:"Government and digital public services for Azerbaijan.",
-resources:[
-["E-Gov Azerbaijan","Electronic government services","https://www.e-gov.az/"],
-["MyGov Azerbaijan","Digital public services","https://my.gov.az/"],
-["Azerbaijan Government","Government information","https://www.azerbaijan.az/"]
-]},
-
-"Bahrain":{
-flag:"🇧🇭",region:"Asia",
-description:"Government services and public information for Bahrain.",
-resources:[
-["Bahrain National Portal","Government services","https://www.bahrain.bh/"]
-]},
-
-"Georgia":{
-flag:"🇬🇪",region:"Asia",
-description:"Government and online public services for Georgia.",
-resources:[
-["My.gov.ge","Unified government e-services","https://www.my.gov.ge/en-us"],
-["Government of Georgia","Government information","https://www.gov.ge/"]
-]},
-
-"Iraq":{
-flag:"🇮🇶",region:"Asia",
-description:"Government information and public resources for Iraq.",
-resources:[
-["Iraq Government Portal","Government information","https://gds.gov.iq/"],
-["Ministry of Foreign Affairs","Foreign affairs information","https://mofa.gov.iq/"]
-]},
-
-"Jordan":{
-flag:"🇯🇴",region:"Asia",
-description:"Government services and public information for Jordan.",
-resources:[
-["Jordan Government Portal","Government services","https://portal.jordan.gov.jo/"],
-["Ministry of Foreign Affairs","Foreign affairs information","https://www.mfa.gov.jo/"]
-]},
-
-"Kazakhstan":{
-flag:"🇰🇿",region:"Asia",
-description:"Government and public services for Kazakhstan.",
-resources:[
-["Government of Kazakhstan","Government information","https://www.gov.kz/"]
-]},
-
-"Kuwait":{
-flag:"🇰🇼",region:"Asia",
-description:"Government and digital services for Kuwait.",
-resources:[
-["Kuwait Government Online","Public e-services","https://www.e.gov.kw/"]
-]},
-
-"Kyrgyzstan":{
-flag:"🇰🇬",region:"Asia",
-description:"Government information and public resources for Kyrgyzstan.",
-resources:[
-["Government of Kyrgyzstan","Government information","https://www.gov.kg/"]
-]}
-"Iran":{
-flag:"🇮🇷",region:"Asia",
-description:"Government and public information for Iran.",
-resources:[
-["Iran Government Services","National digital services","https://my.gov.ir/"],
-["Ministry of Foreign Affairs","Foreign affairs information","https://en.mfa.gov.ir/"]
-]},
-
-"Israel":{
-flag:"🇮🇱",region:"Asia",
-description:"Government and public services for Israel.",
-resources:[
-["Israel Government Portal","Government information and services","https://www.gov.il/en"]
-]},
-
-"Lebanon":{
-flag:"🇱🇧",region:"Asia",
-description:"Government and public information for Lebanon.",
-resources:[
-["Dawlati","Public administration information","http://www.dawlati.gov.lb/"],
-["Lebanese Government","Government information","https://www.gov.lb/"]
-]},
-
-"Mongolia":{
-flag:"🇲🇳",region:"Asia",
-description:"Government and public information for Mongolia.",
-resources:[
-["Mongolia Government","Government information","https://www.gov.mn/"],
-["Ministry of Foreign Affairs","Foreign affairs information","https://mfa.gov.mn/"]
-]},
-
-"Oman":{
-flag:"🇴🇲",region:"Asia",
-description:"Government services and public information for Oman.",
-resources:[
-["Gov.om","Unified government services portal","https://gov.om/"],
-["Oman Government","Government information","https://www.oman.om/"]
-]},
-
-"Qatar":{
-flag:"🇶🇦",region:"Asia",
-description:"Government services and public information for Qatar.",
-resources:[
-["Hukoomi","Qatar e-government services","https://hukoomi.gov.qa/en"],
-["Ministry of Foreign Affairs","Foreign affairs information","https://mofa.gov.qa/en/"]
-]},
-
-"Saudi Arabia":{
-flag:"🇸🇦",region:"Asia",
-description:"Government services and public information for Saudi Arabia.",
-resources:[
-["National Platform","Saudi government services","https://my.gov.sa/en"],
-["Saudi Government","Government information","https://www.saudi.gov.sa/"]
-]},
-
-"Syria":{
-flag:"🇸🇾",region:"Asia",
-description:"Government and public information for Syria.",
-resources:[
-["Syrian E-Government","Government information portal","http://www.egov.sy/"]
-]},
-
-"Tajikistan":{
-flag:"🇹🇯",region:"Asia",
-description:"Government and public information for Tajikistan.",
-resources:[
-["President of Tajikistan","Official government information","https://president.tj/"],
-["Ministry of Foreign Affairs","Foreign affairs information","https://mfa.tj/"]
-]},
-
-"Turkmenistan":{
-flag:"🇹🇲",region:"Asia",
-description:"Government and public information for Turkmenistan.",
-resources:[
-["Turkmenistan Government","Government information","https://www.turkmenistan.gov.tm/"],
-["Ministry of Foreign Affairs","Foreign affairs information","https://www.mfa.gov.tm/"]
-]},
-"Palestine": [
-  ["Government Portal", "https://www.gov.ps/"],
-  ["Ministry of Foreign Affairs", "https://www.mofa.pna.ps/"]
-]},
-
-"Russia": [
-  ["Government Portal", "https://government.ru/en/"],
-  ["Public Services Portal", "https://www.gosuslugi.ru/"]
-]},
-
-"Türkiye": [
-  ["E-Government Portal", "https://www.turkiye.gov.tr/"],
-  ["Government Portal", "https://www.gov.tr/"]
-]},
-
-"Uzbekistan": [
-  ["Government Portal", "https://gov.uz/en"],
-  ["E-Government Services", "https://my.gov.uz/en"]
-]},
-
-"Yemen": [
-  ["Government Portal", "https://www.yemen.gov.ye/"]
-]},
-
-"Cyprus": [
-  ["Government Portal", "https://www.gov.cy/"]
-]}
-
-
-
-
+  "Japan": {
+    flag:"🇯🇵",
+    region:"East Asia",
+    description:"Explore Japan's government services, jobs, shopping and education portals.",
+    resources:{
+      government:[
+        ["Japan Government","Official government information.","https://www.japan.go.jp/"],
+        ["Ministry of Foreign Affairs","Foreign affairs and consular information.","https://www.mofa.go.jp/"],
+        ["Immigration Services Agency","Immigration-related information.","https://www.moj.go.jp/isa/"]
+      ],
+      jobs:[
+        ["Hello Work","Japanese public employment services.","https://www.hellowork.mhlw.go.jp/"],
+        ["JETRO","Business and investment information.","https://www.jetro.go.jp/"],
+        ["Daijob","Explore employment opportunities in Japan.","https://www.daijob.com/"]
+      ],
+      shopping:[
+        ["Amazon Japan","Online shopping.","https://www.amazon.co.jp/"],
+        ["Rakuten","Japanese online shopping marketplace.","https://www.rakuten.co.jp/"],
+        ["Mercari","Online marketplace.","https://jp.mercari.com/"],
+        ["Yahoo Shopping Japan","Online retail marketplace.","https://shopping.yahoo.co.jp/"]
+      ],
+      education:[
+        ["Study in Japan","Information for international students.","https://www.studyinjapan.go.jp/"],
+        ["JASSO","Student support and scholarship information.","https://www.jasso.go.jp/"],
+        ["MEXT","Japanese education ministry.","https://www.mext.go.jp/"]
+      ],
+      travel:[
+        ["Japan Rail Pass","Rail travel information.","https://japanrailpass.net/"],
+        ["JR East","Rail travel information and services.","https://www.jreast.co.jp/"],
+        ["Japan Travel","Travel discovery and information.","https://www.japan.travel/"]
+      ],
+      banking:[
+        ["MUFG","Banking and financial services.","https://www.bk.mufg.jp/"],
+        ["Japan Post Bank","Japanese banking services.","https://www.jp-bank.japanpost.jp/"]
+      ],
+      healthcare:[
+        ["Ministry of Health Japan","Official health information.","https://www.mhlw.go.jp/"],
+        ["Japan Healthcare Information","Health-related information.","https://www.japan.go.jp/"]
+      ],
+      food:[
+        ["Uber Eats Japan","Restaurant and food delivery.","https://www.ubereats.com/jp"],
+        ["Demae-can","Japanese food delivery service.","https://demae-can.com/"]
+      ],
+      technology:[
+        ["Digital Agency Japan","Japanese digital government information.","https://www.digital.go.jp/"],
+        ["GitHub","Software development resources.","https://github.com/"]
+      ],
+      property:[
+        ["SUUMO","Japanese property listings.","https://suumo.jp/"],
+        ["LIFULL HOME'S","Property search and housing information.","https://www.homes.co.jp/"]
+      ],
+      transport:[
+        ["JR East","Railway travel information.","https://www.jreast.co.jp/"],
+        ["Tokyo Metro","Tokyo subway information.","https://www.tokyometro.jp/"]
+      ],
+      freelancing:[
+        ["Upwork","Freelance opportunities.","https://www.upwork.com/"],
+        ["Fiverr","Freelance services.","https://www.fiverr.com/"]
+      ]
+    }
+  }
 };
 
-const params=new URLSearchParams(window.location.search);
-const name=params.get("name") || "India";
+const countryFlags = {
+  "China":"🇨🇳",
+  "Pakistan":"🇵🇰",
+  "Bangladesh":"🇧🇩",
+  "Nepal":"🇳🇵",
+  "Bhutan":"🇧🇹",
+  "Sri Lanka":"🇱🇰",
+  "Maldives":"🇲🇻",
+  "Singapore":"🇸🇬",
+  "Malaysia":"🇲🇾",
+  "Indonesia":"🇮🇩",
+  "Thailand":"🇹🇭",
+  "Philippines":"🇵🇭",
+  "Vietnam":"🇻🇳",
+  "South Korea":"🇰🇷",
+  "North Korea":"🇰🇵",
+  "Myanmar":"🇲🇲",
+  "Cambodia":"🇰🇭",
+  "Laos":"🇱🇦",
+  "Brunei":"🇧🇳",
+  "Timor-Leste":"🇹🇱",
+  "Afghanistan":"🇦🇫",
+  "Armenia":"🇦🇲",
+  "Azerbaijan":"🇦🇿",
+  "Bahrain":"🇧🇭",
+  "Georgia":"🇬🇪",
+  "Iraq":"🇮🇶",
+  "Jordan":"🇯🇴",
+  "Kazakhstan":"🇰🇿",
+  "Kuwait":"🇰🇼",
+  "Kyrgyzstan":"🇰🇬",
+  "Iran":"🇮🇷",
+  "Israel":"🇮🇱",
+  "Lebanon":"🇱🇧",
+  "Mongolia":"🇲🇳",
+  "Oman":"🇴🇲",
+  "Qatar":"🇶🇦",
+  "Saudi Arabia":"🇸🇦",
+  "Syria":"🇸🇾",
+  "Tajikistan":"🇹🇯",
+  "Turkmenistan":"🇹🇲",
+  "Palestine":"🇵🇸",
+  "Russia":"🇷🇺",
+  "Türkiye":"🇹🇷",
+  "Uzbekistan":"🇺🇿",
+  "Yemen":"🇾🇪",
+  "Cyprus":"🇨🇾"
+};
 
-const data=countryData[name];
+const params = new URLSearchParams(window.location.search);
+const countryName = params.get("name") || "India";
+const country = countryData[countryName];
 
-const heading=document.getElementById("countryName");
-const flag=document.getElementById("flag");
-const region=document.getElementById("region");
-const grid=document.getElementById("resourceGrid");
+document.getElementById("countryName").textContent = countryName;
+document.getElementById("flag").textContent =
+  country?.flag || countryFlags[countryName] || "🌍";
 
-if(data){
-  document.title=name+" Resources | VYRO";
-  heading.textContent=name;
-  flag.textContent=data.flag;
-  region.textContent=data.region+" • "+data.description;
-  document.getElementById("resourceDescription").textContent=data.description;
+document.getElementById("region").textContent =
+  country?.region || "VYRO COUNTRY DIRECTORY";
 
-  data.resources.forEach(item=>{
-    const card=document.createElement("div");
-    card.className="resource";
+document.getElementById("countryDescription").textContent =
+  country?.description ||
+  "Explore the VYRO country directory. Country-specific resources are being added.";
 
-    const title=document.createElement("h3");
-    title.textContent=item[0];
+const categoryGrid = document.getElementById("categoryGrid");
+const resourceGrid = document.getElementById("resourceGrid");
+const searchInput = document.getElementById("searchInput");
+const resourceHeading = document.getElementById("resourceHeading");
+const resourceSubtitle = document.getElementById("resourceSubtitle");
 
-    const desc=document.createElement("p");
-    desc.textContent=item[1];
+let activeCategory = "all";
 
-    const link=document.createElement("a");
-    link.href=item[2];
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    link.textContent="Visit Website ↗";
+function renderCategories() {
+  categoryGrid.innerHTML = "";
 
-    card.append(title,desc,link);
-    grid.appendChild(card);
+  categories.forEach(category => {
+    const card = document.createElement("div");
+    card.className = "category";
+    card.dataset.category = category.id;
+
+    card.innerHTML = `
+      <span class="emoji">${category.icon}</span>
+      <h3>${category.name}</h3>
+    `;
+
+    card.addEventListener("click", () => {
+      activeCategory = category.id;
+      searchInput.value = "";
+      renderCategories();
+      renderResources();
+      document.getElementById("resourceHeading").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+    });
+
+    categoryGrid.appendChild(card);
   });
-}else{
-  heading.textContent=name;
-  flag.textContent="🌍";
-  region.textContent="Country resources are being added to VYRO.";
-  document.getElementById("resourceDescription").textContent=
-    "Explore our worldwide categories while we add verified resources for this country.";
 
-  const card=document.createElement("div");
-  card.className="resource";
+  const allCard = document.createElement("div");
+  allCard.className = "category";
+  allCard.dataset.category = "all";
+  allCard.innerHTML = `
+    <span class="emoji">🌐</span>
+    <h3>All Categories</h3>
+  `;
 
-  const title=document.createElement("h3");
-  title.textContent="Worldwide Resources";
+  allCard.addEventListener("click", () => {
+    activeCategory = "all";
+    searchInput.value = "";
+    renderCategories();
+    renderResources();
+  });
 
-  const desc=document.createElement("p");
-  desc.textContent="Explore VYRO's global job, education, government and travel directories.";
+  categoryGrid.prepend(allCard);
 
-  const link=document.createElement("a");
-  link.href="index.html";
-  link.textContent="Explore VYRO →";
-
-  card.append(title,desc,link);
-  grid.appendChild(card);
+  categoryGrid.querySelectorAll(".category").forEach(card => {
+    card.classList.toggle(
+      "active",
+      card.dataset.category === activeCategory
+    );
+  });
 }
+
+function getResources() {
+  if (!country) return [];
+
+  const output = [];
+
+  Object.entries(country.resources).forEach(([category, items]) => {
+    if (activeCategory !== "all" && activeCategory !== category) return;
+
+    items.forEach(item => {
+      output.push({
+        name:item[0],
+        description:item[1],
+        url:item[2],
+        category
+      });
+    });
+  });
+
+  return output;
+}
+
+function renderResources() {
+  const query = searchInput.value.trim().toLowerCase();
+  let resources = getResources();
+
+  if (query) {
+    resources = resources.filter(item =>
+      item.name.toLowerCase().includes(query) ||
+      item.description.toLowerCase().includes(query) ||
+      item.category.toLowerCase().includes(query)
+    );
+  }
+
+  const selected = categories.find(c => c.id === activeCategory);
+
+  resourceHeading.textContent =
+    activeCategory === "all"
+      ? "Popular Websites"
+      : selected.name;
+
+  resourceSubtitle.textContent =
+    `${country ? countryName : "This country"} — Explore useful online resources.`;
+
+  resourceGrid.innerHTML = "";
+
+  if (!resources.length) {
+    resourceGrid.innerHTML = `
+      <div class="empty">
+        <h3>No country-specific resources added yet.</h3>
+        <p>
+          VYRO is expanding its verified country directory.
+          More websites and services for this country will be added.
+        </p>
+      </div>
+    `;
+    return;
+  }
+
+  resources.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "resource";
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.name;
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+
+    const link = document.createElement("a");
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Visit Website ↗";
+
+    card.append(heading, description, link);
+    resourceGrid.appendChild(card);
+  });
+}
+
+searchInput.addEventListener("input", renderResources);
+
+renderCategories();
+renderResources();
 </script>
 
 </body>
