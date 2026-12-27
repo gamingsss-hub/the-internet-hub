@@ -8,7 +8,6 @@
 <title>Country Websites Directory | VYRO</title>
 
 <meta name="description" content="Explore useful country-specific government portals, jobs, education, shopping, travel and online services with VYRO.">
-
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#080808">
 
@@ -23,7 +22,7 @@ href="https://gamingsss-hub.github.io/the-internet-hub/country-detail.html">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" id="twitterTitle" content="Country Websites Directory | VYRO">
-<meta name="twitter:description" id="twitterDescription" content="Explore useful country-specific websites and online resources with VYRO.">
+<meta name="twitter:description" id="twitterDescription" content="Explore useful country-specific websites and online resources with VYRO">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -206,6 +205,13 @@ nav a:hover {
   font-size:15px;
 }
 
+.category-count {
+  display:block;
+  color:#999;
+  font-size:11px;
+  margin-top:7px;
+}
+
 .search-area {
   margin:25px 0 30px;
 }
@@ -240,7 +246,7 @@ nav a:hover {
   transition:.25s;
   display:flex;
   flex-direction:column;
-  min-height:190px;
+  min-height:225px;
 }
 
 .resource:hover {
@@ -248,9 +254,34 @@ nav a:hover {
   border-color:#a51b22;
 }
 
+.resource-top {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.resource-logo {
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  border-radius:9px;
+  object-fit:contain;
+  background:#252525;
+  padding:5px;
+}
+
+.resource .category-label {
+  color:#ff646b;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:7px;
+}
+
 .resource h3 {
   font-size:18px;
-  margin-bottom:10px;
+  line-height:1.35;
 }
 
 .resource p {
@@ -260,15 +291,53 @@ nav a:hover {
   flex:1;
 }
 
-.resource .category-label {
-  color:#ff646b;
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  margin-bottom:10px;
+.resource-services {
+  margin-top:12px;
+  color:#bbb;
+  font-size:12px;
+  line-height:1.7;
 }
 
-.resource a {
+.resource-services strong {
+  color:#ddd;
+}
+
+.resource-badges {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:14px;
+}
+
+.resource-badge {
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:5px;
+  font-size:10px;
+  background:#252525;
+  color:#ccc;
+  border:1px solid #393939;
+}
+
+.resource-badge.official {
+  background:#102b1a;
+  border-color:#245b36;
+  color:#8be0a4;
+}
+
+.resource-badge.verified {
+  background:#10251b;
+  border-color:#245b36;
+  color:#8be0a4;
+}
+
+.resource-badge.unchecked {
+  background:#282218;
+  border-color:#62502b;
+  color:#e8c77b;
+}
+
+.resource a.visit-link {
   display:inline-block;
   margin-top:18px;
   color:#ff555d;
@@ -276,7 +345,7 @@ nav a:hover {
   font-weight:700;
 }
 
-.resource a:hover {
+.resource a.visit-link:hover {
   color:white;
 }
 
@@ -405,7 +474,7 @@ footer a:hover {
   <h2 class="section-title">Explore Categories</h2>
 
   <p class="section-subtitle">
-    Discover useful websites and services available for this country.
+    Discover useful websites and services listed for this country.
   </p>
 
   <div class="category-grid" id="categoryGrid"></div>
@@ -440,39 +509,25 @@ footer a:hover {
   </p>
 </footer>
 
-<!-- Country database MUST load before the main JavaScript -->
 <!-- DATABASE LOAD ORDER: DO NOT CHANGE -->
 <script src="country-data.js"></script>
 <script src="global-data.js"></script>
 
-
-
 <script>
 
-/* ---------- CATEGORY DATABASE ---------- */
-
-const categories = [
-  {id:"government",name:"Government",icon:"🏛️"},
-  {id:"jobs",name:"Jobs & Careers",icon:"💼"},
-  {id:"shopping",name:"Shopping",icon:"🛍️"},
-  {id:"education",name:"Education",icon:"🎓"},
-  {id:"travel",name:"Travel & Booking",icon:"✈️"},
-  {id:"finance",name:"Banking & Finance",icon:"🏦"},
-  {id:"healthcare",name:"Healthcare",icon:"🏥"},
-  {id:"food",name:"Food Delivery",icon:"🍔"},
-  {id:"technology",name:"Technology",icon:"💻"},
-  {id:"property",name:"Property",icon:"🏠"},
-  {id:"transport",name:"Transport",icon:"🚘"},
-  {id:"freelancing",name:"Freelancing",icon:"🌐"}
-];
+/* =========================================================
+   VYRO COUNTRY DETAIL
+   PART 7 — DATABASE INTEGRATION
+========================================================= */
 
 
-/* ---------- COUNTRY DATABASE ---------- */
+/* ---------- DATABASE CONNECTION ---------- */
 
+const DB = window.VYRO_GLOBAL_DATA || null;
 const countryData = window.VYRO_COUNTRIES || {};
 
 
-/* ---------- COUNTRY FLAGS ---------- */
+/* ---------- COUNTRY FLAGS FALLBACK ---------- */
 
 const countryFlags = {
   "China":"🇨🇳",
@@ -520,30 +575,96 @@ const countryFlags = {
   "Türkiye":"🇹🇷",
   "Uzbekistan":"🇺🇿",
   "Yemen":"🇾🇪",
-  "Cyprus":"🇨🇾"
+  "Cyprus":"🇨🇾",
+  "India":"🇮🇳"
 };
+
+
+/* ---------- NORMALIZE COUNTRY NAMES ---------- */
+
+function normalizeCountryName(value) {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
 
 
 /* ---------- SELECT COUNTRY ---------- */
 
 const params = new URLSearchParams(window.location.search);
 const countryName = params.get("name") || "India";
-const country = countryData[countryName];
+
+let country = countryData[countryName] || null;
+
+if (!country) {
+  const matchingKey = Object.keys(countryData).find(key =>
+    normalizeCountryName(key) === normalizeCountryName(countryName)
+  );
+
+  if (matchingKey) {
+    country = countryData[matchingKey];
+  }
+}
 
 
-/* ---------- DYNAMIC COUNTRY SEO ---------- */
+/* ---------- FIND GLOBAL COUNTRY PROFILE ---------- */
 
-const pageTitle = country
-  ? `${countryName} Websites, Jobs & Government Services | VYRO`
-  : `${countryName} Country Resources | VYRO`;
+let countryProfile = null;
 
-const pageDescription = country
-  ? `Explore ${countryName} websites for government services, jobs, education, shopping, travel and more. Discover useful online resources with VYRO.`
-  : `Explore the VYRO directory for ${countryName}. Country-specific government, jobs, education, travel and other useful resources are being added.`;
+if (DB && DB.countryProfiles) {
+  countryProfile = Object.values(DB.countryProfiles).find(profile =>
+    normalizeCountryName(profile.name) ===
+    normalizeCountryName(countryName)
+  ) || null;
+}
+
+
+/* ---------- COUNTRY CODE ---------- */
+
+const countryCode =
+  countryProfile?.code ||
+  country?.code ||
+  null;
+
+
+/* ---------- COUNTRY INFORMATION ---------- */
+
+const displayCountryName =
+  countryProfile?.name ||
+  country?.name ||
+  countryName;
+
+const displayFlag =
+  countryProfile?.flag ||
+  country?.flag ||
+  countryFlags[displayCountryName] ||
+  "🌍";
+
+const displayRegion =
+  countryProfile?.region ||
+  country?.region ||
+  "VYRO COUNTRY DIRECTORY";
+
+const displayDescription =
+  countryProfile?.description ||
+  country?.description ||
+  "Explore useful websites and online services listed in the VYRO country directory.";
+
+
+/* ---------- DYNAMIC SEO ---------- */
+
+const pageTitle =
+  `${displayCountryName} Websites, Jobs & Government Services | VYRO`;
+
+const pageDescription =
+  `Explore ${displayCountryName} government portals, jobs, education, shopping, travel and useful online services with VYRO.`;
 
 const canonicalURL =
   "https://gamingsss-hub.github.io/the-internet-hub/country-detail.html?name=" +
-  encodeURIComponent(countryName);
+  encodeURIComponent(displayCountryName);
 
 document.title = pageTitle;
 
@@ -590,27 +711,38 @@ schemaScript.textContent = JSON.stringify(countrySchema);
 document.head.appendChild(schemaScript);
 
 
+/* ---------- UPDATE COUNTRY HEADER ---------- */
+
+document.getElementById("flag").textContent = displayFlag;
+document.getElementById("countryName").textContent = displayCountryName;
+document.getElementById("countryDescription").textContent = displayDescription;
+document.getElementById("region").textContent = displayRegion;
+
+
+/* ---------- GET CATEGORIES ---------- */
+
+const fallbackCategories = [
+  {id:"government",name:"Government",icon:"🏛️"},
+  {id:"jobs",name:"Jobs & Careers",icon:"💼"},
+  {id:"shopping",name:"Shopping",icon:"🛍️"},
+  {id:"education",name:"Education",icon:"🎓"},
+  {id:"travel",name:"Travel & Booking",icon:"✈️"},
+  {id:"finance",name:"Banking & Finance",icon:"🏦"},
+  {id:"healthcare",name:"Healthcare",icon:"🏥"},
+  {id:"food",name:"Food Delivery",icon:"🍔"},
+  {id:"technology",name:"Technology",icon:"💻"},
+  {id:"property",name:"Property",icon:"🏠"},
+  {id:"transport",name:"Transport",icon:"🚘"},
+  {id:"freelancing",name:"Freelancing",icon:"🌐"}
+];
+
+const categories =
+  DB && Array.isArray(DB.categories) && DB.categories.length
+    ? DB.categories
+    : fallbackCategories;
+
+
 /* ---------- HTML ELEMENTS ---------- */
-
-const flagElement = document.getElementById("flag");
-const nameElement = document.getElementById("countryName");
-const descriptionElement = document.getElementById("countryDescription");
-const regionElement = document.getElementById("region");
-
-nameElement.textContent = countryName;
-
-flagElement.textContent =
-  country?.flag || countryFlags[countryName] || "🌍";
-
-regionElement.textContent =
-  country?.region || "VYRO COUNTRY DIRECTORY";
-
-descriptionElement.textContent =
-  country?.description ||
-  "Explore the VYRO country directory. Country-specific resources are being added.";
-
-
-/* ---------- MAIN ELEMENTS ---------- */
 
 const categoryGrid = document.getElementById("categoryGrid");
 const resourceGrid = document.getElementById("resourceGrid");
@@ -622,14 +754,174 @@ const resultCount = document.getElementById("resultCount");
 let activeCategory = "all";
 
 
-/* ---------- RENDER CATEGORIES ---------- */
+/* =========================================================
+   OLD COUNTRY DATA + NEW GLOBAL DATA
+========================================================= */
+
+
+/* ---------- OLD COUNTRY RESOURCES ---------- */
+
+function getOldCountryResources() {
+
+  if (!country || !country.resources) {
+    return [];
+  }
+
+  const output = [];
+
+  Object.entries(country.resources).forEach(([category, items]) => {
+
+    if (!Array.isArray(items)) {
+      return;
+    }
+
+    items.forEach(item => {
+
+      if (!item) {
+        return;
+      }
+
+      const name = String(
+        item.name ?? item[0] ?? ""
+      ).trim();
+
+      const description = String(
+        item.description ?? item[1] ?? ""
+      ).trim();
+
+      const url = String(
+        item.url ?? item[2] ?? ""
+      ).trim();
+
+      if (!name || !url) {
+        return;
+      }
+
+      output.push({
+        id:null,
+        name:name,
+        description:description,
+        url:url,
+        category:category,
+        subcategory:"",
+        services:[],
+        official:false,
+        verification:{
+          status:"not_checked",
+          lastChecked:null
+        },
+        logo:null,
+        source:"legacy"
+      });
+
+    });
+
+  });
+
+  return output;
+}
+
+
+/* ---------- NEW GLOBAL COUNTRY RESOURCES ---------- */
+
+function getNewCountryResources() {
+
+  if (!DB || !countryCode) {
+    return [];
+  }
+
+  if (typeof DB.getCountryWebsites !== "function") {
+    return [];
+  }
+
+  const websites = DB.getCountryWebsites(countryCode);
+
+  if (!Array.isArray(websites)) {
+    return [];
+  }
+
+  return websites.map(website => ({
+
+    id:website.id || null,
+    name:website.name || "Unnamed Website",
+    description:website.description || "No description available.",
+    url:website.url || "",
+    category:website.category || "everyday",
+    subcategory:website.subcategory || "",
+    services:Array.isArray(website.services) ? website.services : [],
+    official:website.official === true,
+
+    verification:website.verification || {
+      status:"not_checked",
+      lastChecked:null
+    },
+
+    logo:website.logo || null,
+    source:"global"
+
+  })).filter(website => website.url);
+
+}
+
+
+/* ---------- COMBINE BOTH DATABASES ---------- */
+
+function getAllResources() {
+
+  const oldResources = getOldCountryResources();
+  const newResources = getNewCountryResources();
+
+  const combined = [
+    ...oldResources,
+    ...newResources
+  ];
+
+  const seenURLs = new Set();
+
+  return combined.filter(item => {
+
+    const normalizedURL = String(item.url)
+      .trim()
+      .replace(/\/+$/, "")
+      .toLowerCase();
+
+    if (!normalizedURL || seenURLs.has(normalizedURL)) {
+      return false;
+    }
+
+    seenURLs.add(normalizedURL);
+    return true;
+
+  });
+
+}
+
+
+/* ---------- GET CATEGORY RESOURCE COUNT ---------- */
+
+function getCategoryCount(categoryId) {
+
+  return getAllResources().filter(item =>
+    item.category === categoryId
+  ).length;
+
+}
+
+
+/* =========================================================
+   CATEGORY RENDERING
+========================================================= */
 
 function renderCategories() {
 
   categoryGrid.innerHTML = "";
 
   const allCategories = [
-    {id:"all",name:"All Categories",icon:"🌐"},
+    {
+      id:"all",
+      name:"All Categories",
+      icon:"🌐"
+    },
     ...categories
   ];
 
@@ -643,12 +935,20 @@ function renderCategories() {
 
     const emoji = document.createElement("span");
     emoji.className = "emoji";
-    emoji.textContent = category.icon;
+    emoji.textContent = category.icon || "🌐";
 
     const heading = document.createElement("h3");
     heading.textContent = category.name;
 
-    card.append(emoji, heading);
+    const count = document.createElement("span");
+    count.className = "category-count";
+
+    count.textContent =
+      category.id === "all"
+        ? `${getAllResources().length} websites`
+        : `${getCategoryCount(category.id)} websites`;
+
+    card.append(emoji, heading, count);
 
     card.addEventListener("click", () => {
 
@@ -658,7 +958,7 @@ function renderCategories() {
       renderCategories();
       renderResources();
 
-      document.getElementById("resourceHeading").scrollIntoView({
+      resourceHeading.scrollIntoView({
         behavior:"smooth",
         block:"start"
       });
@@ -681,97 +981,240 @@ function renderCategories() {
 }
 
 
-/* ---------- GET COUNTRY RESOURCES ---------- */
+/* =========================================================
+   WEBSITE CARD CREATION
+========================================================= */
 
-function getResources() {
 
-  if (!country || !country.resources) return [];
+/* ---------- SAFE WEBSITE LOGO ---------- */
 
-  const output = [];
+function getWebsiteLogo(item) {
 
-  Object.entries(country.resources).forEach(([category, items]) => {
+  if (item.logo && DB && DB.isValidWebURL(item.logo)) {
+    return item.logo;
+  }
 
-    if (activeCategory !== "all" && activeCategory !== category) return;
+  if (DB && typeof DB.getLogoURL === "function") {
+    return DB.getLogoURL(item.url);
+  }
 
-    if (!Array.isArray(items)) return;
+  try {
+    const hostname = new URL(item.url).hostname;
 
-    items.forEach(item => {
+    return "https://www.google.com/s2/favicons?domain=" +
+      encodeURIComponent(hostname) +
+      "&sz=128";
 
-      if (!item) return;
-
-      // Supports both object format and old array format
-
-      const name = String(
-        item.name ?? item[0] ?? ""
-      );
-
-      const description = String(
-        item.description ?? item[1] ?? ""
-      );
-
-      const url = String(
-        item.url ?? item[2] ?? ""
-      );
-
-      if (!name || !url) return;
-
-      output.push({
-        name,
-        description,
-        url,
-        category
-      });
-
-    });
-
-  });
-
-  return output;
+  } catch (error) {
+    return "";
+  }
 
 }
 
 
-/* ---------- RENDER RESOURCES ---------- */
+/* ---------- VERIFICATION LABEL ---------- */
+
+function getVerificationLabel(status) {
+
+  const labels = {
+    verified:"Verified domain",
+    temporarily_unavailable:"Temporarily unavailable",
+    not_checked:"Not checked",
+    discontinued:"Discontinued"
+  };
+
+  return labels[status] || "Not checked";
+
+}
+
+
+/* ---------- CREATE WEBSITE CARD ---------- */
+
+function createResourceCard(item) {
+
+  const card = document.createElement("article");
+  card.className = "resource";
+
+  const top = document.createElement("div");
+  top.className = "resource-top";
+
+  const logoURL = getWebsiteLogo(item);
+
+  if (logoURL) {
+
+    const image = document.createElement("img");
+
+    image.className = "resource-logo";
+    image.src = logoURL;
+    image.alt = item.name + " favicon";
+    image.loading = "lazy";
+
+    image.onerror = function () {
+      this.style.visibility = "hidden";
+    };
+
+    top.appendChild(image);
+
+  }
+
+  const titleArea = document.createElement("div");
+
+  const categoryLabel = document.createElement("span");
+  categoryLabel.className = "category-label";
+
+  const category = categories.find(c => c.id === item.category);
+
+  categoryLabel.textContent =
+    category?.name || item.category || "Other";
+
+  const heading = document.createElement("h3");
+  heading.textContent = item.name;
+
+  titleArea.append(categoryLabel, heading);
+  top.appendChild(titleArea);
+
+  const description = document.createElement("p");
+  description.textContent =
+    item.description || "No description available.";
+
+  card.append(top, description);
+
+  if (item.subcategory) {
+
+    const subcategory = document.createElement("p");
+
+    subcategory.className = "resource-services";
+    subcategory.textContent = "Subcategory: " + item.subcategory;
+
+    card.appendChild(subcategory);
+
+  }
+
+  if (item.services && item.services.length) {
+
+    const services = document.createElement("div");
+    services.className = "resource-services";
+
+    const label = document.createElement("strong");
+    label.textContent = "Services: ";
+
+    services.appendChild(label);
+
+    services.appendChild(
+      document.createTextNode(item.services.join(" • "))
+    );
+
+    card.appendChild(services);
+
+  }
+
+  const badges = document.createElement("div");
+  badges.className = "resource-badges";
+
+  if (item.official) {
+
+    const officialBadge = document.createElement("span");
+
+    officialBadge.className = "resource-badge official";
+    officialBadge.textContent = "Official website";
+
+    badges.appendChild(officialBadge);
+
+  }
+
+  const verificationStatus =
+    item.verification?.status || "not_checked";
+
+  const verificationBadge = document.createElement("span");
+
+  verificationBadge.className =
+    "resource-badge " +
+    (verificationStatus === "verified" ? "verified" : "unchecked");
+
+  verificationBadge.textContent =
+    getVerificationLabel(verificationStatus);
+
+  badges.appendChild(verificationBadge);
+
+  card.appendChild(badges);
+
+  const link = document.createElement("a");
+
+  link.className = "visit-link";
+  link.href = item.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Visit Website ↗";
+
+  card.appendChild(link);
+
+  return card;
+
+}
+
+
+/* =========================================================
+   RESOURCE FILTERING + RENDERING
+========================================================= */
 
 function renderResources() {
 
   const query = searchInput.value.trim().toLowerCase();
 
-  let resources = getResources();
+  let resources = getAllResources();
 
-  if (query) {
+  if (activeCategory !== "all") {
 
     resources = resources.filter(item =>
-      item.name.toLowerCase().includes(query) ||
-      item.description.toLowerCase().includes(query) ||
-      item.category.toLowerCase().includes(query)
+      item.category === activeCategory
     );
 
   }
 
-  const selected = categories.find(c => c.id === activeCategory);
+  if (query) {
+
+    resources = resources.filter(item => {
+
+      const searchableText = [
+
+        item.name,
+        item.description,
+        item.category,
+        item.subcategory,
+        ...(item.services || [])
+
+      ].join(" ").toLowerCase();
+
+      return searchableText.includes(query);
+
+    });
+
+  }
+
+  const selectedCategory =
+    categories.find(category => category.id === activeCategory);
 
   resourceHeading.textContent =
     activeCategory === "all"
       ? "Popular Websites"
-      : selected?.name || "Popular Websites";
+      : selectedCategory?.name || "Popular Websites";
 
   resourceSubtitle.textContent =
-    `${countryName} — Explore useful online resources.`;
+    `${displayCountryName} — Explore listed websites and online services.`;
 
   resultCount.textContent =
     `${resources.length} resource${resources.length === 1 ? "" : "s"} found`;
 
   resourceGrid.innerHTML = "";
 
-  if (!country) {
+  if (!country && !countryProfile) {
 
     resourceGrid.innerHTML = `
       <div class="empty">
-        <h3>Country data not found</h3>
+        <h3>Country profile not found</h3>
         <p>
-          This country is not currently available in the VYRO database.
-          Check the country name or return to Country Explorer.
+          This country is not currently registered in the available VYRO
+          country database. Return to Country Explorer to check its name.
         </p>
       </div>
     `;
@@ -787,9 +1230,8 @@ function renderResources() {
       <div class="empty">
         <h3>No resources found</h3>
         <p>
-          No matching country-specific resources are currently listed.
-          Try another category or search term. More resources will be added
-          as the VYRO directory expands.
+          No matching websites are currently listed for this category.
+          More country-specific resources can be added as the directory expands.
         </p>
       </div>
     `;
@@ -800,31 +1242,9 @@ function renderResources() {
 
   resources.forEach(item => {
 
-    const card = document.createElement("article");
-    card.className = "resource";
-
-    const categoryLabel = document.createElement("span");
-    categoryLabel.className = "category-label";
-
-    categoryLabel.textContent =
-      categories.find(c => c.id === item.category)?.name || item.category;
-
-    const heading = document.createElement("h3");
-    heading.textContent = item.name;
-
-    const description = document.createElement("p");
-    description.textContent = item.description;
-
-    const link = document.createElement("a");
-
-    link.href = item.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Visit Website ↗";
-
-    card.append(categoryLabel, heading, description, link);
-
-    resourceGrid.appendChild(card);
+    resourceGrid.appendChild(
+      createResourceCard(item)
+    );
 
   });
 
@@ -836,7 +1256,27 @@ function renderResources() {
 searchInput.addEventListener("input", renderResources);
 
 
-/* ---------- INITIALIZE ---------- */
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+console.log("VYRO Country Detail initialized.");
+
+console.log("Selected country:", displayCountryName);
+console.log("Country code:", countryCode);
+
+console.log("Old country database available:", !!country);
+console.log("Global database available:", !!DB);
+
+console.log(
+  "Country-specific websites:",
+  getNewCountryResources().length
+);
+
+console.log(
+  "Combined country resources:",
+  getAllResources().length
+);
 
 renderCategories();
 renderResources();
