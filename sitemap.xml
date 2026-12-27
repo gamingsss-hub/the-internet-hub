@@ -1,33 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
     <loc>https://gamingsss-hub.github.io/the-internet-hub/</loc>
   </url>
+
   <url>
     <loc>https://gamingsss-hub.github.io/the-internet-hub/country.html</loc>
   </url>
-  <url>
-    <loc>https://gamingsss-hub.github.io/the-internet-hub/country-detail.html?name=India</loc>
-  </url>
+
   <url>
     <loc>https://gamingsss-hub.github.io/the-internet-hub/jobs.html</loc>
   </url>
+
   <url>
     <loc>https://gamingsss-hub.github.io/the-internet-hub/shopping.html</loc>
   </url>
+
   <url>
     <loc>https://gamingsss-hub.github.io/the-internet-hub/government.html</loc>
   </url>
+
   <url>
     <loc>https://gamingsss-hub.github.io/the-internet-hub/education.html</loc>
   </url>
+
   <url>
     <loc>https://gamingsss-hub.github.io/the-internet-hub/finance.html</loc>
   </url>
+
   <url>
     <loc>https://gamingsss-hub.github.io/the-internet-hub/booking.html</loc>
   </url>
+
   <url>
     <loc>https://gamingsss-hub.github.io/the-internet-hub/affiliate-disclosure.html</loc>
   </url>
+
 </urlset>
+
