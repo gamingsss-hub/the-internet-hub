@@ -567,22 +567,32 @@ function renderCategories() {
   });
 }
 
+
 function getResources() {
   if (!country || !country.resources) return [];
 
   const output = [];
 
-  Object.entries(country.resources || {}).forEach(([category, items]) => {
+  Object.entries(country.resources).forEach(([category, items]) => {
     if (activeCategory !== "all" && activeCategory !== category) return;
 
     if (!Array.isArray(items)) return;
 
     items.forEach(item => {
-      if (!Array.isArray(item)) return;
+      if (!item) return;
 
-      const name = String(item[0] || "");
-      const description = String(item[1] || "");
-      const url = String(item[2] || "");
+      // Supports both object format and old array format
+      const name = String(
+        item.name ?? item[0] ?? ""
+      );
+
+      const description = String(
+        item.description ?? item[1] ?? ""
+      );
+
+      const url = String(
+        item.url ?? item[2] ?? ""
+      );
 
       if (!name || !url) return;
 
