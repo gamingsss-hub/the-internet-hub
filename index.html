@@ -886,21 +886,51 @@ footer a{color:#ccc}
 </footer>
 
 
+
 <script>
 const search = document.getElementById("search");
 const empty = document.getElementById("empty");
 const clearSearch = document.getElementById("clearSearch");
 const suggestions = document.querySelectorAll("[data-search]");
 
+// Related search keywords
+const keywordMap = {
+  jobs: ["career", "employment", "vacancy", "recruitment", "hiring"],
+  career: ["jobs", "employment", "recruitment"],
+  government: ["official", "public services", "portal", "citizen"],
+  scholarship: ["scholarships", "financial aid", "student", "funding"],
+  study: ["education", "learning", "university", "courses", "exams"],
+  education: ["study", "learning", "university", "courses"],
+  flight: ["flights", "airline", "air tickets", "travel"],
+  travel: ["flight", "hotel", "bus", "train", "car rental"],
+  hotel: ["hotels", "accommodation", "booking"],
+  shopping: ["buy", "store", "fashion", "electronics", "marketplace"],
+  finance: ["banking", "payments", "money", "financial"],
+  ai: ["artificial intelligence", "AI tools", "productivity"],
+  tools: ["utilities", "converter", "PDF", "AI tools"],
+  remote: ["work from home", "online jobs", "freelance"]
+};
+
 function filterWebsites() {
+  if (!search) return;
+
   const term = search.value.toLowerCase().trim();
+
+  const relatedWords = keywordMap[term] || [];
+
+  const searchTerms = [term, ...relatedWords];
+
   let total = 0;
 
   document.querySelectorAll(".section").forEach(section => {
     let visible = 0;
 
     section.querySelectorAll(".card, .country").forEach(item => {
-      const match = item.innerText.toLowerCase().includes(term);
+      const content = item.innerText.toLowerCase();
+
+      const match = !term || searchTerms.some(word =>
+        content.includes(word)
+      );
 
       item.style.display = match ? "" : "none";
 
@@ -919,18 +949,27 @@ function filterWebsites() {
   }
 }
 
-search.addEventListener("input", filterWebsites);
+// Live search
+if (search) {
+  search.addEventListener("input", filterWebsites);
+}
 
+// Popular search buttons
 suggestions.forEach(button => {
   button.addEventListener("click", () => {
+    if (!search) return;
+
     search.value = button.dataset.search;
     filterWebsites();
     search.focus();
   });
 });
 
+// Clear search
 if (clearSearch) {
   clearSearch.addEventListener("click", () => {
+    if (!search) return;
+
     search.value = "";
     filterWebsites();
     search.focus();
