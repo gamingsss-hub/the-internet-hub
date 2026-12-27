@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Country Explorer | VYRO</title>
+<meta name="description" content="Explore useful country resources, jobs, government services, education, travel and websites with VYRO.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#080808;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+
+header{
+  padding:19px 6%;
+  background:#090909;
+  border-bottom:1px solid #292929;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo{
+  color:#e50914;
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+nav{display:flex;flex-wrap:wrap;gap:20px}
+
+nav a{
+  text-decoration:none;
+  color:#ddd;
+  font-size:13px;
+}
+
+nav a:hover{color:#e50914}
+
+.hero{
+  padding:65px 6% 55px;
+  background:radial-gradient(circle at 80% 20%,#450b12,transparent 55%),#101010;
+  border-bottom:1px solid #292929;
+}
+
+.back{
+  color:#aaa;
+  text-decoration:none;
+  font-size:13px;
+}
+
+.back:hover{color:#e50914}
+
+.country-heading{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  margin-top:35px;
+  flex-wrap:wrap;
+}
+
+.big-flag{font-size:75px}
+
+.hero h1{
+  font-size:clamp(34px,6vw,60px);
+  margin-bottom:10px;
+}
+
+.hero h1 span{color:#e50914}
+
+.hero p{
+  color:#aaa;
+  line-height:1.7;
+}
+
+.tag{
+  color:#e50914;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+
+.content{padding:40px 6% 70px}
+
+.section-title{
+  margin-bottom:22px;
+}
+
+.section-title h2{font-size:25px}
+
+.section-title p{
+  color:#999;
+  font-size:13px;
+  margin-top:8px;
+  line-height:1.6;
+}
+
+.categories{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;
+  margin-bottom:45px;
+}
+
+.category{
+  background:linear-gradient(145deg,#1c1c1c,#101010);
+  border:1px solid #303030;
+  border-radius:10px;
+  padding:23px;
+  transition:.25s;
+}
+
+.category:hover{
+  border-color:#e50914;
+  transform:translateY(-4px);
+}
+
+.category .emoji{font-size:30px}
+
+.category h3{
+  margin:15px 0 8px;
+  font-size:18px;
+}
+
+.category p{
+  color:#999;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.category a{
+  display:inline-block;
+  margin-top:17px;
+  color:#e50914;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.resource-section{margin-top:35px}
+
+.resource-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:13px;
+  margin-top:20px;
+}
+
+.resource{
+  background:#151515;
+  border:1px solid #292929;
+  border-radius:8px;
+  padding:17px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.resource h3{font-size:15px}
+
+.resource p{
+  color:#999;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.resource a{
+  color:#e50914;
+  font-size:12px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:5px;
+}
+
+.resource a:hover{text-decoration:underline}
+
+.notice{
+  margin-top:40px;
+  padding:18px;
+  background:#171111;
+  border:1px solid #492126;
+  border-radius:8px;
+  color:#bbb;
+  font-size:12px;
+  line-height:1.7;
+}
+
+footer{
+  padding:30px 6%;
+  border-top:1px solid #292929;
+  color:#888;
+  text-align:center;
+  font-size:12px;
+  line-height:2;
+}
+
+footer a{color:#e50914;text-decoration:none}
+
+@media(max-width:600px){
+  header{padding:16px 5%}
+  nav{gap:12px}
+  nav a{font-size:11px}
+  .hero{padding:45px 5%}
+  .content{padding:30px 5% 55px}
+  .big-flag{font-size:58px}
+  .categories{grid-template-columns:1fr 1fr;gap:10px}
+  .category{padding:15px}
+  .category h3{font-size:15px}
+  .resource-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .resource{padding:12px}
+  .resource h3{font-size:13px}
+}
+
+@media(max-width:370px){
+  .categories,.resource-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VYRO</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="country.html">Countries</a>
+    <a href="jobs.html">Jobs</a>
+    <a href="education.html">Education</a>
+    <a href="booking.html">Travel</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <a href="country.html" class="back">← Back to All Countries</a>
+
+  <div class="country-heading">
+    <div class="big-flag" id="flag">🌍</div>
+    <div>
+      <div class="tag">VYRO COUNTRY EXPLORER</div>
+      <h1 id="countryName">Explore <span>Country</span></h1>
+      <p id="region">Discover useful resources and services.</p>
+    </div>
+  </div>
+</section>
+
+<main class="content">
+
+  <div class="section-title">
+    <h2>Explore <span style="color:#e50914">Categories</span></h2>
+    <p>Find useful websites and services for this country.</p>
+  </div>
+
+  <div class="categories">
+    <div class="category">
+      <div class="emoji">💼</div>
+      <h3>Jobs & Careers</h3>
+      <p>Explore employment websites, career opportunities and job portals.</p>
+      <a href="jobs.html">Explore Jobs →</a>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🏛️</div>
+      <h3>Government</h3>
+      <p>Find public services and government information.</p>
+      <a href="government.html">Explore Government →</a>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🎓</div>
+      <h3>Education</h3>
+      <p>Discover universities, online courses and scholarships.</p>
+      <a href="education.html">Explore Education →</a>
+    </div>
+
+    <div class="category">
+      <div class="emoji">✈️</div>
+      <h3>Travel & Booking</h3>
+      <p>Discover flights, hotels, buses, trains and travel services.</p>
+      <a href="booking.html">Explore Travel →</a>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🛍️</div>
+      <h3>Shopping</h3>
+      <p>Explore online stores and shopping platforms.</p>
+      <a href="shopping.html">Explore Shopping →</a>
+    </div>
+
+    <div class="category">
+      <div class="emoji">💳</div>
+      <h3>Finance & Services</h3>
+      <p>Discover banking, payments and everyday digital services.</p>
+      <a href="finance.html">Explore Finance →</a>
+    </div>
+  </div>
+
+  <div class="resource-section">
+    <div class="section-title">
+      <h2>Useful <span style="color:#e50914">Websites</span></h2>
+      <p id="resourceDescription">
+        Explore selected country-related websites.
+      </p>
+    </div>
+
+    <div class="resource-grid" id="resourceGrid"></div>
+  </div>
+
+  <div class="notice">
+    <strong>Important information:</strong>
+    VYRO is an independent website discovery platform.
+    External websites are operated by their respective organizations.
+    Always check official eligibility, fees, location requirements and
+    website authenticity before using any service.
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 VYRO — Your World of Websites</p>
+  <p><a href="index.html">Home</a> ·
+  <a href="country.html">All Countries</a> ·
+  <a href="affiliate-disclosure.html">Affiliate Disclosure</a></p>
+</footer>
+
+<script>
+const countryData = {
+"India":{
+flag:"🇮🇳",region:"Asia",
+description:"Government, education and useful websites for India.",
+resources:[
+["National Portal of India","Government information","https://www.india.gov.in/"],
+["MyGov India","Citizen participation portal","https://www.mygov.in/"],
+["UIDAI","Aadhaar services","https://uidai.gov.in/"],
+["DigiLocker","Digital documents","https://www.digilocker.gov.in/"],
+["Passport Seva","Passport services","https://www.passportindia.gov.in/"],
+["National Career Service","Employment services","https://www.ncs.gov.in/"],
+["UPSC","Civil services examinations","https://upsc.gov.in/"],
+["National Scholarship Portal","Scholarship information","https://scholarships.gov.in/"]
+]},
+"United States":{
+flag:"🇺🇸",region:"North America",
+description:"Government, employment and education resources for the United States.",
+resources:[
+["USA.gov","Official government information","https://www.usa.gov/"],
+["USAJOBS","Federal government jobs","https://www.usajobs.gov/"],
+["IRS","Tax information and services","https://www.irs.gov/"],
+["Social Security Administration","Social security services","https://www.ssa.gov/"],
+["College Board","College and exam information","https://www.collegeboard.org/"],
+["EducationUSA","Study in the USA","https://educationusa.state.gov/"]
+]},
+"United Kingdom":{
+flag:"🇬🇧",region:"Europe",
+description:"Official public services, jobs and education resources for the UK.",
+resources:[
+["GOV.UK","Official government services","https://www.gov.uk/"],
+["Find a Job","Government job search","https://findajob.dwp.gov.uk/"],
+["Civil Service Jobs","Public sector careers","https://www.civilservicejobs.service.gov.uk/"],
+["UCAS","University applications","https://www.ucas.com/"],
+["Study UK","Study opportunities","https://study-uk.britishcouncil.org/"]
+]},
+"Canada":{
+flag:"🇨🇦",region:"North America",
+description:"Canadian government, jobs and education resources.",
+resources:[
+["Canada.ca","Official government portal","https://www.canada.ca/"],
+["Job Bank","Employment opportunities","https://www.jobbank.gc.ca/"],
+["IRCC","Immigration information","https://www.canada.ca/en/immigration-refugees-citizenship.html"],
+["EduCanada","Study in Canada","https://www.educanada.ca/"]
+]},
+"Australia":{
+flag:"🇦🇺",region:"Oceania",
+description:"Australian government, employment and education resources.",
+resources:[
+["Australia.gov.au","Government information","https://www.australia.gov.au/"],
+["APS Jobs","Australian public service jobs","https://www.apsjobs.gov.au/"],
+["myGov","Government online services","https://my.gov.au/"],
+["Study Australia","Study opportunities","https://www.studyaustralia.gov.au/"]
+]},
+"Germany":{
+flag:"🇩🇪",region:"Europe",
+description:"German public services, career and education resources.",
+resources:[
+["Federal Government","Government information","https://www.bundesregierung.de/"],
+["Federal Employment Agency","Employment services","https://www.arbeitsagentur.de/"],
+["Make it in Germany","Working in Germany","https://www.make-it-in-germany.com/"],
+["DAAD","Study and scholarships","https://www.daad.de/"]
+]},
+"United Arab Emirates":{
+flag:"🇦🇪",region:"Asia",
+description:"UAE government, employment and education resources.",
+resources:[
+["UAE Government","Official government portal","https://u.ae/"],
+["ICP","Identity and residency services","https://icp.gov.ae/"],
+["MOHRE","Labour and employment services","https://www.mohre.gov.ae/"]
+]},
+"Japan":{
+flag:"🇯🇵",region:"Asia",
+description:"Japanese government, immigration and education resources.",
+resources:[
+["JapanGov","Government information","https://www.japan.go.jp/"],
+["MOFA Japan","Foreign affairs","https://www.mofa.go.jp/"],
+["JETRO","Business and investment information","https://www.jetro.go.jp/"],
+["Study in Japan","Education information","https://www.studyinjapan.go.jp/"]
+]}
+};
+
+const params=new URLSearchParams(window.location.search);
+const name=params.get("name") || "India";
+
+const data=countryData[name];
+
+const heading=document.getElementById("countryName");
+const flag=document.getElementById("flag");
+const region=document.getElementById("region");
+const grid=document.getElementById("resourceGrid");
+
+if(data){
+  document.title=name+" Resources | VYRO";
+  heading.textContent=name;
+  flag.textContent=data.flag;
+  region.textContent=data.region+" • "+data.description;
+  document.getElementById("resourceDescription").textContent=data.description;
+
+  data.resources.forEach(item=>{
+    const card=document.createElement("div");
+    card.className="resource";
+
+    const title=document.createElement("h3");
+    title.textContent=item[0];
+
+    const desc=document.createElement("p");
+    desc.textContent=item[1];
+
+    const link=document.createElement("a");
+    link.href=item[2];
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent="Visit Website ↗";
+
+    card.append(title,desc,link);
+    grid.appendChild(card);
+  });
+}else{
+  heading.textContent=name;
+  flag.textContent="🌍";
+  region.textContent="Country resources are being added to VYRO.";
+  document.getElementById("resourceDescription").textContent=
+    "Explore our worldwide categories while we add verified resources for this country.";
+
+  const card=document.createElement("div");
+  card.className="resource";
+
+  const title=document.createElement("h3");
+  title.textContent="Worldwide Resources";
+
+  const desc=document.createElement("p");
+  desc.textContent="Explore VYRO's global job, education, government and travel directories.";
+
+  const link=document.createElement("a");
+  link.href="index.html";
+  link.textContent="Explore VYRO →";
+
+  card.append(title,desc,link);
+  grid.appendChild(card);
+}
+</script>
+
+</body>
+</html>
