@@ -760,18 +760,11 @@ function renderDistricts(){
       "<strong>" + name + "</strong>" +
       "<small>Explore district places →</small>";
 
-    button.addEventListener("click",()=>{
-      selectedDistrict =
-        selectedDistrict === name ? "All Districts" : name;
-
-      renderDistricts();
-      renderPlaces();
-
-      document.getElementById("placesSection").scrollIntoView({
-        behavior:"smooth"
-      });
-    });
-
+button.addEventListener("click",()=>{
+  window.location.href =
+    "district-details.html?district=" +
+    encodeURIComponent(name);
+});
     districtGrid.appendChild(button);
   });
 
