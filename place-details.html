@@ -5,450 +5,346 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Explore Place | VYRO</title>
-<meta name="description" content="Explore beautiful destinations, discover places, view photos and plan your next journey with VYRO.">
+<title>Explore Destination | VYRO Travel</title>
+<meta name="description" content="Explore beautiful destinations, discover photos and learn about places with VYRO Travel.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{
+:root {
   --bg:#080808;
-  --surface:#141414;
-  --surface2:#1c1c1c;
+  --card:#141414;
   --red:#e50914;
-  --red2:#ff2633;
-  --text:#fff;
+  --text:#ffffff;
   --muted:#aaa;
-  --border:rgba(255,255,255,.09);
+  --border:#292929;
 }
 
-*{margin:0;padding:0;box-sizing:border-box}
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-html{scroll-behavior:smooth}
+html { scroll-behavior:smooth; }
 
-body{
+body {
   background:var(--bg);
   color:var(--text);
   font-family:'Outfit',sans-serif;
   overflow-x:hidden;
 }
 
-a{color:inherit;text-decoration:none}
-button{font-family:inherit}
+a { text-decoration:none; color:inherit; }
 
-.navbar{
-  height:76px;
-  padding:0 6%;
+.navbar {
+  height:75px;
+  padding:0 7%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  position:fixed;
+  background:#090909;
+  border-bottom:1px solid #222;
+  position:sticky;
   top:0;
-  left:0;
-  width:100%;
   z-index:100;
-  background:rgba(5,5,5,.88);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
 }
 
-.logo{
+.logo {
   font-size:29px;
-  font-weight:900;
+  font-weight:800;
   letter-spacing:2px;
 }
 
-.logo span{color:var(--red)}
+.logo span { color:var(--red); }
 
-.navlinks{
+.nav-links {
   display:flex;
-  gap:30px;
-  align-items:center;
+  gap:28px;
 }
 
-.navlinks a{
-  color:#ddd;
+.nav-links a {
+  color:#ccc;
   font-size:14px;
-  transition:.25s;
+  transition:.3s;
 }
 
-.navlinks a:hover{color:var(--red)}
+.nav-links a:hover { color:var(--red); }
 
-.back-btn{
-  padding:10px 17px;
-  border:1px solid #444;
-  border-radius:7px;
-  background:#171717;
-  color:#fff;
-  cursor:pointer;
-}
-
-.hero{
-  min-height:650px;
-  height:83vh;
-  max-height:900px;
+.hero {
+  min-height:570px;
   position:relative;
   display:flex;
   align-items:flex-end;
-  overflow:hidden;
-  background:#171717;
-}
-
-.hero-bg{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  opacity:.65;
-  filter:brightness(.75);
-}
-
-.hero-overlay{
-  position:absolute;
-  inset:0;
+  padding:70px 8%;
   background:
-    linear-gradient(to top,#080808 2%,rgba(8,8,8,.75) 30%,transparent 85%),
-    linear-gradient(to right,rgba(0,0,0,.7),transparent);
+    linear-gradient(0deg,#080808 0%,rgba(0,0,0,.35) 65%,rgba(0,0,0,.25)),
+    linear-gradient(90deg,#080808 0%,transparent 100%);
+  background-size:cover;
+  background-position:center;
 }
 
-.hero-content{
+.hero-content {
+  max-width:850px;
   position:relative;
   z-index:2;
-  padding:0 8% 85px;
-  max-width:1000px;
-  width:100%;
 }
 
-.eyebrow{
-  color:#ff4650;
-  text-transform:uppercase;
-  letter-spacing:4px;
+.eyebrow {
+  color:#ff454b;
+  letter-spacing:3px;
   font-size:12px;
   font-weight:700;
   margin-bottom:18px;
 }
 
-.hero h1{
+.hero h1 {
   font-size:clamp(42px,7vw,85px);
-  line-height:1.04;
-  font-weight:900;
+  line-height:1.05;
   margin-bottom:20px;
-  text-shadow:0 4px 25px #000;
-}
-
-.hero-description{
-  max-width:650px;
-  color:#ddd;
-  font-size:17px;
-  line-height:1.8;
-}
-
-.hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:13px;
-  margin-top:28px;
-}
-
-.primary-btn,.secondary-btn{
-  padding:14px 23px;
-  border-radius:7px;
-  font-weight:700;
-  font-size:14px;
-  cursor:pointer;
-  border:none;
-  transition:.25s;
-}
-
-.primary-btn{
-  background:var(--red);
-  color:white;
-}
-
-.primary-btn:hover{background:#b80710;transform:translateY(-2px)}
-
-.secondary-btn{
-  background:rgba(255,255,255,.12);
-  color:white;
-  border:1px solid rgba(255,255,255,.2);
-}
-
-.secondary-btn:hover{background:rgba(255,255,255,.2)}
-
-main{
-  max-width:1500px;
-  margin:auto;
-  padding:0 6%;
-}
-
-.section{
-  padding:65px 0 10px;
-}
-
-.section-heading{
-  margin-bottom:27px;
-}
-
-.section-heading h2{
-  font-size:clamp(25px,4vw,37px);
   font-weight:800;
 }
 
-.section-heading p{
-  color:var(--muted);
-  margin-top:9px;
-  line-height:1.6;
+.hero p {
+  color:#ddd;
+  font-size:17px;
+  line-height:1.8;
+  max-width:680px;
 }
 
-.info-grid{
+.location-line {
+  margin-top:25px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.location-line span {
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);
+  padding:9px 15px;
+  border-radius:30px;
+  font-size:13px;
+}
+
+.container {
+  width:84%;
+  max-width:1250px;
+  margin:auto;
+}
+
+.section {
+  padding:65px 0;
+}
+
+.section-heading {
+  margin-bottom:30px;
+}
+
+.section-heading small {
+  color:var(--red);
+  letter-spacing:3px;
+  font-weight:700;
+  font-size:11px;
+}
+
+.section-heading h2 {
+  font-size:clamp(27px,4vw,39px);
+  margin-top:9px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  margin-top:10px;
+  line-height:1.7;
+}
+
+.about-card {
+  background:linear-gradient(135deg,#171717,#101010);
+  border:1px solid var(--border);
+  padding:35px;
+  border-radius:15px;
+}
+
+.about-card h3 {
+  font-size:23px;
+  margin-bottom:15px;
+}
+
+.about-card p {
+  color:#bbb;
+  line-height:1.9;
+  font-size:15px;
+}
+
+.info-grid {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:22px;
+}
+
+.info-card {
+  background:#141414;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+}
+
+.info-card small {
+  color:#999;
+  display:block;
+  margin-bottom:8px;
+}
+
+.info-card strong {
+  font-size:16px;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
   gap:15px;
 }
 
-.info-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:23px;
-  min-height:125px;
-}
-
-.info-card .icon{
-  font-size:23px;
-  margin-bottom:14px;
-}
-
-.info-card small{
-  color:var(--muted);
-  display:block;
-  margin-bottom:6px;
-}
-
-.info-card strong{
-  font-size:16px;
-  overflow-wrap:anywhere;
-}
-
-.about-box{
-  background:linear-gradient(135deg,#171717,#101010);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:32px;
-  line-height:1.9;
-  color:#ccc;
-  font-size:16px;
-}
-
-.gallery-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:13px;
-}
-
-.gallery-item{
-  height:250px;
-  border:0;
-  background:#1c1c1c;
-  padding:0;
-  border-radius:11px;
+.photo-card {
+  height:260px;
   overflow:hidden;
+  border-radius:12px;
   position:relative;
+  background:#181818;
   cursor:pointer;
+  border:1px solid #292929;
 }
 
-.gallery-item:first-child{
-  grid-column:span 2;
-  height:320px;
-}
-
-.gallery-item img{
+.photo-card img {
   width:100%;
   height:100%;
   object-fit:cover;
-  transition:transform .5s,opacity .3s;
+  transition:.5s;
 }
 
-.gallery-item:hover img{transform:scale(1.06)}
+.photo-card:hover img {
+  transform:scale(1.08);
+}
 
-.gallery-item::after{
-  content:"VIEW PHOTO";
+.photo-card::after {
+  content:"View photo";
   position:absolute;
-  inset:auto 0 0;
-  padding:35px 15px 15px;
-  text-align:left;
-  font-size:11px;
-  letter-spacing:2px;
-  font-weight:700;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:20px;
   background:linear-gradient(transparent,rgba(0,0,0,.8));
-  opacity:0;
-  transition:.3s;
+  color:white;
+  font-size:13px;
 }
 
-.gallery-item:hover::after{opacity:1}
+.loading {
+  color:#aaa;
+  padding:35px;
+  background:#131313;
+  border-radius:12px;
+  grid-column:1/-1;
+  text-align:center;
+}
 
-.photo-placeholder{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:linear-gradient(135deg,#202020,#111);
+.map-box {
+  background:#141414;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.map-box iframe {
+  width:100%;
+  height:380px;
+  border:0;
+  border-radius:10px;
+}
+
+.map-link {
+  display:inline-block;
+  margin-top:18px;
+  padding:13px 22px;
+  background:var(--red);
+  color:white;
+  border-radius:6px;
+  font-weight:600;
+}
+
+.map-link:hover { background:#b80710; }
+
+.disclaimer {
+  color:#777;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:20px;
+}
+
+.footer {
+  padding:35px 8%;
+  background:#050505;
+  border-top:1px solid #222;
+  text-align:center;
   color:#777;
   font-size:13px;
 }
 
-.loading{
-  text-align:center;
-  color:#aaa;
-  padding:45px 10px;
-  grid-column:1/-1;
-}
+.footer strong { color:white; }
 
-.travel-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-
-.travel-card{
-  padding:23px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:var(--surface);
-}
-
-.travel-card h3{
-  font-size:17px;
-  margin-bottom:10px;
-}
-
-.travel-card p{
-  color:var(--muted);
-  line-height:1.7;
-  font-size:14px;
-}
-
-.photo-credit{
-  color:#777;
-  font-size:11px;
-  margin-top:17px;
-}
-
-.photo-credit a{
-  color:#aaa;
-  text-decoration:underline;
-}
-
-.gallery-note{
-  color:#777;
-  font-size:12px;
-  margin-top:15px;
-}
-
-footer{
-  margin-top:90px;
-  border-top:1px solid var(--border);
-  padding:35px 6%;
-  text-align:center;
-  color:#777;
-  line-height:1.8;
-}
-
-.footer-logo{
-  font-size:25px;
-  font-weight:900;
-  color:#fff;
-  margin-bottom:10px;
-}
-
-.footer-logo span{color:var(--red)}
-
-/* LIGHTBOX */
-
-.lightbox{
-  display:none;
+.lightbox {
   position:fixed;
   inset:0;
+  background:rgba(0,0,0,.96);
   z-index:500;
-  background:rgba(0,0,0,.97);
+  display:none;
   align-items:center;
   justify-content:center;
-  padding:65px 20px 45px;
+  padding:30px;
 }
 
-.lightbox.active{display:flex}
+.lightbox.active { display:flex; }
 
-.lightbox img{
-  max-width:100%;
+.lightbox img {
+  max-width:95%;
   max-height:85vh;
   object-fit:contain;
 }
 
-.lightbox-close{
+.close-lightbox {
   position:absolute;
-  top:18px;
-  right:25px;
-  border:0;
+  right:30px;
+  top:20px;
+  font-size:35px;
+  color:white;
   background:none;
-  color:white;
-  font-size:38px;
+  border:0;
   cursor:pointer;
 }
 
-.lightbox-prev,.lightbox-next{
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  width:48px;
-  height:48px;
-  border:1px solid #555;
-  background:rgba(20,20,20,.8);
-  color:white;
-  border-radius:50%;
-  font-size:25px;
-  cursor:pointer;
+@media(max-width:800px) {
+  .container { width:90%; }
+  .navbar { padding:0 5%; }
+  .nav-links { gap:13px; }
+  .nav-links a { font-size:12px; }
+  .hero { min-height:480px; padding:50px 6%; }
+  .gallery { grid-template-columns:repeat(2,1fr); }
+  .photo-card { height:210px; }
+  .info-grid { grid-template-columns:1fr; }
 }
 
-.lightbox-prev{left:20px}
-.lightbox-next{right:20px}
-
-.lightbox-count{
-  position:absolute;
-  bottom:15px;
-  color:#aaa;
-  font-size:13px;
-}
-
-@media(max-width:850px){
-  .info-grid{grid-template-columns:repeat(2,1fr)}
-  .travel-grid{grid-template-columns:repeat(2,1fr)}
-  .gallery-grid{grid-template-columns:repeat(2,1fr)}
-  .gallery-item:first-child{height:260px}
-}
-
-@media(max-width:600px){
-  .navbar{height:65px;padding:0 5%}
-  .logo{font-size:24px}
-  .navlinks{gap:12px}
-  .navlinks a{font-size:12px}
-  .navlinks a:nth-child(2){display:none}
-  .back-btn{padding:8px 10px;font-size:11px}
-  .hero{height:75vh;min-height:550px}
-  .hero-content{padding:0 6% 55px}
-  .hero-description{font-size:14px}
-  main{padding:0 5%}
-  .section{padding-top:45px}
-  .info-card{padding:16px}
-  .info-card strong{font-size:14px}
-  .gallery-grid{gap:8px}
-  .gallery-item{height:160px}
-  .gallery-item:first-child{height:210px}
-  .travel-grid{grid-template-columns:1fr}
-  .about-box{padding:22px;font-size:14px}
-  .lightbox-prev{left:8px}
-  .lightbox-next{right:8px}
+@media(max-width:480px) {
+  .logo { font-size:23px; }
+  .nav-links { gap:10px; }
+  .nav-links a { font-size:11px; }
+  .gallery { grid-template-columns:1fr; }
+  .photo-card { height:240px; }
+  .hero h1 { font-size:43px; }
+  .about-card { padding:23px; }
 }
 </style>
 </head>
@@ -456,486 +352,254 @@ footer{
 <body>
 
 <header class="navbar">
-  <a href="index.html" class="logo">VY<span>RO</span></a>
+  <a class="logo" href="index.html">VYRO<span>.</span></a>
 
-  <nav class="navlinks">
+  <nav class="nav-links">
     <a href="index.html">Home</a>
-    <a href="destinations.html">Explore</a>
     <a href="india.html">India</a>
-    <button class="back-btn" onclick="history.back()">← Back</button>
+    <a href="destinations.html">Destinations</a>
   </nav>
 </header>
 
-<section class="hero">
-
-  <img class="hero-bg" id="heroImage" alt="Destination landscape">
-
-  <div class="hero-overlay"></div>
-
+<section class="hero" id="hero">
   <div class="hero-content">
-    <div class="eyebrow" id="heroEyebrow">VYRO DESTINATION DISCOVERY</div>
+    <div class="eyebrow">DISCOVER HIMACHAL PRADESH</div>
 
-    <h1 id="placeTitle">Discover This Place</h1>
+    <h1 id="placeName">Loading destination...</h1>
 
-    <p class="hero-description" id="heroDescription">
-      Explore beautiful destinations with VYRO.
+    <p id="heroDescription">
+      Discover beautiful places with VYRO Travel.
     </p>
 
-    <div class="hero-actions">
-      <button class="primary-btn" onclick="scrollToGallery()">
-        Explore Photos ↗
-      </button>
-
-      <button class="secondary-btn" onclick="scrollToAbout()">
-        Discover Place
-      </button>
+    <div class="location-line">
+      <span id="districtLabel">District</span>
+      <span id="categoryLabel">Category</span>
+      <span>Himachal Pradesh, India</span>
     </div>
   </div>
 </section>
 
-<main>
+<main class="container">
 
   <section class="section">
     <div class="section-heading">
-      <h2>Destination Overview</h2>
-      <p>Essential information about this destination.</p>
+      <small>DESTINATION INFORMATION</small>
+      <h2>Explore This Place</h2>
+      <p>Discover the destination and learn more about its surroundings.</p>
     </div>
 
-    <div class="info-grid">
+    <div class="about-card">
+      <h3 id="aboutTitle">About this destination</h3>
+      <p id="aboutDescription"></p>
 
-      <div class="info-card">
-        <div class="icon">📍</div>
-        <small>Location</small>
-        <strong id="locationInfo">Himachal Pradesh, India</strong>
+      <div class="info-grid">
+        <div class="info-card">
+          <small>Destination</small>
+          <strong id="infoName">Loading...</strong>
+        </div>
+
+        <div class="info-card">
+          <small>District</small>
+          <strong id="infoDistrict">Loading...</strong>
+        </div>
+
+        <div class="info-card">
+          <small>Category</small>
+          <strong id="infoCategory">Loading...</strong>
+        </div>
       </div>
-
-      <div class="info-card">
-        <div class="icon">🏞️</div>
-        <small>District</small>
-        <strong id="districtInfo">Not specified</strong>
-      </div>
-
-      <div class="info-card">
-        <div class="icon">🌄</div>
-        <small>Category</small>
-        <strong id="categoryInfo">Destination</strong>
-      </div>
-
-      <div class="info-card">
-        <div class="icon">🌍</div>
-        <small>Country</small>
-        <strong>India</strong>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="section" id="aboutSection">
-    <div class="section-heading">
-      <h2>About This Place</h2>
-      <p>Get to know your destination.</p>
-    </div>
-
-    <div class="about-box" id="aboutText">
-      Destination information will appear here.
     </div>
   </section>
 
   <section class="section" id="gallerySection">
-
     <div class="section-heading">
-      <h2>Explore Photo Gallery</h2>
-      <p>Discover visual views of this destination.</p>
+      <small>VISUAL DISCOVERY</small>
+      <h2>Destination Gallery</h2>
+      <p>Explore photographs related to this destination.</p>
     </div>
 
-    <div class="gallery-grid" id="gallery">
-      <div class="loading">Loading destination photos...</div>
+    <div class="gallery" id="gallery">
+      <div class="loading">Loading destination photographs...</div>
     </div>
-
-    <p class="gallery-note">
-      Photos are retrieved from Wikimedia Commons. Image availability and relevance may vary.
-    </p>
-
-    <div class="photo-credit" id="photoCredit"></div>
-
   </section>
 
   <section class="section">
-
     <div class="section-heading">
-      <h2>Travel Essentials</h2>
-      <p>Useful things to consider before exploring.</p>
+      <small>FIND YOUR WAY</small>
+      <h2>Explore Location</h2>
+      <p>View the destination's location on the map.</p>
     </div>
 
-    <div class="travel-grid">
-
-      <article class="travel-card">
-        <h3>🚗 Getting There</h3>
-        <p>Check available road, rail and air connections before starting your journey. Confirm current transport services independently.</p>
-      </article>
-
-      <article class="travel-card">
-        <h3>🏨 Stay Planning</h3>
-        <p>Compare accommodation options, location, facilities and recent guest reviews before making a booking.</p>
-      </article>
-
-      <article class="travel-card">
-        <h3>🎒 Travel Preparation</h3>
-        <p>Check local weather, road conditions, seasonal accessibility and any travel advisories before visiting.</p>
-      </article>
-
+    <div class="map-box">
+      <iframe
+        id="mapFrame"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Destination map">
+      </iframe>
     </div>
 
+    <a class="map-link" id="mapLink" href="#" target="_blank" rel="noopener">
+      Open in Google Maps →
+    </a>
   </section>
+
+  <p class="disclaimer">
+    VYRO Travel destination information is provided for discovery and
+    general guidance. Photographs are retrieved from Wikimedia Commons
+    and may have individual licensing and attribution requirements.
+    Always verify travel conditions and local information before visiting.
+  </p>
 
 </main>
 
-<footer>
-  <div class="footer-logo">VY<span>RO</span></div>
-  <p>Discover places. Explore the world. Plan your journey.</p>
-  <p>© 2026 VYRO. Travel discovery platform.</p>
+<footer class="footer">
+  <strong>VYRO.</strong> — Discover More. Travel Further.
+  <p style="margin-top:10px;">© 2026 VYRO Travel. All rights reserved.</p>
 </footer>
 
-<!-- FULLSCREEN PHOTO VIEWER -->
-
-<div class="lightbox" id="lightbox">
-
-  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
-
-  <button class="lightbox-prev" onclick="changePhoto(-1)" aria-label="Previous photo">‹</button>
-
-  <img id="lightboxImage" alt="Destination photo">
-
-  <button class="lightbox-next" onclick="changePhoto(1)" aria-label="Next photo">›</button>
-
-  <div class="lightbox-count" id="lightboxCount"></div>
-
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="close-lightbox" aria-label="Close photo viewer">×</button>
+  <img id="lightboxImage" src="" alt="Full size destination photograph">
 </div>
 
 <script>
-/* ==========================================
-   VYRO PLACE DETAILS
-   Dynamic destination information
-========================================== */
-
 const params = new URLSearchParams(window.location.search);
 
-const placeName = params.get("name") || "Discover Himachal Pradesh";
+const place = params.get("name") || "Unknown Destination";
 const district = params.get("district") || "Himachal Pradesh";
 const category = params.get("category") || "Destination";
-const description = params.get("description") || 
-  "Explore this beautiful destination in Himachal Pradesh and discover its landscapes, local culture and surrounding attractions.";
+const description = params.get("description") ||
+  "Discover this beautiful destination in Himachal Pradesh.";
 
-const suppliedPhoto = params.get("photo") || "";
+const safeText = value => String(value).replace(/[<>]/g, "");
 
-const gallery = document.getElementById("gallery");
-const heroImage = document.getElementById("heroImage");
+const placeName = safeText(place);
+const districtName = safeText(district);
+const categoryName = safeText(category);
+const placeDescription = safeText(description);
 
-let photos = [];
-let currentPhoto = 0;
+document.title = placeName + " | VYRO Travel";
 
-/* BASIC TEXT */
+document.getElementById("placeName").textContent = placeName;
+document.getElementById("heroDescription").textContent = placeDescription;
 
-document.title = placeName + " | VYRO";
+document.getElementById("districtLabel").textContent =
+  "📍 " + districtName;
 
-document.getElementById("placeTitle").textContent = placeName;
+document.getElementById("categoryLabel").textContent =
+  categoryName;
 
-document.getElementById("heroDescription").textContent = description;
+document.getElementById("aboutTitle").textContent =
+  "About " + placeName;
 
-document.getElementById("aboutText").textContent = description;
+document.getElementById("aboutDescription").textContent =
+  placeDescription + " Explore photographs and view its location through VYRO Travel.";
 
-document.getElementById("districtInfo").textContent = district;
+document.getElementById("infoName").textContent = placeName;
+document.getElementById("infoDistrict").textContent = districtName;
+document.getElementById("infoCategory").textContent = categoryName;
 
-document.getElementById("categoryInfo").textContent = category;
+const mapQuery = encodeURIComponent(
+  placeName + ", " + districtName + ", Himachal Pradesh, India"
+);
 
-document.getElementById("locationInfo").textContent =
-  district + ", Himachal Pradesh, India";
+document.getElementById("mapFrame").src =
+  "https://maps.google.com/maps?q=" + mapQuery + "&output=embed";
 
-document.getElementById("heroEyebrow").textContent =
-  category.toUpperCase() + " • HIMACHAL PRADESH";
+document.getElementById("mapLink").href =
+  "https://www.google.com/maps/search/?api=1&query=" + mapQuery;
 
-/* ==========================================
-   WIKIMEDIA COMMONS PHOTO SEARCH
-========================================== */
+// Wikimedia Commons photo gallery
+async function loadGallery() {
+  const gallery = document.getElementById("gallery");
 
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
+  const searchTerm =
+    placeName + " " + districtName + " Himachal Pradesh";
 
-function createPhotoCard(photo,index){
+  const api =
+    "https://commons.wikimedia.org/w/api.php" +
+    "?action=query" +
+    "&generator=search" +
+    "&gsrsearch=" + encodeURIComponent(searchTerm) +
+    "&gsrnamespace=6" +
+    "&gsrlimit=15" +
+    "&prop=imageinfo" +
+    "&iiprop=url" +
+    "&iiurlwidth=1200" +
+    "&format=json" +
+    "&origin=*";
 
-  const button = document.createElement("button");
-  button.className = "gallery-item";
-  button.type = "button";
-  button.setAttribute("aria-label","View destination photo " + (index+1));
+  try {
+    const response = await fetch(api);
 
-  const img = document.createElement("img");
-  img.src = photo.url;
-  img.alt = photo.title || placeName;
-  img.loading = index === 0 ? "eager" : "lazy";
-
-  img.onerror = () => {
-    button.remove();
-  };
-
-  button.appendChild(img);
-
-  button.addEventListener("click",()=>{
-    openLightbox(index);
-  });
-
-  gallery.appendChild(button);
-}
-
-function showFallback(){
-
-  gallery.innerHTML = "";
-
-  const message = document.createElement("div");
-  message.className = "loading";
-  message.textContent =
-    "Destination photos are currently unavailable. Please try again later.";
-
-  gallery.appendChild(message);
-
-  heroImage.removeAttribute("src");
-  heroImage.style.background =
-    "linear-gradient(135deg,#292929,#090909)";
-}
-
-async function loadPhotos(){
-
-  gallery.innerHTML =
-    '<div class="loading">Discovering destination photos...</div>';
-
-  const searchTerms = [
-    placeName + " " + district + " Himachal Pradesh India",
-    placeName + " Himachal Pradesh landscape",
-    district + " Himachal Pradesh tourism"
-  ];
-
-  const found = [];
-  const used = new Set();
-
-  try{
-
-    if(suppliedPhoto && /^https?:\/\//i.test(suppliedPhoto)){
-      found.push({
-        url:suppliedPhoto,
-        title:placeName,
-        source:suppliedPhoto
-      });
+    if (!response.ok) {
+      throw new Error("Photo service unavailable");
     }
 
-    for(const term of searchTerms){
+    const data = await response.json();
 
-      if(found.length >= 12) break;
+    const pages = data.query && data.query.pages
+      ? Object.values(data.query.pages)
+      : [];
 
-      const api =
-        "https://commons.wikimedia.org/w/api.php" +
-        "?action=query" +
-        "&generator=search" +
-        "&gsrsearch=" + encodeURIComponent("filetype:bitmap " + term) +
-        "&gsrnamespace=6" +
-        "&gsrlimit=10" +
-        "&prop=imageinfo" +
-        "&iiprop=url|extmetadata" +
-        "&iiurlwidth=1400" +
-        "&format=json" +
-        "&origin=*";
-
-      const response = await fetch(api);
-
-      if(!response.ok) continue;
-
-      const data = await response.json();
-
-      const pages = Object.values(data.query?.pages || {});
-
-      for(const page of pages){
-
-        const info = page.imageinfo?.[0];
-
-        if(!info) continue;
-
-        const url = info.thumburl || info.url;
-
-        if(!url || used.has(url)) continue;
-
-        if(!/\.(jpg|jpeg|png|webp)/i.test(url.split("?")[0])) continue;
-
-        used.add(url);
-
-        found.push({
-          url:url,
-          title:page.title || placeName,
-          source:info.descriptionurl || info.url,
-          artist:info.extmetadata?.Artist?.value || "",
-          license:info.extmetadata?.LicenseShortName?.value || ""
-        });
-
-        if(found.length >= 12) break;
-      }
-    }
-
-    photos = found;
-
-    if(!photos.length){
-      showFallback();
-      return;
-    }
+    const photos = pages
+      .filter(page => page.imageinfo && page.imageinfo[0])
+      .map(page => ({
+        title: page.title,
+        url: page.imageinfo[0].thumburl ||
+             page.imageinfo[0].url
+      }));
 
     gallery.innerHTML = "";
 
-    photos.forEach((photo,index)=>{
-      createPhotoCard(photo,index);
+    if (!photos.length) {
+      gallery.innerHTML =
+        '<div class="loading">No photographs found for this destination yet.</div>';
+      return;
+    }
+
+    photos.forEach(photo => {
+      const card = document.createElement("div");
+      card.className = "photo-card";
+
+      const img = document.createElement("img");
+      img.src = photo.url;
+      img.alt = photo.title;
+      img.loading = "lazy";
+
+      img.onerror = () => card.remove();
+
+      card.appendChild(img);
+
+      card.addEventListener("click", () => {
+        openLightbox(photo.url);
+      });
+
+      gallery.appendChild(card);
     });
 
-    heroImage.src = photos[0].url;
-
-    heroImage.onerror = ()=>{
-      heroImage.style.display = "none";
-    };
-
-    updateCredits();
-
-  }catch(error){
-
-    console.error("VYRO photo loading error:",error);
-
-    if(!photos.length){
-      showFallback();
-    }else{
-      gallery.innerHTML = "";
-      photos.forEach((photo,index)=>{
-        createPhotoCard(photo,index);
-      });
-    }
+  } catch (error) {
+    gallery.innerHTML =
+      '<div class="loading">Photographs could not be loaded. Please try again later.</div>';
   }
 }
 
-/* ==========================================
-   PHOTO CREDITS
-========================================== */
-
-function updateCredits(){
-
-  const credit = document.getElementById("photoCredit");
-  credit.textContent = "";
-
-  const text = document.createElement("span");
-  text.textContent =
-    "Image source: Wikimedia Commons. Individual image attribution and licensing may vary.";
-
-  credit.appendChild(text);
-
-  const source = photos[0]?.source;
-
-  if(source){
-    const link = document.createElement("a");
-    link.href = source;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = " View source";
-    credit.appendChild(link);
-  }
-}
-
-/* ==========================================
-   FULLSCREEN GALLERY
-========================================== */
-
-function openLightbox(index){
-
-  if(!photos.length) return;
-
-  currentPhoto = Math.max(0,Math.min(index,photos.length-1));
-
+function openLightbox(url) {
+  document.getElementById("lightboxImage").src = url;
   document.getElementById("lightbox").classList.add("active");
-
-  document.body.style.overflow = "hidden";
-
-  updateLightbox();
 }
 
-function updateLightbox(){
-
-  document.getElementById("lightboxImage").src =
-    photos[currentPhoto].url;
-
-  document.getElementById("lightboxCount").textContent =
-    (currentPhoto+1) + " / " + photos.length;
-}
-
-function closeLightbox(){
-
+function closeLightbox() {
   document.getElementById("lightbox").classList.remove("active");
-
-  document.body.style.overflow = "";
+  document.getElementById("lightboxImage").src = "";
 }
 
-function changePhoto(direction){
-
-  if(!photos.length) return;
-
-  currentPhoto =
-    (currentPhoto + direction + photos.length) % photos.length;
-
-  updateLightbox();
-}
-
-document.getElementById("lightbox").addEventListener("click",event=>{
-
-  if(event.target.id === "lightbox"){
-    closeLightbox();
-  }
-
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeLightbox();
 });
 
-document.addEventListener("keydown",event=>{
-
-  const lightbox = document.getElementById("lightbox");
-
-  if(!lightbox.classList.contains("active")) return;
-
-  if(event.key === "Escape") closeLightbox();
-
-  if(event.key === "ArrowRight") changePhoto(1);
-
-  if(event.key === "ArrowLeft") changePhoto(-1);
-
-});
-
-/* ==========================================
-   SECTION NAVIGATION
-========================================== */
-
-function scrollToGallery(){
-
-  document.getElementById("gallerySection").scrollIntoView({
-    behavior:"smooth"
-  });
-
-}
-
-function scrollToAbout(){
-
-  document.getElementById("aboutSection").scrollIntoView({
-    behavior:"smooth"
-  });
-
-}
-
-/* START */
-
-loadPhotos();
-
+loadGallery();
 </script>
 
 </body>
