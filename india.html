@@ -4,10 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Explore India | VYRO Travel</title>
-<meta name="description" content="Explore India's states, union territories, districts, small towns, villages, valleys, lakes and hidden tourist destinations with VYRO.">
-<meta name="keywords" content="India tourism, Himachal Pradesh tourism, Kullu Manali, Indian tourist places, hidden places in India, travel destinations">
+<meta name="description" content="Explore Indian states, districts, villages, valleys, lakes and destinations with VYRO.">
 <meta name="theme-color" content="#080808">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,414 +16,138 @@
 :root {
   --bg:#080808;
   --surface:#141414;
-  --surface2:#1c1c1c;
   --red:#e50914;
   --text:#fff;
-  --muted:#a5a5a5;
-  --border:rgba(255,255,255,.10);
+  --muted:#aaa;
+  --border:rgba(255,255,255,.1);
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
-
 html{scroll-behavior:smooth}
-
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-}
-
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+body.modal-open{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 
 .navbar{
-  height:72px;
-  padding:0 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:rgba(8,8,8,.94);
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:50;
-  backdrop-filter:blur(16px);
+  height:70px;padding:0 6%;display:flex;align-items:center;
+  justify-content:space-between;background:#090909;
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50
 }
-
-.logo{
-  font-family:'Outfit',sans-serif;
-  font-size:29px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-
+.logo{font:800 29px Outfit;letter-spacing:2px}
 .logo span{color:var(--red)}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:25px;
-  color:#ccc;
-  font-size:14px;
-}
-
-.nav-links a:hover{color:#fff}
-
-.nav-home{
-  background:var(--red);
-  padding:10px 17px;
-  border-radius:7px;
-  color:#fff;
-}
+.nav-links{display:flex;gap:24px;font-size:13px;color:#ccc}
+.nav-home{background:var(--red);padding:10px 15px;border-radius:6px;color:white}
 
 .hero{
-  min-height:430px;
-  padding:90px 7%;
-  display:flex;
-  align-items:center;
-  background:
-    linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.66),rgba(0,0,0,.2)),
-    linear-gradient(0deg,#080808,transparent 45%),
-    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85');
-  background-size:cover;
-  background-position:center;
+  min-height:440px;padding:85px 7%;display:flex;align-items:center;
+  background:linear-gradient(90deg,#000e,#0008,transparent),
+  linear-gradient(0deg,#080808,transparent 50%),
+  url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85') center/cover
 }
-
 .hero-content{max-width:760px}
-
-.eyebrow{
-  color:#ff555d;
-  font-weight:800;
-  font-size:12px;
-  letter-spacing:3px;
-  text-transform:uppercase;
-}
-
-.hero h1{
-  font-family:'Outfit',sans-serif;
-  font-size:clamp(42px,7vw,78px);
-  line-height:1.05;
-  margin:17px 0;
-}
-
+.eyebrow{font-size:11px;color:#ff5962;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.hero h1{font:800 clamp(42px,7vw,76px)/1.08 Outfit;margin:17px 0}
 .hero h1 span{color:var(--red)}
+.hero p{color:#ccc;line-height:1.8;max-width:650px}
+.hero-button{display:inline-block;background:var(--red);padding:14px 22px;border-radius:6px;margin-top:24px;font-weight:700}
 
-.hero p{
-  color:#ccc;
-  max-width:650px;
-  font-size:16px;
-  line-height:1.8;
-}
-
-.hero-button{
-  display:inline-block;
-  background:var(--red);
-  padding:14px 23px;
-  border-radius:7px;
-  margin-top:25px;
-  font-weight:700;
-}
-
-.section{
-  padding:65px 6%;
-}
-
-.section-heading{
-  margin-bottom:28px;
-}
-
-.section-heading h2{
-  font-family:'Outfit',sans-serif;
-  font-size:clamp(27px,4vw,39px);
-  margin-bottom:9px;
-}
-
-.section-heading p{
-  color:var(--muted);
-  line-height:1.7;
-}
-
-.search-box{
-  width:100%;
-  max-width:650px;
-  margin:25px 0;
-  position:relative;
-}
-
+.section{padding:60px 6%}
+.section-heading{margin-bottom:25px}
+.section-heading h2{font:700 36px Outfit;margin:10px 0}
+.section-heading p,.state-title p{color:var(--muted);font-size:13px;line-height:1.7}
+.search-box{max-width:650px;margin:22px 0}
 .search-box input{
-  width:100%;
-  padding:17px 20px;
-  background:#171717;
-  border:1px solid var(--border);
-  border-radius:9px;
-  outline:none;
-  color:white;
-  font-size:15px;
+  width:100%;padding:16px 18px;background:#171717;color:white;
+  border:1px solid var(--border);border-radius:8px;outline:none
 }
-
 .search-box input:focus{border-color:var(--red)}
-
-.region-tabs,.district-tabs,.category-tabs{
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  margin:20px 0;
-}
-
+.region-tabs,.district-tabs,.category-tabs{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
 .filter-btn{
-  background:#191919;
-  border:1px solid var(--border);
-  color:#ccc;
-  border-radius:30px;
-  padding:10px 16px;
-  cursor:pointer;
-  transition:.2s;
-  font-size:13px;
+  background:#191919;border:1px solid var(--border);color:#ccc;
+  border-radius:25px;padding:10px 15px;cursor:pointer;font-size:12px
 }
+.filter-btn.active,.filter-btn:hover{background:var(--red);color:white;border-color:var(--red)}
 
-.filter-btn:hover,.filter-btn.active{
-  background:var(--red);
-  color:white;
-  border-color:var(--red);
-}
-
-.state-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-}
-
+.state-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
 .state-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  padding:17px;
-  border-radius:10px;
-  cursor:pointer;
-  transition:.25s;
-  min-height:90px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:7px;
+  background:var(--surface);border:1px solid var(--border);
+  padding:17px;border-radius:9px;min-height:90px;
+  display:flex;flex-direction:column;justify-content:center;gap:7px;cursor:pointer
 }
-
-.state-card:hover{
-  transform:translateY(-4px);
-  border-color:var(--red);
-}
-
-.state-card.active{
-  border-color:var(--red);
-  background:#241012;
-}
-
+.state-card:hover,.state-card.active{border-color:var(--red);background:#211012}
 .state-card strong{font-size:14px}
-.state-card small{color:var(--muted);font-size:11px}
+.state-card small{font-size:11px;color:var(--muted)}
+.state-status{font-size:10px;color:#ff6a72;text-transform:uppercase;letter-spacing:1px}
 
-.state-card .state-status{
-  color:#ff686f;
-  font-size:10px;
-  letter-spacing:1px;
-  text-transform:uppercase;
-}
+.state-title{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.state-title h2{font:700 32px Outfit;margin-top:7px}
+.count{background:#251012;color:#ff7a80;padding:10px;border-radius:6px;font-size:12px}
 
-.state-title{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-bottom:20px;
-}
-
-.state-title h2{
-  font-family:'Outfit',sans-serif;
-  font-size:32px;
-}
-
-.state-title p{color:var(--muted);font-size:13px;margin-top:6px}
-
-.count{
-  background:#251012;
-  color:#ff7a80;
-  padding:9px 13px;
-  border-radius:7px;
-  font-size:12px;
-}
-
-.place-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
-}
-
-.place-card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;
-  overflow:hidden;
-  transition:.25s;
-}
-
-.place-card:hover{
-  transform:translateY(-5px);
-  border-color:rgba(229,9,20,.65);
-}
-
-.place-image{
-  height:220px;
-  position:relative;
-  background:
-    linear-gradient(135deg,#242424,#111);
-  overflow:hidden;
-  cursor:pointer;
-}
-
-.place-image img{
-  height:100%;
-  width:100%;
-  object-fit:cover;
-  display:block;
-  transition:.5s;
-}
-
-.place-card:hover .place-image img{transform:scale(1.06)}
-
-.photo-label{
-  position:absolute;
-  bottom:10px;
-  right:10px;
-  background:rgba(0,0,0,.7);
-  padding:6px 9px;
-  border-radius:5px;
-  font-size:10px;
-}
-
+.place-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.place-card{background:var(--surface);border:1px solid var(--border);border-radius:11px;overflow:hidden;transition:.25s}
+.place-card:hover{transform:translateY(-5px);border-color:var(--red)}
+.place-image{height:230px;background:linear-gradient(135deg,#252525,#111);position:relative;cursor:zoom-in;overflow:hidden}
+.place-image img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.place-card:hover img{transform:scale(1.05)}
+.photo-label{position:absolute;bottom:10px;right:10px;background:#000b;padding:7px 10px;border-radius:5px;font-size:10px}
 .place-info{padding:18px}
+.place-info h3{font:700 21px Outfit;margin-bottom:8px}
+.place-info p{font-size:13px;color:var(--muted);line-height:1.65}
+.place-meta{display:flex;justify-content:space-between;gap:10px;margin-top:15px}
+.place-district{font-size:11px;color:#ff6a72;font-weight:700}
+.place-category{font-size:10px;background:#252525;padding:6px 9px;border-radius:5px}
+.explore-link{color:#ff646c;margin-top:13px;font-weight:700;font-size:13px}
+.empty{display:none;padding:30px;text-align:center;background:#141414;color:#aaa;border-radius:9px}
+.note{margin-top:25px;padding:18px;background:#121212;border:1px solid var(--border);border-radius:9px;color:#aaa;font-size:12px;line-height:1.8}
+.footer{padding:35px 6%;text-align:center;border-top:1px solid var(--border);color:#777;font-size:12px;line-height:1.8}
 
-.place-info h3{
-  font-family:'Outfit',sans-serif;
-  font-size:21px;
-  margin-bottom:7px;
-}
-
-.place-info p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.65;
-}
-
-.place-meta{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-top:15px;
-}
-
-.place-district{
-  color:#ff6a72;
-  font-size:11px;
-  font-weight:700;
-}
-
-.place-category{
-  font-size:10px;
-  color:#bbb;
-  background:#252525;
-  padding:6px 9px;
-  border-radius:5px;
-}
-
-.empty{
-  display:none;
-  padding:35px;
-  text-align:center;
-  color:var(--muted);
-  background:var(--surface);
-  border-radius:10px;
-}
-
-.note{
-  border:1px solid var(--border);
-  background:#121212;
-  padding:18px;
-  border-radius:9px;
-  color:#aaa;
-  font-size:12px;
-  line-height:1.7;
-  margin-top:25px;
-}
-
-.footer{
-  border-top:1px solid var(--border);
-  padding:35px 6%;
-  text-align:center;
-  color:#777;
-  font-size:12px;
-  line-height:1.8;
-}
-
+/* FULLSCREEN GALLERY */
 .lightbox{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.96);
-  z-index:100;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
+  display:none;position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,.97);padding:22px;
+  align-items:center;justify-content:center
 }
-
 .lightbox.open{display:flex}
-
-.lightbox img{
-  max-width:95%;
-  max-height:82vh;
-  object-fit:contain;
+.lightbox-content{width:min(1200px,95vw);display:flex;flex-direction:column;align-items:center;gap:12px}
+.lightbox-main{height:min(68vh,750px);width:100%;display:flex;justify-content:center;align-items:center}
+.lightbox-main img{max-width:100%;max-height:100%;object-fit:contain;border-radius:7px}
+.close-lightbox{position:absolute;top:15px;right:25px;background:none;border:0;color:white;font-size:38px;cursor:pointer}
+.gallery-nav{
+  position:absolute;top:45%;transform:translateY(-50%);
+  width:48px;height:48px;border-radius:50%;border:1px solid #555;
+  background:#222;color:white;font-size:27px;cursor:pointer
 }
-
-.close-lightbox{
-  position:absolute;
-  top:20px;
-  right:25px;
-  font-size:35px;
-  color:white;
-  cursor:pointer;
-  background:none;
-  border:0;
-}
-
-.photo-credit{
-  position:absolute;
-  bottom:15px;
-  color:#aaa;
-  font-size:11px;
-  text-align:center;
-}
+.gallery-nav:hover{background:var(--red)}
+.gallery-prev{left:20px}
+.gallery-next{right:20px}
+.gallery-caption{text-align:center;color:#ddd;font-size:13px;line-height:1.7}
+.gallery-counter{font-size:11px;color:#999}
+.gallery-thumbs{display:flex;gap:8px;max-width:90vw;overflow-x:auto;padding:6px}
+.gallery-thumb{width:75px;height:52px;flex:none;padding:0;border:2px solid transparent;background:#222;cursor:pointer;border-radius:5px;overflow:hidden}
+.gallery-thumb.active{border-color:var(--red)}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover}
+.gallery-source{color:#ff777e;text-decoration:underline;margin-left:7px}
 
 @media(max-width:900px){
-  .state-grid{grid-template-columns:repeat(3,1fr)}
-  .place-grid{grid-template-columns:repeat(2,1fr)}
+ .state-grid{grid-template-columns:repeat(3,1fr)}
+ .place-grid{grid-template-columns:repeat(2,1fr)}
 }
-
 @media(max-width:600px){
-  .navbar{padding:0 5%;height:63px}
-  .logo{font-size:24px}
-  .nav-links{gap:10px;font-size:12px}
-  .nav-links a:not(.nav-home){display:none}
-  .hero{min-height:380px;padding:65px 6%}
-  .hero p{font-size:14px}
-  .section{padding:45px 5%}
-  .state-grid{grid-template-columns:repeat(2,1fr);gap:9px}
-  .state-card{padding:13px;min-height:80px}
-  .place-grid{grid-template-columns:1fr}
-  .place-image{height:230px}
-  .state-title h2{font-size:27px}
+ .navbar{height:62px;padding:0 5%}
+ .logo{font-size:24px}
+ .nav-links{gap:10px;font-size:11px}
+ .nav-links a:not(.nav-home){display:none}
+ .hero{min-height:370px;padding:60px 6%}
+ .section{padding:42px 5%}
+ .state-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .place-grid{grid-template-columns:1fr}
+ .place-image{height:235px}
+ .gallery-main{height:55vh}
+ .gallery-nav{top:auto;bottom:100px;transform:none;width:42px;height:42px}
+ .gallery-prev{left:12px}.gallery-next{right:12px}
 }
 </style>
 </head>
-
 <body>
 
 <header class="navbar">
@@ -442,11 +164,7 @@ button,input{font:inherit}
   <div class="hero-content">
     <div class="eyebrow">Discover every corner of India</div>
     <h1>Explore <span>India.</span><br>Beyond the Famous.</h1>
-    <p>
-      From famous destinations to small hill towns, peaceful villages,
-      hidden valleys, lakes, waterfalls and heritage places.
-      Discover India one state and one district at a time.
-    </p>
+    <p>Discover India's famous destinations, small towns, peaceful villages, hidden valleys, lakes, waterfalls and heritage places.</p>
     <a href="#states" class="hero-button">Explore States ↓</a>
   </div>
 </section>
@@ -455,14 +173,9 @@ button,input{font:inherit}
   <div class="section-heading">
     <div class="eyebrow">28 States · 8 Union Territories</div>
     <h2>Choose Your Region</h2>
-    <p>Select a state or union territory to explore its destinations.
-       More state databases will be added progressively.</p>
+    <p>Select a state or union territory to explore its destinations.</p>
   </div>
-
-  <div class="search-box">
-    <input id="stateSearch" type="search" placeholder="Search any Indian state or UT...">
-  </div>
-
+  <div class="search-box"><input id="stateSearch" placeholder="Search any Indian state or UT..."></div>
   <div class="region-tabs" id="regionTabs">
     <button class="filter-btn active" data-region="All">All</button>
     <button class="filter-btn" data-region="North">North</button>
@@ -472,7 +185,6 @@ button,input{font:inherit}
     <button class="filter-btn" data-region="Central">Central</button>
     <button class="filter-btn" data-region="North East">North East</button>
   </div>
-
   <div class="state-grid" id="stateGrid"></div>
 </section>
 
@@ -483,597 +195,381 @@ button,input{font:inherit}
       <h2>Himachal Pradesh</h2>
       <p>Explore districts, towns, villages, valleys and scenic places.</p>
     </div>
-    <div class="count" id="placeCount">Loading places...</div>
+    <div class="count" id="placeCount">Loading...</div>
   </div>
-
-  <div class="search-box">
-    <input id="placeSearch" type="search"
-      placeholder="Search Manali, Jibhi, Palampur, Chitkul...">
-  </div>
-
+  <div class="search-box"><input id="placeSearch" placeholder="Search Manali, Jibhi, Palampur, Chitkul..."></div>
   <div class="district-tabs" id="districtTabs">
     <button class="filter-btn active" data-district="All">All Districts</button>
   </div>
-
   <div class="category-tabs" id="categoryTabs">
     <button class="filter-btn active" data-category="All">All Places</button>
     <button class="filter-btn" data-category="Hill Station">Hill Stations</button>
-    <button class="filter-btn" data-category="Village">Villages & Towns</button>
+    <button class="filter-btn" data-category="Village">Villages</button>
     <button class="filter-btn" data-category="Valley">Valleys</button>
     <button class="filter-btn" data-category="Lake">Lakes</button>
     <button class="filter-btn" data-category="Heritage">Heritage</button>
     <button class="filter-btn" data-category="Nature">Nature</button>
   </div>
-
   <div class="place-grid" id="placeGrid"></div>
-  <div class="empty" id="emptyMessage">
-    No matching places found. Try another name or district.
-  </div>
-
-  <div class="note">
-    <strong>About this database:</strong>
-    This is VYRO's first Himachal Pradesh destination collection.
-    It includes a starter selection, not a claim that every village or
-    tourist spot has already been catalogued. Some remote locations may
-    require local guidance, seasonal road checks and permission.
-    Photo results are fetched from Wikimedia Commons and may vary in relevance.
-  </div>
+  <div class="empty" id="emptyMessage">No matching places found.</div>
+  <div class="note"><strong>Database note:</strong> This is a growing Himachal Pradesh collection, not a complete catalogue of every village. Verify local access, seasonal conditions and permissions before travel. Photos are fetched from Wikimedia Commons and relevance may vary.</div>
 </section>
 
 <footer class="footer">
   <strong>VYRO TRAVEL</strong><br>
   Discover more places. Explore responsibly.<br>
-  © 2026 VYRO. Destination information should be verified before travel.
+  © 2026 VYRO.
 </footer>
 
-<div class="lightbox" id="lightbox">
-  <button class="close-lightbox" id="closeLightbox" aria-label="Close">×</button>
-  <img id="lightboxImage" alt="Destination photograph">
-  <div class="photo-credit" id="photoCredit"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="close-lightbox" id="closeLightbox">×</button>
+  <button class="gallery-nav gallery-prev" id="galleryPrev">‹</button>
+  <div class="lightbox-content">
+    <div class="lightbox-main"><img id="lightboxImage" alt="Destination photograph"></div>
+    <div class="gallery-caption" id="photoCredit"></div>
+    <div class="gallery-counter" id="galleryCounter"></div>
+    <div class="gallery-thumbs" id="galleryThumbs"></div>
+  </div>
+  <button class="gallery-nav gallery-next" id="galleryNext">›</button>
 </div>
 
 <script>
-/* ==========================================
-   VYRO INDIA DATABASE
-   Add future states inside the same structure.
-========================================== */
+"use strict";
 
 const states = [
-  ["Andhra Pradesh","South","State"],
-  ["Arunachal Pradesh","North East","State"],
-  ["Assam","North East","State"],
-  ["Bihar","East","State"],
-  ["Chhattisgarh","Central","State"],
-  ["Goa","West","State"],
-  ["Gujarat","West","State"],
-  ["Haryana","North","State"],
-  ["Himachal Pradesh","North","State"],
-  ["Jharkhand","East","State"],
-  ["Karnataka","South","State"],
-  ["Kerala","South","State"],
-  ["Madhya Pradesh","Central","State"],
-  ["Maharashtra","West","State"],
-  ["Manipur","North East","State"],
-  ["Meghalaya","North East","State"],
-  ["Mizoram","North East","State"],
-  ["Nagaland","North East","State"],
-  ["Odisha","East","State"],
-  ["Punjab","North","State"],
-  ["Rajasthan","North","State"],
-  ["Sikkim","North East","State"],
-  ["Tamil Nadu","South","State"],
-  ["Telangana","South","State"],
-  ["Tripura","North East","State"],
-  ["Uttar Pradesh","North","State"],
-  ["Uttarakhand","North","State"],
-  ["West Bengal","East","State"],
-
-  ["Andaman and Nicobar Islands","South","Union Territory"],
-  ["Chandigarh","North","Union Territory"],
-  ["Dadra and Nagar Haveli and Daman and Diu","West","Union Territory"],
-  ["Delhi","North","Union Territory"],
-  ["Jammu and Kashmir","North","Union Territory"],
-  ["Ladakh","North","Union Territory"],
-  ["Lakshadweep","South","Union Territory"],
-  ["Puducherry","South","Union Territory"]
+["Andhra Pradesh","South","State"],["Arunachal Pradesh","North East","State"],
+["Assam","North East","State"],["Bihar","East","State"],["Chhattisgarh","Central","State"],
+["Goa","West","State"],["Gujarat","West","State"],["Haryana","North","State"],
+["Himachal Pradesh","North","State"],["Jharkhand","East","State"],["Karnataka","South","State"],
+["Kerala","South","State"],["Madhya Pradesh","Central","State"],["Maharashtra","West","State"],
+["Manipur","North East","State"],["Meghalaya","North East","State"],["Mizoram","North East","State"],
+["Nagaland","North East","State"],["Odisha","East","State"],["Punjab","North","State"],
+["Rajasthan","North","State"],["Sikkim","North East","State"],["Tamil Nadu","South","State"],
+["Telangana","South","State"],["Tripura","North East","State"],["Uttar Pradesh","North","State"],
+["Uttarakhand","North","State"],["West Bengal","East","State"],
+["Andaman and Nicobar Islands","South","Union Territory"],["Chandigarh","North","Union Territory"],
+["Dadra and Nagar Haveli and Daman and Diu","West","Union Territory"],["Delhi","North","Union Territory"],
+["Jammu and Kashmir","North","Union Territory"],["Ladakh","North","Union Territory"],
+["Lakshadweep","South","Union Territory"],["Puducherry","South","Union Territory"]
 ];
 
-/*
-  Himachal Pradesh starter database.
-  Format:
-  district, place name, category, short description, photo search phrase
-*/
-
+/* district, place, category, description, photo query */
 const himachalPlaces = [
-  // BILASPUR
-  ["Bilaspur","Bilaspur Town","Town","A town beside the Gobind Sagar reservoir.","Bilaspur Himachal Pradesh town"],
-  ["Bilaspur","Gobind Sagar Lake","Lake","A large reservoir formed by the Bhakra Dam.","Gobind Sagar Lake Himachal Pradesh"],
-  ["Bilaspur","Shri Naina Devi Ji","Heritage","A well-known hilltop pilgrimage destination.","Naina Devi Temple Himachal Pradesh"],
-  ["Bilaspur","Bhakra Dam Viewpoints","Nature","Scenic viewpoints around the Bhakra reservoir.","Bhakra Dam Himachal Pradesh"],
-  ["Bilaspur","Kandrour Bridge","Heritage","A landmark bridge across the Satluj River.","Kandrour Bridge Bilaspur"],
+["Bilaspur","Bilaspur Town","Town","A town beside the Gobind Sagar reservoir.","Bilaspur Himachal Pradesh town"],
+["Bilaspur","Gobind Sagar Lake","Lake","A large reservoir formed by the Bhakra Dam.","Gobind Sagar Lake Himachal Pradesh"],
+["Bilaspur","Shri Naina Devi Ji","Heritage","A hilltop pilgrimage destination.","Naina Devi Temple Himachal Pradesh"],
+["Bilaspur","Bhakra Dam Viewpoints","Nature","Scenic viewpoints around the Bhakra reservoir.","Bhakra Dam Himachal Pradesh"],
+["Bilaspur","Kandrour Bridge","Heritage","A landmark bridge across the Satluj River.","Kandrour Bridge Bilaspur"],
 
-  // CHAMBA
-  ["Chamba","Chamba Town","Heritage","Historic town known for temples and traditional architecture.","Chamba town Himachal Pradesh"],
-  ["Chamba","Khajjiar","Hill Station","A meadow surrounded by cedar forests and mountain scenery.","Khajjiar Himachal Pradesh"],
-  ["Chamba","Dalhousie","Hill Station","A popular hill station with colonial-era character.","Dalhousie Himachal Pradesh"],
-  ["Chamba","Bharmour","Town","A mountain town known for its cultural and temple heritage.","Bharmour Chamba Himachal Pradesh"],
-  ["Chamba","Pangi Valley","Valley","A remote Himalayan valley with dramatic landscapes.","Pangi Valley Himachal Pradesh"],
-  ["Chamba","Kalatop","Nature","A forested area known for mountain and woodland scenery.","Kalatop Chamba Himachal Pradesh"],
-  ["Chamba","Sach Pass","Nature","A high mountain pass in the Chamba region.","Sach Pass Himachal Pradesh"],
+["Chamba","Chamba Town","Heritage","Historic town known for temples and traditional architecture.","Chamba town Himachal Pradesh"],
+["Chamba","Khajjiar","Hill Station","A meadow surrounded by cedar forests and mountain scenery.","Khajjiar Himachal Pradesh"],
+["Chamba","Dalhousie","Hill Station","A popular hill station with colonial-era character.","Dalhousie Himachal Pradesh"],
+["Chamba","Bharmour","Town","A mountain town known for cultural and temple heritage.","Bharmour Chamba Himachal Pradesh"],
+["Chamba","Pangi Valley","Valley","A remote Himalayan valley with dramatic landscapes.","Pangi Valley Himachal Pradesh"],
+["Chamba","Kalatop","Nature","A forested area known for mountain scenery.","Kalatop Chamba Himachal Pradesh"],
+["Chamba","Sach Pass","Nature","A high mountain pass in the Chamba region.","Sach Pass Himachal Pradesh"],
 
-  // HAMIRPUR
-  ["Hamirpur","Hamirpur Town","Town","A central town in the Hamirpur district.","Hamirpur Himachal Pradesh"],
-  ["Hamirpur","Sujanpur Tira","Heritage","A historic town associated with the Katoch rulers.","Sujanpur Tira Himachal Pradesh"],
-  ["Hamirpur","Deotsidh","Heritage","A prominent pilgrimage destination in the district.","Deotsidh Baba Balak Nath Himachal Pradesh"],
-  ["Hamirpur","Nadaun","Town","A town located near the Beas River.","Nadaun Himachal Pradesh"],
-  ["Hamirpur","Awa Devi","Nature","A hilltop area in the Hamirpur region.","Awa Devi Hamirpur Himachal Pradesh"],
+["Hamirpur","Hamirpur Town","Town","A central town in Hamirpur district.","Hamirpur Himachal Pradesh"],
+["Hamirpur","Sujanpur Tira","Heritage","A historic town associated with the Katoch rulers.","Sujanpur Tira Himachal Pradesh"],
+["Hamirpur","Deotsidh","Heritage","A prominent pilgrimage destination.","Deotsidh Baba Balak Nath Himachal Pradesh"],
+["Hamirpur","Nadaun","Town","A town located near the Beas River.","Nadaun Himachal Pradesh"],
+["Hamirpur","Awa Devi","Nature","A hilltop area in the Hamirpur region.","Awa Devi Hamirpur Himachal Pradesh"],
 
-  // KANGRA
-  ["Kangra","Dharamshala","Hill Station","A mountain town with views of the Dhauladhar range.","Dharamshala Himachal Pradesh"],
-  ["Kangra","McLeod Ganj","Town","A hill settlement known for Tibetan culture and mountain views.","McLeod Ganj Himachal Pradesh"],
-  ["Kangra","Palampur","Hill Station","A green town surrounded by tea gardens and mountain views.","Palampur Himachal Pradesh"],
-  ["Kangra","Bir","Village","A village known for its peaceful setting and mountain scenery.","Bir Himachal Pradesh"],
-  ["Kangra","Billing","Nature","A highland area near Bir with wide Himalayan views.","Billing Bir Himachal Pradesh"],
-  ["Kangra","Baijnath","Heritage","A historic town known for its ancient Shiva temple.","Baijnath Temple Himachal Pradesh"],
-  ["Kangra","Masroor Rock Cut Temples","Heritage","A historic group of rock-cut temples.","Masroor Rock Cut Temples Kangra"],
-  ["Kangra","Kangra Fort","Heritage","A historic fort overlooking the surrounding valley.","Kangra Fort Himachal Pradesh"],
-  ["Kangra","Andretta","Village","An artistic village known for pottery and its creative heritage.","Andretta village Palampur"],
-  ["Kangra","Pong Dam Lake","Lake","A large reservoir and wetland landscape.","Pong Dam Lake Himachal Pradesh"],
-  ["Kangra","Jwalamukhi","Heritage","A well-known temple town in the Kangra region.","Jwalamukhi Temple Himachal Pradesh"],
-  ["Kangra","Chamunda Devi","Heritage","A temple destination set against the Dhauladhar landscape.","Chamunda Devi Temple Kangra"],
+["Kangra","Dharamshala","Hill Station","A mountain town with views of the Dhauladhar range.","Dharamshala Himachal Pradesh"],
+["Kangra","McLeod Ganj","Town","A hill settlement known for Tibetan culture.","McLeod Ganj Himachal Pradesh"],
+["Kangra","Palampur","Hill Station","A green town surrounded by tea gardens and mountain views.","Palampur Himachal Pradesh"],
+["Kangra","Bir","Village","A village known for its peaceful setting and mountain scenery.","Bir Himachal Pradesh"],
+["Kangra","Billing","Nature","A highland area near Bir with wide Himalayan views.","Billing Bir Himachal Pradesh"],
+["Kangra","Baijnath","Heritage","A historic town known for its ancient Shiva temple.","Baijnath Temple Himachal Pradesh"],
+["Kangra","Masroor Rock Cut Temples","Heritage","A historic group of rock-cut temples.","Masroor Rock Cut Temples Kangra"],
+["Kangra","Kangra Fort","Heritage","A historic fort overlooking the valley.","Kangra Fort Himachal Pradesh"],
+["Kangra","Andretta","Village","An artistic village known for pottery.","Andretta village Palampur"],
+["Kangra","Pong Dam Lake","Lake","A large reservoir and wetland landscape.","Pong Dam Lake Himachal Pradesh"],
+["Kangra","Jwalamukhi","Heritage","A well-known temple town.","Jwalamukhi Temple Himachal Pradesh"],
+["Kangra","Chamunda Devi","Heritage","A temple destination near the Dhauladhar landscape.","Chamunda Devi Temple Kangra"],
 
-  // KINNAUR
-  ["Kinnaur","Reckong Peo","Town","A key town with views of the Kinnaur mountain landscape.","Reckong Peo Kinnaur"],
-  ["Kinnaur","Kalpa","Village","A mountain settlement with views of the Kinner Kailash range.","Kalpa Kinnaur Himachal Pradesh"],
-  ["Kinnaur","Sangla","Valley","A scenic valley settlement beside the Baspa River.","Sangla Valley Kinnaur"],
-  ["Kinnaur","Chitkul","Village","A high-altitude village in the Baspa Valley.","Chitkul Kinnaur Himachal Pradesh"],
-  ["Kinnaur","Kamru","Heritage","A historic village known for its traditional fort.","Kamru Fort Sangla"],
-  ["Kinnaur","Nako","Village","A high-altitude village known for its lake and mountain setting.","Nako village Kinnaur"],
-  ["Kinnaur","Moorang","Village","A traditional settlement in the Kinnaur region.","Moorang Kinnaur Himachal Pradesh"],
-  ["Kinnaur","Ribba","Village","A village surrounded by orchards and mountain scenery.","Ribba Kinnaur Himachal Pradesh"],
+["Kinnaur","Reckong Peo","Town","A key town with views of the Kinnaur mountains.","Reckong Peo Kinnaur"],
+["Kinnaur","Kalpa","Village","A mountain settlement with Kinner Kailash views.","Kalpa Kinnaur Himachal Pradesh"],
+["Kinnaur","Sangla","Valley","A scenic valley settlement beside the Baspa River.","Sangla Valley Kinnaur"],
+["Kinnaur","Chitkul","Village","A high-altitude village in the Baspa Valley.","Chitkul Kinnaur Himachal Pradesh"],
+["Kinnaur","Kamru","Heritage","A historic village known for its traditional fort.","Kamru Fort Sangla"],
+["Kinnaur","Nako","Village","A high-altitude village known for its lake.","Nako village Kinnaur"],
+["Kinnaur","Moorang","Village","A traditional settlement in Kinnaur.","Moorang Kinnaur Himachal Pradesh"],
+["Kinnaur","Ribba","Village","A village surrounded by orchards and mountain scenery.","Ribba Kinnaur Himachal Pradesh"],
 
-  // KULLU
-  ["Kullu","Kullu Town","Town","A valley town on the banks of the Beas River.","Kullu town Himachal Pradesh"],
-  ["Kullu","Manali","Hill Station","A popular mountain destination in the Beas Valley.","Manali Himachal Pradesh"],
-  ["Kullu","Naggar","Heritage","A heritage village with traditional architecture and valley views.","Naggar Castle Himachal Pradesh"],
-  ["Kullu","Kasol","Village","A riverside settlement in the Parvati Valley.","Kasol Parvati Valley"],
-  ["Kullu","Manikaran","Heritage","A well-known settlement in the Parvati Valley.","Manikaran Sahib Himachal Pradesh"],
-  ["Kullu","Tosh","Village","A mountain village in the upper Parvati Valley.","Tosh village Himachal Pradesh"],
-  ["Kullu","Jibhi","Village","A small mountain settlement in the Banjar region.","Jibhi Himachal Pradesh"],
-  ["Kullu","Tirthan Valley","Valley","A green valley known for riverside scenery and villages.","Tirthan Valley Himachal Pradesh"],
-  ["Kullu","Shoja","Village","A quiet mountain settlement near Jalori Pass.","Shoja Himachal Pradesh"],
-  ["Kullu","Banjar","Town","A valley town and gateway to nearby villages.","Banjar Kullu Himachal Pradesh"],
-  ["Kullu","Great Himalayan National Park","Nature","A protected Himalayan landscape and UNESCO World Heritage site.","Great Himalayan National Park Himachal Pradesh"],
-  ["Kullu","Malana","Village","A remote village with a distinctive local culture.","Malana village Himachal Pradesh"],
-  ["Kullu","Jana Waterfall","Nature","A waterfall near Naggar in a forested setting.","Jana Waterfall Naggar"],
+["Kullu","Kullu Town","Town","A valley town on the banks of the Beas River.","Kullu town Himachal Pradesh"],
+["Kullu","Manali","Hill Station","A popular mountain destination in the Beas Valley.","Manali Himachal Pradesh"],
+["Kullu","Naggar","Heritage","A heritage village with traditional architecture.","Naggar Castle Himachal Pradesh"],
+["Kullu","Kasol","Village","A riverside settlement in the Parvati Valley.","Kasol Parvati Valley"],
+["Kullu","Manikaran","Heritage","A well-known settlement in the Parvati Valley.","Manikaran Sahib Himachal Pradesh"],
+["Kullu","Tosh","Village","A mountain village in the upper Parvati Valley.","Tosh village Himachal Pradesh"],
+["Kullu","Jibhi","Village","A small mountain settlement in the Banjar region.","Jibhi Himachal Pradesh"],
+["Kullu","Tirthan Valley","Valley","A green valley known for riverside scenery.","Tirthan Valley Himachal Pradesh"],
+["Kullu","Shoja","Village","A quiet mountain settlement near Jalori Pass.","Shoja Himachal Pradesh"],
+["Kullu","Banjar","Town","A valley town and gateway to nearby villages.","Banjar Kullu Himachal Pradesh"],
+["Kullu","Great Himalayan National Park","Nature","A protected Himalayan landscape and UNESCO World Heritage site.","Great Himalayan National Park Himachal Pradesh"],
+["Kullu","Malana","Village","A remote village with a distinctive local culture.","Malana village Himachal Pradesh"],
+["Kullu","Jana Waterfall","Nature","A waterfall near Naggar in a forested setting.","Jana Waterfall Naggar"],
 
-  // LAHAUL AND SPITI
-  ["Lahaul and Spiti","Keylong","Town","An important town in the Lahaul region.","Keylong Himachal Pradesh"],
-  ["Lahaul and Spiti","Sissu","Village","A mountain village beside the Chandra River.","Sissu Lahaul Himachal Pradesh"],
-  ["Lahaul and Spiti","Kaza","Town","A main settlement in the Spiti Valley.","Kaza Spiti Himachal Pradesh"],
-  ["Lahaul and Spiti","Tabo","Heritage","A historic Himalayan settlement known for its monastery.","Tabo Monastery Spiti"],
-  ["Lahaul and Spiti","Dhankar","Heritage","A village known for its monastery and dramatic setting.","Dhankar Monastery Spiti"],
-  ["Lahaul and Spiti","Pin Valley","Valley","A high-altitude valley with striking mountain landscapes.","Pin Valley Spiti"],
-  ["Lahaul and Spiti","Udaipur","Town","A small town in the Lahaul region.","Udaipur Lahaul Himachal Pradesh"],
-  ["Lahaul and Spiti","Tandi","Nature","A scenic meeting point of the Chandra and Bhaga rivers.","Tandi Lahaul Himachal Pradesh"],
-  ["Lahaul and Spiti","Chandratal Lake","Lake","A high-altitude lake known for its mountain setting.","Chandratal Lake Spiti"],
+["Lahaul and Spiti","Keylong","Town","An important town in the Lahaul region.","Keylong Himachal Pradesh"],
+["Lahaul and Spiti","Sissu","Village","A mountain village beside the Chandra River.","Sissu Lahaul Himachal Pradesh"],
+["Lahaul and Spiti","Kaza","Town","A main settlement in the Spiti Valley.","Kaza Spiti Himachal Pradesh"],
+["Lahaul and Spiti","Tabo","Heritage","A historic Himalayan settlement known for its monastery.","Tabo Monastery Spiti"],
+["Lahaul and Spiti","Dhankar","Heritage","A village known for its monastery and dramatic setting.","Dhankar Monastery Spiti"],
+["Lahaul and Spiti","Pin Valley","Valley","A high-altitude valley with striking landscapes.","Pin Valley Spiti"],
+["Lahaul and Spiti","Udaipur","Town","A small town in the Lahaul region.","Udaipur Lahaul Himachal Pradesh"],
+["Lahaul and Spiti","Tandi","Nature","A meeting point of the Chandra and Bhaga rivers.","Tandi Lahaul Himachal Pradesh"],
+["Lahaul and Spiti","Chandratal Lake","Lake","A high-altitude lake with a mountain setting.","Chandratal Lake Spiti"],
 
-  // MANDI
-  ["Mandi","Mandi Town","Heritage","A historic town known for temples and the Beas River.","Mandi Himachal Pradesh"],
-  ["Mandi","Rewalsar Lake","Lake","A peaceful lake surrounded by hills and religious sites.","Rewalsar Lake Mandi"],
-  ["Mandi","Prashar Lake","Lake","A mountain lake with a small island and surrounding peaks.","Prashar Lake Himachal Pradesh"],
-  ["Mandi","Barot","Village","A scenic valley settlement beside the Uhl River.","Barot Valley Mandi"],
-  ["Mandi","Janjehli","Valley","A green mountain region with forests and meadows.","Janjehli Mandi Himachal Pradesh"],
-  ["Mandi","Sundernagar","Town","A town beside a large reservoir and green hills.","Sundernagar Himachal Pradesh"],
-  ["Mandi","Chindi","Village","A quiet mountain area surrounded by orchards and forests.","Chindi Mandi Himachal Pradesh"],
-  ["Mandi","Karsog","Valley","A valley region known for villages and mountain scenery.","Karsog Valley Himachal Pradesh"],
-  ["Mandi","Jogindernagar","Town","A hill town in the western part of Mandi district.","Jogindernagar Himachal Pradesh"],
+["Mandi","Mandi Town","Heritage","A historic town known for temples and the Beas River.","Mandi Himachal Pradesh"],
+["Mandi","Rewalsar Lake","Lake","A peaceful lake surrounded by hills.","Rewalsar Lake Mandi"],
+["Mandi","Prashar Lake","Lake","A mountain lake with a small island and surrounding peaks.","Prashar Lake Himachal Pradesh"],
+["Mandi","Barot","Village","A scenic valley settlement beside the Uhl River.","Barot Valley Mandi"],
+["Mandi","Janjehli","Valley","A green mountain region with forests and meadows.","Janjehli Mandi Himachal Pradesh"],
+["Mandi","Sundernagar","Town","A town beside a large reservoir and green hills.","Sundernagar Himachal Pradesh"],
+["Mandi","Chindi","Village","A quiet mountain area surrounded by orchards.","Chindi Mandi Himachal Pradesh"],
+["Mandi","Karsog","Valley","A valley region known for villages and mountain scenery.","Karsog Valley Himachal Pradesh"],
+["Mandi","Jogindernagar","Town","A hill town in western Mandi district.","Jogindernagar Himachal Pradesh"],
 
-  // SHIMLA
-  ["Shimla","Shimla","Hill Station","The state capital, known for its heritage streets and hills.","Shimla Himachal Pradesh"],
-  ["Shimla","Kufri","Hill Station","A mountain destination near Shimla.","Kufri Himachal Pradesh"],
-  ["Shimla","Narkanda","Hill Station","A mountain town known for orchards and Himalayan views.","Narkanda Himachal Pradesh"],
-  ["Shimla","Fagu","Village","A small mountain settlement surrounded by orchards.","Fagu Shimla Himachal Pradesh"],
-  ["Shimla","Mashobra","Village","A quiet green destination near Shimla.","Mashobra Himachal Pradesh"],
-  ["Shimla","Naldehra","Nature","A forested area known for its scenic golf course.","Naldehra Himachal Pradesh"],
-  ["Shimla","Tattapani","Nature","A riverside destination known for its hot springs.","Tattapani Shimla Himachal Pradesh"],
-  ["Shimla","Rampur Bushahr","Town","A historic town on the banks of the Sutlej River.","Rampur Bushahr Himachal Pradesh"],
-  ["Shimla","Rohru","Town","A town in the Pabbar Valley region.","Rohru Himachal Pradesh"],
-  ["Shimla","Kotkhai","Village","An orchard region known for its mountain setting.","Kotkhai Shimla Himachal Pradesh"],
-  ["Shimla","Hatu Peak","Nature","A high viewpoint near Narkanda.","Hatu Peak Narkanda"],
+["Shimla","Shimla","Hill Station","The state capital, known for heritage streets and hills.","Shimla Himachal Pradesh"],
+["Shimla","Kufri","Hill Station","A mountain destination near Shimla.","Kufri Himachal Pradesh"],
+["Shimla","Narkanda","Hill Station","A mountain town known for orchards and Himalayan views.","Narkanda Himachal Pradesh"],
+["Shimla","Fagu","Village","A small mountain settlement surrounded by orchards.","Fagu Shimla Himachal Pradesh"],
+["Shimla","Mashobra","Village","A quiet green destination near Shimla.","Mashobra Himachal Pradesh"],
+["Shimla","Naldehra","Nature","A forested area known for its scenic golf course.","Naldehra Himachal Pradesh"],
+["Shimla","Tattapani","Nature","A riverside destination known for its hot springs.","Tattapani Shimla Himachal Pradesh"],
+["Shimla","Rampur Bushahr","Town","A historic town on the Sutlej River.","Rampur Bushahr Himachal Pradesh"],
+["Shimla","Rohru","Town","A town in the Pabbar Valley region.","Rohru Himachal Pradesh"],
+["Shimla","Kotkhai","Village","An orchard region known for its mountain setting.","Kotkhai Shimla Himachal Pradesh"],
+["Shimla","Hatu Peak","Nature","A high viewpoint near Narkanda.","Hatu Peak Narkanda"],
 
-  // SIRMAUR
-  ["Sirmaur","Nahan","Town","A historic hill town and district headquarters.","Nahan Sirmaur Himachal Pradesh"],
-  ["Sirmaur","Renuka Lake","Lake","A scenic lake surrounded by green hills.","Renuka Lake Himachal Pradesh"],
-  ["Sirmaur","Paonta Sahib","Heritage","A historic town on the banks of the Yamuna River.","Paonta Sahib Himachal Pradesh"],
-  ["Sirmaur","Rajgarh","Village","A quiet hill region known for orchards and green landscapes.","Rajgarh Sirmaur Himachal Pradesh"],
-  ["Sirmaur","Haripurdhar","Village","A mountain settlement in the Sirmaur region.","Haripurdhar Himachal Pradesh"],
-  ["Sirmaur","Churdhar","Nature","A prominent mountain and trekking region.","Churdhar Sirmaur Himachal Pradesh"],
-  ["Sirmaur","Habban Valley","Valley","A green valley region with forests and village scenery.","Habban Valley Sirmaur"],
+["Sirmaur","Nahan","Town","A historic hill town and district headquarters.","Nahan Sirmaur Himachal Pradesh"],
+["Sirmaur","Renuka Lake","Lake","A scenic lake surrounded by green hills.","Renuka Lake Himachal Pradesh"],
+["Sirmaur","Paonta Sahib","Heritage","A historic town on the Yamuna River.","Paonta Sahib Himachal Pradesh"],
+["Sirmaur","Rajgarh","Village","A quiet hill region known for orchards.","Rajgarh Sirmaur Himachal Pradesh"],
+["Sirmaur","Haripurdhar","Village","A mountain settlement in Sirmaur.","Haripurdhar Himachal Pradesh"],
+["Sirmaur","Churdhar","Nature","A prominent mountain and trekking region.","Churdhar Sirmaur Himachal Pradesh"],
+["Sirmaur","Habban Valley","Valley","A green valley region with forests and villages.","Habban Valley Sirmaur"],
 
-  // SOLAN
-  ["Solan","Solan Town","Town","A town surrounded by hills and pine forests.","Solan Himachal Pradesh"],
-  ["Solan","Kasauli","Hill Station","A small hill station known for its heritage atmosphere.","Kasauli Himachal Pradesh"],
-  ["Solan","Chail","Hill Station","A hill destination surrounded by forests.","Chail Himachal Pradesh"],
-  ["Solan","Barog","Village","A scenic hill settlement near Solan.","Barog Himachal Pradesh"],
-  ["Solan","Parwanoo","Town","A foothill town surrounded by green hills.","Parwanoo Himachal Pradesh"],
-  ["Solan","Dagshai","Heritage","A historic cantonment town with colonial-era heritage.","Dagshai Himachal Pradesh"],
-  ["Solan","Subathu","Town","A historic hill town in the Solan district.","Subathu Himachal Pradesh"],
-  ["Solan","Kandaghat","Town","A small town in the hills between Solan and Shimla.","Kandaghat Himachal Pradesh"],
+["Solan","Solan Town","Town","A town surrounded by hills and pine forests.","Solan Himachal Pradesh"],
+["Solan","Kasauli","Hill Station","A small hill station known for its heritage atmosphere.","Kasauli Himachal Pradesh"],
+["Solan","Chail","Hill Station","A hill destination surrounded by forests.","Chail Himachal Pradesh"],
+["Solan","Barog","Village","A scenic hill settlement near Solan.","Barog Himachal Pradesh"],
+["Solan","Parwanoo","Town","A foothill town surrounded by green hills.","Parwanoo Himachal Pradesh"],
+["Solan","Dagshai","Heritage","A historic cantonment town with colonial-era heritage.","Dagshai Himachal Pradesh"],
+["Solan","Subathu","Town","A historic hill town in Solan district.","Subathu Himachal Pradesh"],
+["Solan","Kandaghat","Town","A small town between Solan and Shimla.","Kandaghat Himachal Pradesh"],
 
-  // UNA
-  ["Una","Una Town","Town","A town in the south-western part of Himachal Pradesh.","Una Himachal Pradesh"],
-  ["Una","Chintpurni","Heritage","A well-known temple destination in the district.","Chintpurni Temple Himachal Pradesh"],
-  ["Una","Bharwain","Town","A hill settlement near Chintpurni.","Bharwain Una Himachal Pradesh"],
-  ["Una","Kutlehar","Heritage","A historic region known for its fort heritage.","Kutlehar Fort Una Himachal Pradesh"],
-  ["Una","Bangana","Town","A town in the Una district with surrounding rural landscapes.","Bangana Una Himachal Pradesh"],
-  
-  // ==========================================
-  // HIMACHAL PRADESH — OFFBEAT DESTINATIONS
-  // Database expansion: Part 2
-  // ==========================================
+["Una","Una Town","Town","A town in south-western Himachal Pradesh.","Una Himachal Pradesh"],
+["Una","Chintpurni","Heritage","A well-known temple destination.","Chintpurni Temple Himachal Pradesh"],
+["Una","Bharwain","Town","A hill settlement near Chintpurni.","Bharwain Una Himachal Pradesh"],
+["Una","Kutlehar","Heritage","A historic region known for its fort heritage.","Kutlehar Fort Una Himachal Pradesh"],
+["Una","Bangana","Town","A town in Una district with surrounding rural landscapes.","Bangana Una Himachal Pradesh"],
 
-  // KANGRA — smaller places
-  ["Kangra","Thatharna","Nature","A lesser-known mountain destination in the Dharamshala region.","Thatharna Kangra Himachal Pradesh"],
-  ["Kangra","Rajgundha Valley","Valley","A remote village valley in the Chhota Bhangal region.","Rajgundha Valley Kangra"],
-  ["Kangra","Saurabh Van Vihar","Nature","A nature park and recreation area in Palampur.","Saurabh Van Vihar Palampur"],
-  ["Kangra","Rancer Island","Nature","An island in the Pong reservoir landscape.","Rancer Island Pong Dam"],
-  ["Kangra","Pragpur","Heritage","A heritage village with traditional streets and historic buildings.","Pragpur heritage village Kangra"],
-  ["Kangra","Garh Mata Temple","Heritage","A hilltop temple near Parour village.","Garh Mata Temple Kangra"],
-
-  // KULLU — villages and valleys
-  ["Kullu","Jagatsukh","Heritage","A traditional village with historic temples near Manali.","Jagatsukh Kullu Himachal Pradesh"],
-  ["Kullu","Sainj Valley","Valley","A Himalayan valley near the Great Himalayan National Park.","Sainj Valley Himachal Pradesh"],
-  ["Kullu","Gushaini","Village","A small settlement in the Tirthan Valley region.","Gushaini Tirthan Valley"],
-  ["Kullu","Jalori Pass","Nature","A mountain pass connecting the Banjar and Anni regions.","Jalori Pass Himachal Pradesh"],
-  ["Kullu","Serolsar Lake","Lake","A forest lake near Jalori Pass.","Serolsar Lake Himachal Pradesh"],
-  ["Kullu","Vashisht Village","Village","A traditional village near Manali with historic temples.","Vashisht Village Manali"],
-  ["Kullu","Hamta Village","Village","A small settlement in the Manali region.","Hamta Village Himachal Pradesh"],
-  ["Kullu","Sajla","Village","A small village near Manali with rural mountain scenery.","Sajla Village Manali"],
-
-  // CHAMBA — rural and lesser-known places
-  ["Chamba","Churah Valley","Valley","A rural valley known for its traditional villages and scenery.","Churah Valley Chamba"],
-  ["Chamba","Tissa","Town","A small town and local centre in the Churah region.","Tissa Churah Chamba"],
-  ["Chamba","Devi Kothi","Heritage","A village known for its traditional temple heritage.","Devi Kothi Chamba"],
-  ["Chamba","Bhalei","Heritage","A village associated with the Bhadra Kali temple.","Bhalei Chamba Himachal Pradesh"],
-  ["Chamba","Killar","Town","A settlement in the remote Pangi region.","Killar Pangi Chamba"],
-  ["Chamba","Bairagarh","Village","A mountain settlement in the Churah region.","Bairagarh Chamba Himachal Pradesh"],
-
-  // MANDI — villages and mountain regions
-  ["Mandi","Shikari Devi","Heritage","A mountain temple in the Janjehli region.","Shikari Devi Mandi Himachal Pradesh"],
-  ["Mandi","Kamrunag Lake","Lake","A mountain lake in the Mandi district.","Kamrunag Lake Himachal Pradesh"],
-  ["Mandi","Devidarh","Nature","A forest and meadow area in the Mandi region.","Devidarh Mandi Himachal Pradesh"],
-  ["Mandi","Thunag","Village","A small settlement in the Seraj region.","Thunag Mandi Himachal Pradesh"],
-  ["Mandi","Pangna","Heritage","A village known for its traditional architecture and heritage.","Pangna Mandi Himachal Pradesh"],
-
-  // SHIMLA — smaller hill destinations
-  ["Shimla","Shoghi","Village","A quiet hill settlement surrounded by forests.","Shoghi Shimla Himachal Pradesh"],
-  ["Shimla","Chanshal","Nature","A high mountain region in the Rohru area.","Chanshal Shimla Himachal Pradesh"],
-  ["Shimla","Hatkoti","Heritage","A village known for its historic temple complex.","Hatkoti Temple Shimla"],
-  ["Shimla","Jubbal","Town","A historic hill town with traditional architecture.","Jubbal Shimla Himachal Pradesh"],
-  ["Shimla","Chopal","Town","A mountain town surrounded by forests and orchards.","Chopal Shimla Himachal Pradesh"],
-
-  // LAHAUL AND SPITI — small settlements
-  ["Lahaul and Spiti","Jispa","Village","A small settlement beside the Bhaga River.","Jispa Lahaul Himachal Pradesh"],
-  ["Lahaul and Spiti","Gemur","Village","A small village known for its monastery and local culture.","Gemur Lahaul Himachal Pradesh"],
-  ["Lahaul and Spiti","Trilokinath","Heritage","A historic pilgrimage village in the Lahaul region.","Trilokinath Lahaul Himachal Pradesh"],
-  ["Lahaul and Spiti","Jalma","Village","A village in the Pattan Valley region.","Jalma Lahaul Himachal Pradesh"],
-  ["Lahaul and Spiti","Kibber","Village","A high-altitude village in the Spiti region.","Kibber Spiti Himachal Pradesh"],
-  ["Lahaul and Spiti","Langza","Village","A village known for its mountain landscape and traditional houses.","Langza Spiti Himachal Pradesh"],
-  ["Lahaul and Spiti","Hikkim","Village","A small high-altitude village in Spiti.","Hikkim Spiti Himachal Pradesh"],
-
-  // SIRMAUR — additional local destinations
-  ["Sirmaur","Nohradhar","Village","A small settlement in the Churdhar region.","Nohradhar Sirmaur Himachal Pradesh"],
-  ["Sirmaur","Habban","Village","A forest-surrounded village in Sirmaur.","Habban Sirmaur Himachal Pradesh"],
-  ["Sirmaur","Renuka Ji","Nature","A lake and surrounding landscape in Sirmaur.","Renuka Ji Lake Sirmaur"],
-
-  // SOLAN — smaller heritage places
-  ["Solan","Kuthar","Heritage","A historic village known for its palace.","Kuthar Palace Himachal Pradesh"],
-  ["Solan","Arki","Town","A historic town known for its fort and heritage.","Arki Fort Himachal Pradesh"],
-  ["Solan","Dolanji","Nature","A peaceful area near the Solan region.","Dolanji Solan Himachal Pradesh"],
-
+/* OFFBEAT DESTINATIONS */
+["Kangra","Thatharna","Nature","A lesser-known mountain destination in Dharamshala region.","Thatharna Kangra Himachal Pradesh"],
+["Kangra","Rajgundha Valley","Valley","A remote village valley in Chhota Bhangal.","Rajgundha Valley Kangra"],
+["Kangra","Saurabh Van Vihar","Nature","A nature park in Palampur.","Saurabh Van Vihar Palampur"],
+["Kangra","Rancer Island","Nature","An island in the Pong reservoir landscape.","Rancer Island Pong Dam"],
+["Kangra","Pragpur","Heritage","A heritage village with traditional streets.","Pragpur heritage village Kangra"],
+["Kangra","Garh Mata Temple","Heritage","A hilltop temple near Parour village.","Garh Mata Temple Kangra"],
+["Kullu","Jagatsukh","Heritage","A traditional village with historic temples near Manali.","Jagatsukh Kullu Himachal Pradesh"],
+["Kullu","Sainj Valley","Valley","A Himalayan valley near the Great Himalayan National Park.","Sainj Valley Himachal Pradesh"],
+["Kullu","Gushaini","Village","A small settlement in Tirthan Valley.","Gushaini Tirthan Valley"],
+["Kullu","Jalori Pass","Nature","A mountain pass connecting Banjar and Anni regions.","Jalori Pass Himachal Pradesh"],
+["Kullu","Serolsar Lake","Lake","A forest lake near Jalori Pass.","Serolsar Lake Himachal Pradesh"],
+["Kullu","Vashisht Village","Village","A traditional village near Manali.","Vashisht Village Manali"],
+["Kullu","Hamta Village","Village","A small settlement in Manali region.","Hamta Village Himachal Pradesh"],
+["Kullu","Sajla","Village","A small village near Manali.","Sajla Village Manali"],
+["Chamba","Churah Valley","Valley","A rural valley known for traditional villages.","Churah Valley Chamba"],
+["Chamba","Tissa","Town","A small town in Churah region.","Tissa Churah Chamba"],
+["Chamba","Devi Kothi","Heritage","A village known for traditional temple heritage.","Devi Kothi Chamba"],
+["Chamba","Bhalei","Heritage","A village associated with Bhadra Kali temple.","Bhalei Chamba Himachal Pradesh"],
+["Chamba","Killar","Town","A settlement in remote Pangi region.","Killar Pangi Chamba"],
+["Chamba","Bairagarh","Village","A mountain settlement in Churah region.","Bairagarh Chamba Himachal Pradesh"],
+["Mandi","Shikari Devi","Heritage","A mountain temple in Janjehli region.","Shikari Devi Mandi Himachal Pradesh"],
+["Mandi","Kamrunag Lake","Lake","A mountain lake in Mandi district.","Kamrunag Lake Himachal Pradesh"],
+["Mandi","Devidarh","Nature","A forest and meadow area in Mandi.","Devidarh Mandi Himachal Pradesh"],
+["Mandi","Thunag","Village","A small settlement in Seraj region.","Thunag Mandi Himachal Pradesh"],
+["Mandi","Pangna","Heritage","A village known for traditional architecture.","Pangna Mandi Himachal Pradesh"],
+["Shimla","Shoghi","Village","A quiet hill settlement surrounded by forests.","Shoghi Shimla Himachal Pradesh"],
+["Shimla","Chanshal","Nature","A high mountain region in Rohru area.","Chanshal Shimla Himachal Pradesh"],
+["Shimla","Hatkoti","Heritage","A village known for its historic temple complex.","Hatkoti Temple Shimla"],
+["Shimla","Jubbal","Town","A historic hill town with traditional architecture.","Jubbal Shimla Himachal Pradesh"],
+["Shimla","Chopal","Town","A mountain town surrounded by forests and orchards.","Chopal Shimla Himachal Pradesh"],
+["Lahaul and Spiti","Jispa","Village","A small settlement beside the Bhaga River.","Jispa Lahaul Himachal Pradesh"],
+["Lahaul and Spiti","Gemur","Village","A small village known for its monastery.","Gemur Lahaul Himachal Pradesh"],
+["Lahaul and Spiti","Trilokinath","Heritage","A historic pilgrimage village in Lahaul.","Trilokinath Lahaul Himachal Pradesh"],
+["Lahaul and Spiti","Jalma","Village","A village in Pattan Valley.","Jalma Lahaul Himachal Pradesh"],
+["Lahaul and Spiti","Kibber","Village","A high-altitude village in Spiti.","Kibber Spiti Himachal Pradesh"],
+["Lahaul and Spiti","Langza","Village","A village known for its mountain landscape.","Langza Spiti Himachal Pradesh"],
+["Lahaul and Spiti","Hikkim","Village","A small high-altitude village in Spiti.","Hikkim Spiti Himachal Pradesh"],
+["Sirmaur","Nohradhar","Village","A small settlement in Churdhar region.","Nohradhar Sirmaur Himachal Pradesh"],
+["Sirmaur","Habban","Village","A forest-surrounded village in Sirmaur.","Habban Sirmaur Himachal Pradesh"],
+["Sirmaur","Renuka Ji","Nature","A lake and surrounding landscape in Sirmaur.","Renuka Ji Lake Sirmaur"],
+["Solan","Kuthar","Heritage","A historic village known for its palace.","Kuthar Palace Himachal Pradesh"],
+["Solan","Arki","Town","A historic town known for its fort.","Arki Fort Himachal Pradesh"],
+["Solan","Dolanji","Nature","A peaceful area near Solan.","Dolanji Solan Himachal Pradesh"]
 ];
 
-/* ==========================================
-   STATE DISPLAY
-========================================== */
+const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 
-const stateGrid = document.getElementById("stateGrid");
-const stateSearch = document.getElementById("stateSearch");
-let activeRegion = "All";
+let activeRegion="All",activeDistrict="All",activeCategory="All";
 
 function renderStates(){
-  const term = stateSearch.value.toLowerCase();
+ const term=$("stateSearch").value.toLowerCase().trim();
+ const filtered=states.filter(s=>s[0].toLowerCase().includes(term)&&(activeRegion==="All"||s[1]===activeRegion));
+ $("stateGrid").innerHTML=filtered.map(s=>{
+  const hp=s[0]==="Himachal Pradesh";
+  return `<div class="state-card ${hp?"active":""}" ${hp?'data-hp="1"':""}>
+   <strong>${escapeHTML(s[0])}</strong><small>${escapeHTML(s[1])} India · ${escapeHTML(s[2])}</small>
+   <span class="state-status">${hp?"Explore now":"Database coming soon"}</span></div>`;
+ }).join("");
+ $("stateGrid").querySelectorAll("[data-hp]").forEach(c=>c.onclick=()=>$("places").scrollIntoView({behavior:"smooth"}));
+ $("stateGrid").querySelectorAll(".state-card:not([data-hp])").forEach(c=>c.onclick=()=>alert("This state's detailed database will be added in a future VYRO update."));
+}
+$("stateSearch").addEventListener("input",renderStates);
+document.querySelectorAll("#regionTabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#regionTabs button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");activeRegion=b.dataset.region;renderStates();
+});
 
-  const filtered = states.filter(item => {
-    const matchesName = item[0].toLowerCase().includes(term);
-    const matchesRegion = activeRegion === "All" || item[1] === activeRegion;
-    return matchesName && matchesRegion;
-  });
+const districts=["Bilaspur","Chamba","Hamirpur","Kangra","Kinnaur","Kullu","Lahaul and Spiti","Mandi","Shimla","Sirmaur","Solan","Una"];
+districts.forEach(d=>{
+ const b=document.createElement("button");b.className="filter-btn";b.dataset.district=d;b.textContent=d;
+ b.onclick=()=>{document.querySelectorAll("#districtTabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeDistrict=d;renderPlaces()};
+ $("districtTabs").appendChild(b);
+});
+$("districtTabs").querySelector('[data-district="All"]').onclick=function(){
+ document.querySelectorAll("#districtTabs button").forEach(x=>x.classList.remove("active"));
+ this.classList.add("active");activeDistrict="All";renderPlaces();
+};
+document.querySelectorAll("#categoryTabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#categoryTabs button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");activeCategory=b.dataset.category;renderPlaces();
+});
+$("placeSearch").addEventListener("input",renderPlaces);
 
-  stateGrid.innerHTML = filtered.map(item => {
-    const isHP = item[0] === "Himachal Pradesh";
-
-    return `
-      <div class="state-card ${isHP ? "active" : ""}"
-           ${isHP ? 'data-himachal="true"' : ""}>
-        <strong>${item[0]}</strong>
-        <small>${item[1]} India · ${item[2]}</small>
-        <span class="state-status">
-          ${isHP ? "Explore now" : "Database coming soon"}
-        </span>
-      </div>
-    `;
-  }).join("");
-
-  stateGrid.querySelectorAll("[data-himachal]").forEach(card => {
-    card.addEventListener("click", () => {
-      document.getElementById("places").scrollIntoView({behavior:"smooth"});
-    });
-  });
-
-  stateGrid.querySelectorAll(".state-card:not([data-himachal])").forEach(card => {
-    card.addEventListener("click", () => {
-      alert("This state's detailed destination database will be added in an upcoming VYRO update.");
-    });
-  });
+/* Wikimedia Commons photo retrieval */
+const photoCache=new Map();
+let photoObserver=null;
+if("IntersectionObserver" in window){
+ photoObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){photoObserver.unobserve(e.target);fetchPlacePhoto(e.target)}});
+ },{rootMargin:"300px"});
 }
 
-stateSearch.addEventListener("input", renderStates);
-
-document.querySelectorAll("#regionTabs button").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("#regionTabs button").forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
-    activeRegion = button.dataset.region;
-    renderStates();
-  });
-});
-
-/* ==========================================
-   HIMACHAL PLACE FILTERS
-========================================== */
-
-const placeGrid = document.getElementById("placeGrid");
-const placeSearch = document.getElementById("placeSearch");
-const emptyMessage = document.getElementById("emptyMessage");
-
-let activeDistrict = "All";
-let activeCategory = "All";
-
-const districts = [
-  "Bilaspur","Chamba","Hamirpur","Kangra","Kinnaur","Kullu",
-  "Lahaul and Spiti","Mandi","Shimla","Sirmaur","Solan","Una"
-];
-
-const districtTabs = document.getElementById("districtTabs");
-
-districts.forEach(district => {
-  const button = document.createElement("button");
-  button.className = "filter-btn";
-  button.dataset.district = district;
-  button.textContent = district;
-
-  button.addEventListener("click", () => {
-    document.querySelectorAll("#districtTabs button").forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
-    activeDistrict = district;
-    renderPlaces();
-  });
-
-  districtTabs.appendChild(button);
-});
-
-districtTabs.querySelector('[data-district="All"]').addEventListener("click", function(){
-  document.querySelectorAll("#districtTabs button").forEach(b => b.classList.remove("active"));
-  this.classList.add("active");
-  activeDistrict = "All";
-  renderPlaces();
-});
-
-document.querySelectorAll("#categoryTabs button").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("#categoryTabs button").forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
-    activeCategory = button.dataset.category;
-    renderPlaces();
-  });
-});
-
-placeSearch.addEventListener("input", renderPlaces);
-
-
-function renderPlaces(){
-  const term = placeSearch.value.trim().toLowerCase();
-
-  const filtered = himachalPlaces.filter(place => {
-    const text = place.join(" ").toLowerCase();
-
-    return text.includes(term) &&
-      (activeDistrict === "All" || place[0] === activeDistrict) &&
-      (activeCategory === "All" || place[2] === activeCategory);
-  });
-
-  document.getElementById("placeCount").textContent =
-    filtered.length + " places shown";
-
-  placeGrid.innerHTML = filtered.map(place => {
-    const detailURL = "place-details.html?" + new URLSearchParams({
-      name: place[1],
-      district: place[0],
-      category: place[2],
-      description: place[3],
-      photo: place[4]
-    }).toString();
-
-    return `
-      <a class="place-card" href="${detailURL}">
-        <div class="place-image"
-             data-photo-query="${escapeHTML(place[4])}"
-             data-place="${escapeHTML(place[1])}">
-          <div class="photo-label">Loading photo...</div>
-        </div>
-
-        <div class="place-info">
-          <h3>${escapeHTML(place[1])}</h3>
-          <p>${escapeHTML(place[3])}</p>
-          <div class="place-meta">
-            <span class="place-district">${escapeHTML(place[0])}</span>
-            <span class="place-category">${escapeHTML(place[2])}</span>
-          </div>
-          <p style="color:#ff646c;margin-top:14px;font-weight:700">
-            Explore destination →
-          </p>
-        </div>
-      </a>
-    `;
-  }).join("");
-
-  emptyMessage.style.display = filtered.length ? "none" : "block";
-  loadVisiblePhotos();
+async function getPhotos(query,place){
+ const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search"+
+ "&gsrsearch="+encodeURIComponent("filetype:bitmap "+query)+
+ "&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata"+
+ "&iiurlwidth=1000&format=json&origin=*";
+ const response=await fetch(endpoint);
+ if(!response.ok)throw new Error("Image search failed");
+ const data=await response.json();
+ const pages=data.query?.pages?Object.values(data.query.pages):[];
+ return pages.map(p=>{
+  const info=p.imageinfo?.[0];
+  if(!info?.thumburl||!info?.url)return null;
+  const artist=info.extmetadata?.Artist?.value||"Wikimedia Commons contributor";
+  return {
+   thumb:info.thumburl,full:info.url,place,
+   credit:artist.replace(/<[^>]*>/g,""),
+   source:info.descriptionurl||""
+  };
+ }).filter(Boolean);
 }
 
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
-}
-
-/* ==========================================
-   WIKIMEDIA PHOTO LOADER
-   Loads photos only when cards approach viewport.
-========================================== */
-
-const photoObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      photoObserver.unobserve(entry.target);
-      fetchPlacePhoto(entry.target);
-    }
-  });
-},{rootMargin:"250px"});
-
-function loadVisiblePhotos(){
-  document.querySelectorAll(".place-image").forEach(element => {
-    photoObserver.observe(element);
-  });
+function renderCardPhoto(element,photos){
+ if(!photos?.length)return;
+ const img=document.createElement("img");
+ img.src=photos[0].thumb;img.alt=element.dataset.place+" Himachal Pradesh";img.loading="lazy";
+ img.onerror=()=>{element.innerHTML='<div class="photo-label">Photo unavailable</div>'};
+ element.prepend(img);
+ const label=element.querySelector(".photo-label");
+ if(label)label.textContent="View gallery · "+photos.length+" photos";
+ element.onclick=e=>{e.preventDefault();e.stopPropagation();openGallery(photos)};
 }
 
 async function fetchPlacePhoto(element){
-  const query = element.dataset.photoQuery;
-  const placeName = element.dataset.place;
-
-  const label = element.querySelector(".photo-label");
-
-  try{
-    const api =
-      "https://commons.wikimedia.org/w/api.php?action=query" +
-      "&generator=search" +
-      "&gsrsearch=" + encodeURIComponent("filetype:bitmap " + query) +
-      "&gsrnamespace=6&gsrlimit=1" +
-      "&prop=imageinfo&iiprop=url|extmetadata" +
-      "&iiurlwidth=900&format=json&origin=*";
-
-    const response = await fetch(api);
-    if(!response.ok) throw new Error("Photo request failed");
-
-    const data = await response.json();
-    const pages = data.query?.pages;
-
-    if(!pages) throw new Error("No photo found");
-
-    const photo = Object.values(pages)[0];
-    const info = photo.imageinfo?.[0];
-
-    if(!info?.thumburl) throw new Error("No image URL");
-
-    const img = document.createElement("img");
-    img.src = info.thumburl;
-    img.alt = placeName + ", Himachal Pradesh";
-    img.loading = "lazy";
-
-    img.addEventListener("error", () => {
-      element.innerHTML = '<div class="photo-label">Photo unavailable</div>';
-    });
-
-    img.addEventListener("load", () => {
-      if(label) label.textContent = "View photo";
-    });
-
-    element.prepend(img);
-
-    element.dataset.fullImage = info.url;
-    element.dataset.sourcePage = info.descriptionurl || "";
-    element.dataset.credit =
-      info.extmetadata?.Artist?.value || "Wikimedia Commons contributor";
-
- element.addEventListener("click", (event) => {
-  event.preventDefault();
-  event.stopPropagation();
-
-  openLightbox(
-    info.url,
-    placeName,
-    element.dataset.credit,
-    info.descriptionurl || ""
-  );
-});
-
-  }catch(error){
-    element.innerHTML = '<div class="photo-label">Photo not available</div>';
-  }
+ const query=element.dataset.query,place=element.dataset.place;
+ if(photoCache.has(query)){renderCardPhoto(element,photoCache.get(query));return}
+ try{
+  const photos=await getPhotos(query,place);
+  if(!photos.length)throw new Error("No images");
+  photoCache.set(query,photos);
+  if(element.isConnected)renderCardPhoto(element,photos);
+ }catch(error){
+  if(element.isConnected)element.innerHTML='<div class="photo-label">Photo unavailable</div>';
+ }
 }
 
-/* ==========================================
-   FULLSCREEN PHOTO VIEWER
-========================================== */
-
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-const photoCredit = document.getElementById("photoCredit");
-
-function openLightbox(url,name,credit,source){
-  lightboxImage.src = url;
-
-  photoCredit.textContent =
-    name + " · Photo credit: " + credit;
-
-  if(source){
-    const link = document.createElement("a");
-    link.href = source;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = " · View source";
-    link.style.color = "#ff737a";
-    photoCredit.appendChild(link);
-  }
-
-  lightbox.classList.add("open");
+function renderPlaces(){
+ const term=$("placeSearch").value.toLowerCase().trim();
+ const filtered=himachalPlaces.filter(p=>
+  p.join(" ").toLowerCase().includes(term)&&
+  (activeDistrict==="All"||p[0]===activeDistrict)&&
+  (activeCategory==="All"||p[2]===activeCategory)
+ );
+ $("placeCount").textContent=filtered.length+" places shown";
+ $("emptyMessage").style.display=filtered.length?"none":"block";
+ $("placeGrid").innerHTML=filtered.map(p=>{
+  const detail="place-details.html?"+new URLSearchParams({name:p[1],district:p[0],category:p[2],description:p[3],photo:p[4]});
+  return `<a class="place-card" href="${detail}">
+   <div class="place-image" data-query="${escapeHTML(p[4])}" data-place="${escapeHTML(p[1])}">
+    <div class="photo-label">Loading photos...</div></div>
+   <div class="place-info"><h3>${escapeHTML(p[1])}</h3><p>${escapeHTML(p[3])}</p>
+    <div class="place-meta"><span class="place-district">${escapeHTML(p[0])}</span><span class="place-category">${escapeHTML(p[2])}</span></div>
+    <div class="explore-link">Explore destination →</div></div></a>`;
+ }).join("");
+ document.querySelectorAll(".place-image").forEach(el=>{
+  if(photoObserver)photoObserver.observe(el);else fetchPlacePhoto(el);
+ });
 }
 
-function closeLightbox(){
-  lightbox.classList.remove("open");
-  lightboxImage.src = "";
+/* Fullscreen multi-photo viewer */
+let gallery=[],galleryIndex=0;
+function openGallery(photos){
+ gallery=photos;galleryIndex=0;showGalleryPhoto();
+ $("lightbox").classList.add("open");document.body.classList.add("modal-open");
 }
-
-document.getElementById("closeLightbox").addEventListener("click",closeLightbox);
-
-lightbox.addEventListener("click",event => {
-  if(event.target === lightbox) closeLightbox();
+function showGalleryPhoto(){
+ const p=gallery[galleryIndex];if(!p)return;
+ $("lightboxImage").src=p.full;
+ $("lightboxImage").alt=p.place+" destination photograph";
+ $("photoCredit").textContent=p.place+" · Photo credit: "+p.credit+" ";
+ if(p.source){
+  const a=document.createElement("a");a.href=p.source;a.target="_blank";a.rel="noopener noreferrer";
+  a.className="gallery-source";a.textContent="View source";$("photoCredit").appendChild(a);
+ }
+ $("galleryCounter").textContent=(galleryIndex+1)+" / "+gallery.length+" photos";
+ $("galleryThumbs").innerHTML=gallery.map((photo,i)=>
+  `<button class="gallery-thumb ${i===galleryIndex?"active":""}" data-index="${i}" aria-label="Photo ${i+1}"><img src="${photo.thumb}" alt=""></button>`
+ ).join("");
+ $("galleryThumbs").querySelectorAll("button").forEach(b=>b.onclick=()=>{galleryIndex=Number(b.dataset.index);showGalleryPhoto()});
+}
+function moveGallery(direction){
+ if(!gallery.length)return;
+ galleryIndex=(galleryIndex+direction+gallery.length)%gallery.length;showGalleryPhoto();
+}
+function closeGallery(){
+ $("lightbox").classList.remove("open");$("lightboxImage").src="";
+ document.body.classList.remove("modal-open");
+}
+$("galleryPrev").onclick=()=>moveGallery(-1);
+$("galleryNext").onclick=()=>moveGallery(1);
+$("closeLightbox").onclick=closeGallery;
+$("lightbox").onclick=e=>{if(e.target===$("lightbox"))closeGallery()};
+document.addEventListener("keydown",e=>{
+ if(!$("lightbox").classList.contains("open"))return;
+ if(e.key==="Escape")closeGallery();
+ if(e.key==="ArrowLeft")moveGallery(-1);
+ if(e.key==="ArrowRight")moveGallery(1);
 });
 
-document.addEventListener("keydown",event => {
-  if(event.key === "Escape") closeLightbox();
-});
-
-/* INITIAL LOAD */
 renderStates();
 renderPlaces();
-
 </script>
 </body>
 </html>
