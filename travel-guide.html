@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Travel Guides & Information | VYRO</title>
+<meta name="description" content="Explore practical travel guides with VYRO. Learn about accommodation, transportation, travel preparation, local culture and destination planning.">
+<meta name="theme-color" content="#090909">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#090909;
+ --surface:#151515;
+ --red:#e50914;
+ --muted:#aaa;
+ --border:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:var(--bg);
+ color:#fff;
+ font-family:'DM Sans',sans-serif;
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+.navbar{
+ height:72px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#0b0b0b;border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:20;
+}
+.logo{font-size:28px;font-weight:800;letter-spacing:3px}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:25px;font-size:14px;color:#ccc}
+.nav-btn{background:var(--red);padding:10px 17px;border-radius:5px;font-weight:700}
+.hero{
+ min-height:450px;padding:75px 8%;
+ display:flex;align-items:center;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.3)),
+ url("https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content{max-width:750px}
+.eyebrow{color:#ff5b62;font-size:12px;letter-spacing:3px;font-weight:800}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(43px,7vw,76px);
+ line-height:1.1;margin:15px 0;
+}
+.hero p{color:#ddd;font-size:17px;max-width:600px}
+.container{width:min(1150px,90%);margin:auto}
+.section{padding:65px 0}
+.heading{margin-bottom:27px}
+.heading small{color:#ff6268;letter-spacing:2px;font-weight:800}
+.heading h2{font-family:'Playfair Display',serif;font-size:38px;margin:6px 0}
+.heading p{color:var(--muted)}
+.search{
+ width:100%;padding:16px;background:#171717;
+ border:1px solid #383838;border-radius:7px;color:#fff;
+ outline:none;margin:20px 0;
+}
+.search:focus{border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:10px;padding:23px;transition:.2s;
+}
+.card:hover{border-color:#777;transform:translateY(-4px)}
+.card .icon{font-size:27px;margin-bottom:12px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{font-size:13px;color:var(--muted)}
+.card a{display:inline-block;color:#ff6268;font-size:13px;font-weight:700;margin-top:16px}
+.guide-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.guide-image{width:100%;height:340px;object-fit:cover;border-radius:10px}
+.guide-copy p{color:#bbb;margin:12px 0}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.step{
+ padding:22px;background:var(--surface);
+ border:1px solid var(--border);border-radius:9px;
+}
+.step strong{color:#ff6268;font-size:13px}
+.step h3{font-size:17px;margin:7px 0}
+.step p{font-size:13px;color:var(--muted)}
+.note{
+ margin-top:25px;padding:18px;
+ border-left:3px solid var(--red);
+ background:#171313;color:#ccc;font-size:13px;
+}
+.cta{
+ padding:35px;background:linear-gradient(110deg,#4b090d,#171010);
+ border-radius:10px;display:flex;
+ justify-content:space-between;align-items:center;gap:20px;
+}
+.cta h2{font-family:'Playfair Display',serif;font-size:29px}
+.cta p{color:#ccc;font-size:14px}
+.btn{display:inline-block;background:var(--red);padding:13px 19px;border-radius:5px;font-weight:700}
+.footer{border-top:1px solid var(--border);padding:30px;text-align:center;color:#888;font-size:13px}
+@media(max-width:800px){
+ .nav-links{display:none}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .guide-layout{grid-template-columns:1fr}
+ .cta{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:520px){
+ .navbar{padding:0 5%}
+ .logo{font-size:24px}
+ .nav-btn{font-size:12px}
+ .grid,.steps{grid-template-columns:1fr}
+ .heading h2{font-size:30px}
+ .hero{min-height:400px;padding:50px 6%}
+ .guide-image{height:240px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+ <a href="index.html" class="logo">VYRO<span>.</span></a>
+ <nav class="nav-links">
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="countries.html">Countries</a>
+  <a href="experiences.html">Experiences</a>
+  <a href="trip-planner.html">Trip Planner</a>
+ </nav>
+ <a href="trip-planner.html" class="nav-btn">Plan Trip</a>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">TRAVEL SMARTER WITH VYRO</div>
+  <h1>Your Journey<br>Starts With Knowledge.</h1>
+  <p>
+   Practical travel information to help you understand destinations,
+   prepare for journeys and plan your travel experience.
+  </p>
+ </div>
+</section>
+
+<main>
+
+<section class="section">
+ <div class="container">
+  <div class="heading">
+   <small>TRAVEL KNOWLEDGE</small>
+   <h2>Explore Travel Guides</h2>
+   <p>Search useful travel topics and preparation guides.</p>
+  </div>
+
+  <input class="search" id="guideSearch" placeholder="Search accommodation, transport, visa, safety...">
+
+  <div class="grid" id="guideGrid">
+
+   <article class="card" data-search="accommodation hotels rooms resorts guest house">
+    <div class="icon">🏨</div>
+    <h3>Accommodation Guide</h3>
+    <p>Understand hotels, resorts, guest houses, room types and accommodation planning.</p>
+    <a href="#accommodation">Read Guide →</a>
+   </article>
+
+   <article class="card" data-search="transport flights trains buses taxis local travel">
+    <div class="icon">🚆</div>
+    <h3>Transportation Guide</h3>
+    <p>Learn about common transportation options and journey preparation.</p>
+    <a href="#transport">Read Guide →</a>
+   </article>
+
+   <article class="card" data-search="visa passport entry documents international travel">
+    <div class="icon">🛂</div>
+    <h3>Visa & Documents</h3>
+    <p>Understand passport preparation, visa categories and entry requirements.</p>
+    <a href="#documents">Read Guide →</a>
+   </article>
+
+   <article class="card" data-search="budget money expenses currency planning">
+    <div class="icon">💳</div>
+    <h3>Travel Budget Guide</h3>
+    <p>Understand common trip expenses and how to organise a travel budget.</p>
+    <a href="#budget">Read Guide →</a>
+   </article>
+
+   <article class="card" data-search="weather climate seasons packing clothes">
+    <div class="icon">🌤️</div>
+    <h3>Weather & Packing</h3>
+    <p>Learn how seasonal conditions can affect travel preparation.</p>
+    <a href="#weather">Read Guide →</a>
+   </article>
+
+   <article class="card" data-search="culture customs language etiquette local traditions">
+    <div class="icon">🌍</div>
+    <h3>Culture & Local Customs</h3>
+    <p>Understand local traditions, communication and respectful travel.</p>
+    <a href="#culture">Read Guide →</a>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section class="section" id="accommodation" style="background:#101010">
+ <div class="container guide-layout">
+  <img class="guide-image" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85" alt="Hotel accommodation">
+  <div class="guide-copy">
+   <div class="heading">
+    <small>STAY COMFORTABLY</small>
+    <h2>Accommodation Guide</h2>
+   </div>
+   <p>Different accommodation types serve different travel needs. Compare location, room facilities, accessibility, cancellation policies and total costs before choosing.</p>
+   <p><strong>Common options:</strong> Hotels, hostels, resorts, guest houses and serviced apartments.</p>
+   <p><strong>Check:</strong> Official property details, verified reviews, safety information and booking conditions.</p>
+   <a href="trip-planner.html" class="btn">Plan Accommodation Budget</a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="transport">
+ <div class="container">
+  <div class="heading">
+   <small>GETTING AROUND</small>
+   <h2>Transportation Guide</h2>
+   <p>Understand the common ways of travelling between and within destinations.</p>
+  </div>
+  <div class="grid">
+   <article class="card">
+    <div class="icon">✈️</div>
+    <h3>Air Travel</h3>
+    <p>Review airport locations, baggage rules, airline conditions and flight schedules.</p>
+   </article>
+   <article class="card">
+    <div class="icon">🚆</div>
+    <h3>Rail Travel</h3>
+    <p>Research train routes, official schedules, ticket conditions and station access.</p>
+   </article>
+   <article class="card">
+    <div class="icon">🚌</div>
+    <h3>Road Transport</h3>
+    <p>Understand buses, local public transport and authorised taxi services.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="documents" style="background:#101010">
+ <div class="container">
+  <div class="heading">
+   <small>TRAVEL PREPARATION</small>
+   <h2>Documents & Entry Requirements</h2>
+   <p>Requirements depend on nationality, destination and travel circumstances.</p>
+  </div>
+  <div class="steps">
+   <article class="step">
+    <strong>01 · PASSPORT</strong>
+    <h3>Check Passport Validity</h3>
+    <p>Review passport validity and destination-specific requirements.</p>
+   </article>
+   <article class="step">
+    <strong>02 · VISA</strong>
+    <h3>Review Visa Rules</h3>
+    <p>Check official immigration sources for the correct visa category.</p>
+   </article>
+   <article class="step">
+    <strong>03 · DOCUMENTS</strong>
+    <h3>Organise Documents</h3>
+    <p>Keep necessary travel documents and emergency contact information organised.</p>
+   </article>
+   <article class="step">
+    <strong>04 · INSURANCE</strong>
+    <h3>Understand Travel Cover</h3>
+    <p>Review insurance coverage, exclusions and emergency assistance arrangements.</p>
+   </article>
+  </div>
+  <div class="note">
+   Entry rules change. Always confirm current requirements using the destination's official government or immigration website. This page does not determine visa eligibility.
+  </div>
+ </div>
+</section>
+
+<section class="section" id="budget">
+ <div class="container guide-layout">
+  <div class="guide-copy">
+   <div class="heading">
+    <small>SMART PLANNING</small>
+    <h2>Understand Your Travel Budget</h2>
+   </div>
+   <p>A travel budget usually includes transportation, accommodation, meals, local travel, activities and unexpected expenses.</p>
+   <p>Compare total costs rather than looking only at the advertised room or ticket price.</p>
+   <a href="trip-planner.html" class="btn">Open VYRO Trip Planner</a>
+  </div>
+  <img class="guide-image" src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=85" alt="Air travel">
+ </div>
+</section>
+
+<section class="section" id="weather" style="background:#101010">
+ <div class="container">
+  <div class="heading">
+   <small>SEASONAL PREPARATION</small>
+   <h2>Weather & Packing</h2>
+   <p>Prepare for the conditions expected at your destination.</p>
+  </div>
+  <div class="grid">
+   <article class="card">
+    <div class="icon">☀️</div>
+    <h3>Warm Weather</h3>
+    <p>Consider breathable clothing, sun protection and adequate hydration.</p>
+   </article>
+   <article class="card">
+    <div class="icon">❄️</div>
+    <h3>Cold Weather</h3>
+    <p>Research temperature ranges and prepare suitable layers and footwear.</p>
+   </article>
+   <article class="card">
+    <div class="icon">🌧️</div>
+    <h3>Rainy Conditions</h3>
+    <p>Check seasonal rainfall, local weather alerts and suitable rain protection.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="culture">
+ <div class="container guide-layout">
+  <img class="guide-image" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85" alt="Traditional Japanese street">
+  <div class="guide-copy">
+   <div class="heading">
+    <small>DISCOVER LOCAL LIFE</small>
+    <h2>Culture & Local Customs</h2>
+   </div>
+   <p>Learning about local customs can help visitors understand a destination and interact respectfully with local communities.</p>
+   <p>Research appropriate behaviour at religious sites, local etiquette, photography rules and commonly used languages.</p>
+   <a href="countries.html" class="btn">Explore Countries</a>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="cta">
+   <div>
+    <h2>Build Your Next Travel Plan</h2>
+    <p>Explore destinations and organise a trip budget with VYRO.</p>
+   </div>
+   <a href="trip-planner.html" class="btn">Start Planning →</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="footer">
+ © 2026 VYRO Travel · Discover the world, one destination at a time.
+</footer>
+
+<script>
+const search=document.getElementById("guideSearch");
+const cards=[...document.querySelectorAll("#guideGrid .card")];
+
+search.addEventListener("input",()=>{
+ const value=search.value.toLowerCase().trim();
+
+ cards.forEach(card=>{
+  const content=(card.innerText+" "+card.dataset.search).toLowerCase();
+  card.style.display=content.includes(value)?"block":"none";
+ });
+});
+</script>
+
+</body>
+</html>
