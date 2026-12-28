@@ -882,43 +882,54 @@ document.querySelectorAll("#categoryTabs button").forEach(button => {
 
 placeSearch.addEventListener("input", renderPlaces);
 
+
 function renderPlaces(){
   const term = placeSearch.value.trim().toLowerCase();
 
   const filtered = himachalPlaces.filter(place => {
     const text = place.join(" ").toLowerCase();
-    const matchesSearch = text.includes(term);
-    const matchesDistrict = activeDistrict === "All" || place[0] === activeDistrict;
-    const matchesCategory = activeCategory === "All" || place[2] === activeCategory;
 
-    return matchesSearch && matchesDistrict && matchesCategory;
+    return text.includes(term) &&
+      (activeDistrict === "All" || place[0] === activeDistrict) &&
+      (activeCategory === "All" || place[2] === activeCategory);
   });
 
   document.getElementById("placeCount").textContent =
     filtered.length + " places shown";
 
-  placeGrid.innerHTML = filtered.map((place,index) => `
-    <article class="place-card">
-      <div class="place-image"
-           data-photo-query="${escapeHTML(place[4])}"
-           data-place="${escapeHTML(place[1])}">
-        <div class="photo-label">Loading photo...</div>
-      </div>
+  placeGrid.innerHTML = filtered.map(place => {
+    const detailURL = "place-details.html?" + new URLSearchParams({
+      name: place[1],
+      district: place[0],
+      category: place[2],
+      description: place[3],
+      photo: place[4]
+    }).toString();
 
-      <div class="place-info">
-        <h3>${escapeHTML(place[1])}</h3>
-        <p>${escapeHTML(place[3])}</p>
-
-        <div class="place-meta">
-          <span class="place-district">${escapeHTML(place[0])}</span>
-          <span class="place-category">${escapeHTML(place[2])}</span>
+    return `
+      <a class="place-card" href="${detailURL}">
+        <div class="place-image"
+             data-photo-query="${escapeHTML(place[4])}"
+             data-place="${escapeHTML(place[1])}">
+          <div class="photo-label">Loading photo...</div>
         </div>
-      </div>
-    </article>
-  `).join("");
+
+        <div class="place-info">
+          <h3>${escapeHTML(place[1])}</h3>
+          <p>${escapeHTML(place[3])}</p>
+          <div class="place-meta">
+            <span class="place-district">${escapeHTML(place[0])}</span>
+            <span class="place-category">${escapeHTML(place[2])}</span>
+          </div>
+          <p style="color:#ff646c;margin-top:14px;font-weight:700">
+            Explore destination →
+          </p>
+        </div>
+      </a>
+    `;
+  }).join("");
 
   emptyMessage.style.display = filtered.length ? "none" : "block";
-
   loadVisiblePhotos();
 }
 
