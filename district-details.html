@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Explore District | VYRO Travel</title>
+<meta name="description" content="Explore Himachal Pradesh districts, towns, villages, lakes and tourist destinations with VYRO Travel.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080808;
+  --panel:#141414;
+  --panel2:#1b1b1b;
+  --red:#e50914;
+  --white:#fff;
+  --muted:#aaa;
+  --line:#292929;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Outfit',sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.navbar{
+  height:75px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#080808ed;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter:blur(15px);
+}
+.logo{font-size:27px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:27px;color:#ddd;font-size:14px}
+.nav-links a:hover{color:var(--red)}
+.hero{
+  min-height:490px;
+  position:relative;
+  display:flex;
+  align-items:end;
+  padding:65px 8%;
+  background:
+  linear-gradient(0deg,#080808 0%,rgba(0,0,0,.45) 65%,rgba(0,0,0,.15)),
+  linear-gradient(90deg,#080808aa,transparent),
+  url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+.hero-content{max-width:850px}
+.eyebrow{
+  color:#ff525a;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.hero h1{
+  font-size:clamp(42px,7vw,78px);
+  line-height:1;
+  margin-bottom:17px;
+}
+.hero p{color:#ddd;max-width:650px;line-height:1.7;font-size:16px}
+.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.btn{
+  border:0;
+  padding:13px 21px;
+  border-radius:5px;
+  background:var(--red);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn.secondary{background:#ffffff18;border:1px solid #ffffff55}
+.container{width:min(1200px,88%);margin:auto}
+.section{padding:55px 0}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:25px;
+}
+.section-heading h2{font-size:29px}
+.section-heading p{color:var(--muted);font-size:14px;margin-top:7px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:-28px;
+  position:relative;
+  z-index:2;
+}
+.stat{
+  background:#171717;
+  border:1px solid var(--line);
+  padding:23px;
+  border-radius:10px;
+}
+.stat strong{font-size:25px;display:block}
+.stat span{font-size:13px;color:var(--muted)}
+.about{
+  color:#bbb;
+  line-height:1.8;
+  max-width:900px;
+  font-size:15px;
+}
+.toolbar{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:22px 0;
+}
+.search{
+  flex:1;
+  min-width:220px;
+  padding:14px 16px;
+  border:1px solid #333;
+  background:#151515;
+  color:white;
+  border-radius:6px;
+  outline:none;
+}
+.search:focus{border-color:var(--red)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{
+  background:#1b1b1b;
+  border:1px solid #333;
+  color:#ddd;
+  border-radius:5px;
+  padding:11px 15px;
+  cursor:pointer;
+}
+.filter.active,.filter:hover{background:var(--red);border-color:var(--red);color:white}
+.place-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.place-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:9px;
+  overflow:hidden;
+  transition:.25s;
+}
+.place-card:hover{transform:translateY(-5px);border-color:#555}
+.place-image{
+  height:210px;
+  position:relative;
+  background:#222;
+  overflow:hidden;
+}
+.place-image img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+.place-card:hover img{transform:scale(1.06)}
+.place-info{padding:18px}
+.place-info small{color:#ff555d;text-transform:uppercase;letter-spacing:1px}
+.place-info h3{font-size:21px;margin:8px 0}
+.place-info p{font-size:13px;color:#aaa;line-height:1.6;min-height:42px}
+.card-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:17px;font-size:13px;color:#ddd;
+}
+.explore-link{color:#ff555d;font-weight:600}
+.empty{
+  grid-column:1/-1;
+  padding:35px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:#aaa;
+  text-align:center;
+  border-radius:8px;
+}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.gallery img{
+  width:100%;height:190px;object-fit:cover;
+  border-radius:7px;cursor:pointer;background:#222;
+}
+.gallery img:hover{opacity:.8}
+.loading{color:#aaa;padding:25px 0}
+.notice{
+  background:#171717;
+  border:1px solid #333;
+  border-left:3px solid var(--red);
+  padding:20px;
+  color:#bbb;
+  line-height:1.7;
+  border-radius:6px;
+}
+.map-frame{
+  width:100%;height:350px;border:0;border-radius:9px;
+  filter:grayscale(.2);
+}
+.footer{
+  padding:35px 7%;
+  border-top:1px solid var(--line);
+  color:#888;
+  font-size:13px;
+  display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+}
+.lightbox{
+  display:none;
+  position:fixed;inset:0;
+  background:#000f;
+  z-index:100;
+  align-items:center;justify-content:center;
+  padding:25px;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:95%;max-height:85vh;object-fit:contain}
+.close{
+  position:absolute;right:25px;top:20px;
+  background:#222;color:white;border:1px solid #555;
+  padding:10px 15px;border-radius:5px;cursor:pointer;
+}
+@media(max-width:850px){
+  .place-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .nav-links{gap:12px;font-size:12px}
+}
+@media(max-width:550px){
+  .navbar{padding:0 5%;height:65px}
+  .nav-links a:nth-child(3){display:none}
+  .hero{min-height:420px;padding:45px 6%}
+  .container{width:90%}
+  .stats{grid-template-columns:1fr}
+  .place-grid{grid-template-columns:1fr}
+  .section-heading{display:block}
+  .gallery img{height:130px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a class="logo" href="index.html">VYRO<span>.</span></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="india.html">India</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="trip-planner.html">Trip Planner</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Himachal Pradesh · District Explorer</div>
+    <h1 id="districtTitle">Explore District</h1>
+    <p id="heroDescription">Discover towns, villages, lakes, heritage sites and beautiful destinations across Himachal Pradesh.</p>
+    <div class="hero-actions">
+      <button class="btn" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">Explore Destinations</button>
+      <button class="btn secondary" onclick="document.getElementById('gallerySection').scrollIntoView({behavior:'smooth'})">View Photos</button>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="stats">
+    <div class="stat">
+      <strong>Himachal</strong>
+      <span>State</span>
+    </div>
+    <div class="stat">
+      <strong id="districtStat">—</strong>
+      <span>Selected District</span>
+    </div>
+    <div class="stat">
+      <strong id="placeCount">0</strong>
+      <span>Listed Destinations</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>About This District</h2>
+        <p>Get to know the region before exploring.</p>
+      </div>
+    </div>
+    <p class="about" id="districtAbout">
+      Explore the district's geography, local settlements and tourist attractions.
+    </p>
+  </section>
+
+  <section class="section" id="destinations">
+    <div class="section-heading">
+      <div>
+        <h2>Explore Destinations</h2>
+        <p>Discover places listed in this district's VYRO collection.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input class="search" id="searchInput" placeholder="Search places in this district...">
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="All">All</button>
+        <button class="filter" data-category="Villages & Towns">Towns</button>
+        <button class="filter" data-category="Lakes">Lakes</button>
+        <button class="filter" data-category="Heritage">Heritage</button>
+        <button class="filter" data-category="Nature">Nature</button>
+      </div>
+    </div>
+
+    <div class="place-grid" id="placeGrid">
+      <div class="loading">Loading destinations...</div>
+    </div>
+  </section>
+
+  <section class="section" id="gallerySection">
+    <div class="section-heading">
+      <div>
+        <h2>District Photo Gallery</h2>
+        <p>Explore photographs related to this region.</p>
+      </div>
+    </div>
+    <div class="gallery" id="gallery">
+      <div class="loading">Loading photographs...</div>
+    </div>
+    <p style="color:#777;font-size:12px;margin-top:13px">
+      Photographs are retrieved from Wikimedia Commons. Open an image to view it.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>Explore on Map</h2>
+        <p>View the selected district's general location.</p>
+      </div>
+    </div>
+    <iframe class="map-frame" id="districtMap" loading="lazy" title="District map"></iframe>
+  </section>
+
+  <section class="section">
+    <div class="notice">
+      <strong style="color:white">About VYRO's destination database</strong>
+      <p style="margin-top:8px">
+        Destination listings are added as information is checked and organised.
+        A district may show a limited collection while its database is being expanded.
+        Always verify local transport, accommodation, weather and access conditions
+        before travelling.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>© 2026 VYRO Travel. Explore more, discover better.</span>
+  <span>Himachal Pradesh · India</span>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="close" onclick="closeLightbox()">Close ✕</button>
+  <img id="lightboxImage" src="" alt="Selected destination photograph">
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const districtName = params.get("district") || "Sirmaur";
+
+const districts = [
+  "Bilaspur","Chamba","Hamirpur","Kangra","Kinnaur","Kullu",
+  "Lahaul and Spiti","Mandi","Shimla","Sirmaur","Solan","Una"
+];
+
+// Verified starter collection. Other districts remain unpopulated
+// until their destination records are checked and added.
+const districtPlaces = {
+  "sirmaur":[
+    {
+      name:"Nahan",
+      category:"Villages & Towns",
+      description:"A town and district headquarters in Sirmaur.",
+      district:"Sirmaur"
+    },
+    {
+      name:"Renuka Lake",
+      category:"Lakes",
+      description:"A lake destination in Sirmaur district.",
+      district:"Sirmaur"
+    },
+    {
+      name:"Jaitak Fort",
+      category:"Heritage",
+      description:"A historic fort site in the Nahan area.",
+      district:"Sirmaur"
+    },
+    {
+      name:"Suketi Fossil Park",
+      category:"Nature",
+      description:"A fossil park near Nahan.",
+      district:"Sirmaur"
+    },
+    {
+      name:"Rani Tal",
+      category:"Nature",
+      description:"A local attraction in Nahan.",
+      district:"Sirmaur"
+    },
+    {
+      name:"Trilokpur",
+      category:"Heritage",
+      description:"A known religious destination in Sirmaur.",
+      district:"Sirmaur"
+    },
+    {
+      name:"Paonta Sahib",
+      category:"Heritage",
+      description:"A town and religious destination in Sirmaur.",
+      district:"Sirmaur"
+    }
+  ]
+};
+
+const key = districtName.toLowerCase().trim();
+const validDistrict = districts.find(d=>d.toLowerCase()===key);
+
+const title = validDistrict || districtName;
+
+document.title = title + " District | VYRO Travel";
+document.getElementById("districtTitle").textContent = title;
+document.getElementById("districtStat").textContent = title;
+
+document.getElementById("districtMap").src =
+  "https://maps.google.com/maps?q=" +
+  encodeURIComponent(title + ", Himachal Pradesh, India") +
+  "&output=embed";
+
+const aboutText = {
+  "sirmaur":
+  "Sirmaur is a district in the southeastern part of Himachal Pradesh. Nahan is its district headquarters. The region includes towns, religious destinations, natural attractions and places of historical interest."
+};
+
+document.getElementById("districtAbout").textContent =
+  aboutText[key] ||
+  "This is the VYRO district page for " + title +
+  ", Himachal Pradesh. Its destination collection will be expanded as place information is verified.";
+
+const places = districtPlaces[key] || [];
+document.getElementById("placeCount").textContent = places.length;
+
+let activeCategory = "All";
+
+function renderPlaces(){
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  const filtered = places.filter(place=>{
+    const categoryMatch =
+      activeCategory==="All" || place.category===activeCategory;
+    const searchMatch =
+      place.name.toLowerCase().includes(search) ||
+      place.description.toLowerCase().includes(search);
+
+    return categoryMatch && searchMatch;
+  });
+
+  const grid = document.getElementById("placeGrid");
+
+  if(!filtered.length){
+    grid.innerHTML = `
+      <div class="empty">
+        <h3>No destinations found</h3>
+        <p style="margin-top:8px">Try another search or category.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(place=>`
+    <article class="place-card">
+      <div class="place-image">
+        <img
+          src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=700&q=75"
+          alt="${escapeHTML(place.name)}"
+          loading="lazy"
+          data-place-image="${escapeHTML(place.name)}">
+      </div>
+      <div class="place-info">
+        <small>${escapeHTML(place.category)}</small>
+        <h3>${escapeHTML(place.name)}</h3>
+        <p>${escapeHTML(place.description)}</p>
+        <div class="card-bottom">
+          <span>${escapeHTML(place.district)}</span>
+          <a class="explore-link" href="${placeURL(place)}">Explore ↗</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  filtered.forEach(place=>loadPlaceImage(place));
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[char]));
+}
+
+function placeURL(place){
+  const query = new URLSearchParams({
+    name:place.name,
+    district:place.district,
+    category:place.category,
+    description:place.description
+  });
+  return "place-details.html?" + query.toString();
+}
+
+document.getElementById("searchInput").addEventListener("input",renderPlaces);
+
+document.querySelectorAll(".filter").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    activeCategory = button.dataset.category;
+    renderPlaces();
+  });
+});
+
+async function commonsSearch(query,limit=12){
+  const url =
+    "https://commons.wikimedia.org/w/api.php?action=query" +
+    "&generator=search&gsrsearch=" + encodeURIComponent(query) +
+    "&gsrnamespace=6&gsrlimit=" + limit +
+    "&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1000" +
+    "&format=json&origin=*";
+
+  const response = await fetch(url);
+  if(!response.ok) throw new Error("Photo service unavailable");
+
+  const data = await response.json();
+  return Object.values(data.query?.pages || {});
+}
+
+async function loadPlaceImage(place){
+  const img = [...document.querySelectorAll("[data-place-image]")]
+    .find(el=>el.dataset.placeImage===place.name);
+
+  if(!img) return;
+
+  try{
+    const results = await commonsSearch(
+      place.name + " " + place.district + " Himachal Pradesh",
+      5
+    );
+
+    const match = results.find(p=>p.imageinfo?.[0]?.thumburl);
+    if(match) img.src = match.imageinfo[0].thumburl;
+  }catch(error){
+    console.warn("Could not load image for",place.name);
+  }
+}
+
+async function loadGallery(){
+  const gallery = document.getElementById("gallery");
+
+  try{
+    const results = await commonsSearch(
+      title + " Himachal Pradesh India",
+      16
+    );
+
+    const photos = results.filter(p=>p.imageinfo?.[0]?.thumburl).slice(0,12);
+
+    if(!photos.length){
+      gallery.innerHTML = '<div class="empty">No photographs available right now.</div>';
+      return;
+    }
+
+    gallery.innerHTML = photos.map(photo=>{
+      const info = photo.imageinfo[0];
+      return `
+        <img
+          src="${info.thumburl}"
+          alt="${escapeHTML(photo.title.replace("File:",""))}"
+          loading="lazy"
+          onclick="openLightbox('${info.thumburl.replace(/'/g,"%27")}')">
+      `;
+    }).join("");
+
+  }catch(error){
+    gallery.innerHTML =
+      '<div class="empty">Gallery could not load. Please try again later.</div>';
+  }
+}
+
+function openLightbox(src){
+  document.getElementById("lightboxImage").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+
+function closeLightbox(){
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape") closeLightbox();
+});
+
+renderPlaces();
+loadGallery();
+</script>
+
+</body>
+</html>
