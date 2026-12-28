@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Destination Details | VYRO Travel</title>
+<meta name="description" content="Explore beautiful destinations across India with VYRO. Discover destination photos, descriptions and travel information.">
+<meta name="theme-color" content="#080808">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080808;
+  --surface:#151515;
+  --red:#e50914;
+  --text:#fff;
+  --muted:#aaa;
+  --border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
+a{color:inherit;text-decoration:none}
+.navbar{
+  height:70px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#090909;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.logo{
+  font-family:'Outfit',sans-serif;
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.logo span{color:var(--red)}
+.navlinks{display:flex;gap:22px;font-size:13px;color:#ccc}
+.navlinks a:hover{color:white}
+.hero{
+  min-height:430px;
+  padding:75px 7%;
+  display:flex;
+  align-items:end;
+  background:
+    linear-gradient(0deg,#080808,transparent 75%),
+    linear-gradient(90deg,rgba(0,0,0,.8),transparent),
+    #202020;
+  background-size:cover;
+  background-position:center;
+}
+.hero-content{max-width:850px}
+.eyebrow{
+  color:#ff626a;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+h1{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(42px,7vw,76px);
+  margin:12px 0;
+  line-height:1.05;
+}
+.hero p{color:#ddd;line-height:1.7}
+.location-line{color:#bbb;font-size:13px;margin-top:15px}
+.section{padding:45px 7%}
+.section h2{
+  font-family:'Outfit',sans-serif;
+  font-size:30px;
+  margin-bottom:12px;
+}
+.section-intro{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+  max-width:850px;
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:25px;
+}
+.info-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+}
+.info-card small{
+  display:block;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.info-card strong{font-size:15px}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:25px;
+}
+.photo{
+  height:230px;
+  border-radius:10px;
+  overflow:hidden;
+  background:#191919;
+  position:relative;
+  cursor:pointer;
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+.photo:hover img{transform:scale(1.05)}
+.photo span{
+  position:absolute;
+  bottom:8px;
+  right:8px;
+  background:#000b;
+  padding:6px 9px;
+  font-size:10px;
+  border-radius:4px;
+}
+.status{
+  padding:20px;
+  border-radius:9px;
+  background:#151515;
+  color:#aaa;
+  font-size:13px;
+  margin-top:20px;
+}
+.travel-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+.travel-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+}
+.travel-card h3{font-size:16px;margin-bottom:9px}
+.travel-card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+.back-button{
+  display:inline-block;
+  margin-top:25px;
+  background:var(--red);
+  padding:12px 18px;
+  border-radius:6px;
+  font-weight:700;
+  font-size:13px;
+}
+.footer{
+  border-top:1px solid var(--border);
+  padding:30px 6%;
+  text-align:center;
+  color:#777;
+  font-size:12px;
+  line-height:1.8;
+}
+.lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000f;
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+.lightbox.open{display:flex}
+.lightbox img{
+  max-width:95%;
+  max-height:85vh;
+  object-fit:contain;
+}
+.close{
+  position:absolute;
+  right:25px;
+  top:15px;
+  color:white;
+  font-size:36px;
+  background:none;
+  border:0;
+  cursor:pointer;
+}
+@media(max-width:700px){
+  .navbar{padding:0 5%;height:62px}
+  .navlinks{gap:12px}
+  .navlinks a:nth-child(2){display:none}
+  .hero{min-height:370px;padding:55px 6%}
+  .section{padding:35px 5%}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .photo{height:170px}
+  .travel-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .gallery{grid-template-columns:1fr}
+  .photo{height:220px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a class="logo" href="index.html">VYRO<span>.</span></a>
+  <nav class="navlinks">
+    <a href="index.html">Home</a>
+    <a href="india.html">Explore India</a>
+    <a href="destinations.html">Destinations</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Discover India with VYRO</div>
+    <h1 id="placeName">Loading destination...</h1>
+    <p id="placeDescription">Discover this destination with VYRO.</p>
+    <div class="location-line" id="placeLocation"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Destination overview</div>
+  <h2>Explore this place</h2>
+  <p class="section-intro" id="overviewText">
+    Destination information is being prepared.
+  </p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <small>Destination</small>
+      <strong id="infoName">—</strong>
+    </div>
+    <div class="info-card">
+      <small>District</small>
+      <strong id="infoDistrict">—</strong>
+    </div>
+    <div class="info-card">
+      <small>State</small>
+      <strong id="infoState">—</strong>
+    </div>
+    <div class="info-card">
+      <small>Place type</small>
+      <strong id="infoCategory">—</strong>
+    </div>
+    <div class="info-card">
+      <small>Country</small>
+      <strong>India</strong>
+    </div>
+    <div class="info-card">
+      <small>Information status</small>
+      <strong>Explore and verify</strong>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Visual discovery</div>
+  <h2>Destination Photo Gallery</h2>
+  <p class="section-intro">
+    Browse photographs associated with this destination.
+    Image search results may include nearby locations, so check each
+    photograph's source before relying on it.
+  </p>
+
+  <div class="gallery" id="gallery"></div>
+  <div class="status" id="galleryStatus">Loading destination photographs...</div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Plan responsibly</div>
+  <h2>Travel Information</h2>
+
+  <div class="travel-grid">
+    <article class="travel-card">
+      <h3>Getting there</h3>
+      <p>
+        Check the current route, road conditions and available public
+        transport with official local transport sources before travelling.
+      </p>
+    </article>
+
+    <article class="travel-card">
+      <h3>Weather and season</h3>
+      <p>
+        Mountain weather can change quickly. Check the latest forecast
+        and local advisories before choosing travel dates.
+      </p>
+    </article>
+
+    <article class="travel-card">
+      <h3>Accommodation</h3>
+      <p>
+        Check accommodation details, location, safety arrangements and
+        current availability with a trusted provider and your family.
+      </p>
+    </article>
+
+    <article class="travel-card">
+      <h3>Local guidance</h3>
+      <p>
+        Respect local communities, follow posted restrictions and use
+        authorised guides where local conditions require them.
+      </p>
+    </article>
+  </div>
+
+  <div class="status">
+    VYRO does not currently verify live room availability, hotel rates,
+    transport schedules or road access on this page. Confirm these
+    details before making travel decisions.
+  </div>
+
+  <a href="india.html" class="back-button">← Back to Explore India</a>
+</section>
+
+<footer class="footer">
+  <strong>VYRO TRAVEL</strong><br>
+  Discover more places. Explore responsibly.<br>
+  © 2026 VYRO
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="closeLightbox">×</button>
+  <img id="largeImage" alt="Destination photograph">
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+
+const name = params.get("name") || "Unknown Destination";
+const district = params.get("district") || "Not specified";
+const category = params.get("category") || "Destination";
+const description = params.get("description") || "Explore this destination in India.";
+const photoQuery = params.get("photo") || (name + " " + district + " Himachal Pradesh");
+
+document.title = name + " | VYRO Travel";
+
+document.getElementById("placeName").textContent = name;
+document.getElementById("placeDescription").textContent = description;
+document.getElementById("placeLocation").textContent =
+  district + " District · Himachal Pradesh · India";
+
+document.getElementById("overviewText").textContent =
+  name + " is listed in VYRO's Himachal Pradesh destination directory. " +
+  description + " Check reliable local sources for updated travel information.";
+
+document.getElementById("infoName").textContent = name;
+document.getElementById("infoDistrict").textContent = district;
+document.getElementById("infoState").textContent = "Himachal Pradesh";
+document.getElementById("infoCategory").textContent = category;
+
+document.getElementById("hero").style.backgroundImage =
+  "linear-gradient(0deg,#080808,transparent 75%)," +
+  "linear-gradient(90deg,rgba(0,0,0,.8),transparent)," +
+  "linear-gradient(135deg,#292929,#101010)";
+
+/* Wikimedia Commons photo gallery */
+
+async function loadGallery(){
+  const gallery = document.getElementById("gallery");
+  const status = document.getElementById("galleryStatus");
+
+  try{
+    const url =
+      "https://commons.wikimedia.org/w/api.php?action=query" +
+      "&generator=search" +
+      "&gsrsearch=" + encodeURIComponent("filetype:bitmap " + photoQuery) +
+      "&gsrnamespace=6&gsrlimit=12" +
+      "&prop=imageinfo&iiprop=url|extmetadata" +
+      "&iiurlwidth=1000&format=json&origin=*";
+
+    const response = await fetch(url);
+    if(!response.ok) throw new Error("Image service unavailable");
+
+    const data = await response.json();
+    const pages = data.query?.pages;
+
+    if(!pages) throw new Error("No photographs found");
+
+    const images = Object.values(pages)
+      .map(page => page.imageinfo?.[0])
+      .filter(info => info && info.thumburl);
+
+    if(!images.length) throw new Error("No photographs found");
+
+    gallery.innerHTML = "";
+
+    images.forEach(info => {
+      const card = document.createElement("div");
+      card.className = "photo";
+
+      const img = document.createElement("img");
+      img.src = info.thumburl;
+      img.alt = name + " destination photograph";
+      img.loading = "lazy";
+
+      const label = document.createElement("span");
+      label.textContent = "View photo";
+
+      card.append(img,label);
+
+      card.addEventListener("click",() => {
+        document.getElementById("largeImage").src = info.url;
+        document.getElementById("lightbox").classList.add("open");
+      });
+
+      gallery.appendChild(card);
+    });
+
+    status.textContent =
+      images.length + " photographs found. Check individual source pages for exact location and image licence.";
+
+  }catch(error){
+    status.textContent =
+      "Photographs could not be loaded right now. Please try again later.";
+  }
+}
+
+document.getElementById("closeLightbox").addEventListener("click",() => {
+  document.getElementById("lightbox").classList.remove("open");
+  document.getElementById("largeImage").src = "";
+});
+
+document.getElementById("lightbox").addEventListener("click",event => {
+  if(event.target.id === "lightbox"){
+    event.currentTarget.classList.remove("open");
+    document.getElementById("largeImage").src = "";
+  }
+});
+
+document.addEventListener("keydown",event => {
+  if(event.key === "Escape"){
+    document.getElementById("lightbox").classList.remove("open");
+    document.getElementById("largeImage").src = "";
+  }
+});
+
+loadGallery();
+</script>
+</body>
+</html>
