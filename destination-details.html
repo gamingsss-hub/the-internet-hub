@@ -1,0 +1,839 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080c">
+<meta name="description" content="Explore destinations worldwide with VYRO. Discover beautiful places, attractions, travel experiences and useful travel tips.">
+<title>Destination Guide | VYRO Travel</title>
+
+<style>
+:root{
+ --bg:#08080c;
+ --panel:#14141b;
+ --line:#2b2b34;
+ --text:#f5f5f7;
+ --muted:#aaaab4;
+ --red:#ed1c24;
+ --red2:#ff4b52;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(circle at 80% 0,rgba(237,28,36,.13),transparent 28rem),var(--bg);
+ color:var(--text);
+ font-family:Arial, sans-serif;
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1120px,92%);margin:auto}
+
+/* NAVIGATION */
+header{
+ height:74px;
+ border-bottom:1px solid #24242c;
+ background:rgba(8,8,12,.95);
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+.nav{
+ height:100%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.brand{
+ font-size:1.55rem;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.brand span{color:var(--red)}
+.links{display:flex;gap:24px;color:#c7c7ce}
+.links a:hover{color:white}
+.btn{
+ display:inline-block;
+ background:var(--red);
+ border-radius:10px;
+ padding:11px 16px;
+ color:white;
+ font-weight:750;
+}
+.btn:hover{background:var(--red2)}
+
+/* HERO */
+.hero{
+ min-height:470px;
+ display:flex;
+ align-items:end;
+ position:relative;
+ overflow:hidden;
+ background:#17171d;
+}
+.hero img{
+ position:absolute;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ inset:0;
+ opacity:.68;
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,#050508,transparent 85%);
+}
+.hero-content{
+ position:relative;
+ z-index:1;
+ padding:45px 5%;
+ width:100%;
+}
+.eyebrow{
+ font-size:.73rem;
+ letter-spacing:2px;
+ color:#ff8589;
+ font-weight:800;
+}
+.hero h1{
+ font-size:clamp(2.6rem,6vw,4.6rem);
+ line-height:1.04;
+ margin:10px 0;
+}
+.hero p{color:#e0e0e4}
+.hero-actions{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:22px;
+}
+.outline{
+ border:1px solid #ffffff85;
+ border-radius:10px;
+ padding:10px 15px;
+ background:#10101580;
+}
+
+/* CONTENT */
+main{padding:30px 0 65px}
+.intro-grid{
+ display:grid;
+ grid-template-columns:1.35fr .65fr;
+ gap:20px;
+}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:23px;
+}
+.panel h2,.section-title{
+ margin:0 0 10px;
+ font-size:1.35rem;
+}
+.panel p{color:var(--muted);margin:0}
+.quickfacts{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:15px;
+}
+.fact{
+ background:#0d0d13;
+ border:1px solid #292932;
+ border-radius:12px;
+ padding:13px;
+}
+.fact small{
+ display:block;
+ color:#92929e;
+ font-size:.72rem;
+}
+.fact strong{
+ display:block;
+ margin-top:3px;
+ font-size:.92rem;
+}
+
+/* GALLERY */
+.section{margin-top:36px}
+.section-head{margin-bottom:15px}
+.section-head p{color:var(--muted);font-size:.86rem}
+.gallery{
+ display:grid;
+ grid-template-columns:1.25fr 1fr 1fr;
+ grid-template-rows:170px 170px;
+ gap:12px;
+}
+.photo{
+ padding:0;
+ border:0;
+ border-radius:13px;
+ overflow:hidden;
+ background:#20202a;
+ cursor:pointer;
+ position:relative;
+}
+.photo:first-child{grid-row:span 2}
+.photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:transform .35s;
+}
+.photo:hover img{transform:scale(1.05)}
+.photo span{
+ position:absolute;
+ bottom:9px;
+ left:10px;
+ background:#08080dcc;
+ border-radius:6px;
+ padding:4px 8px;
+ font-size:.72rem;
+ color:white;
+}
+
+/* CARDS */
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+}
+.info-card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:18px;
+}
+.info-card .emoji{font-size:1.45rem}
+.info-card h3{font-size:1rem;margin:8px 0 5px}
+.info-card p{
+ font-size:.84rem;
+ color:var(--muted);
+ margin:0;
+}
+.tips{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+.tip{
+ background:#111118;
+ border:1px solid var(--line);
+ border-radius:13px;
+ padding:16px;
+}
+.tip b{display:block;margin-bottom:4px}
+.tip span{font-size:.85rem;color:var(--muted)}
+.notice{
+ margin-top:28px;
+ border:1px solid rgba(240,198,116,.25);
+ background:rgba(240,198,116,.07);
+ border-radius:13px;
+ padding:15px;
+ color:#e6d6b3;
+ font-size:.82rem;
+}
+
+/* LIGHTBOX */
+.lightbox{
+ position:fixed;
+ inset:0;
+ background:#000e;
+ z-index:20;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+}
+.lightbox.open{display:flex}
+.lightbox img{
+ max-width:100%;
+ max-height:85vh;
+ object-fit:contain;
+ border-radius:12px;
+}
+.close{
+ position:absolute;
+ top:18px;
+ right:22px;
+ background:#222;
+ color:white;
+ border:1px solid #666;
+ border-radius:50%;
+ width:42px;
+ height:42px;
+ font-size:1.4rem;
+ cursor:pointer;
+}
+footer{
+ border-top:1px solid var(--line);
+ padding:22px 0;
+ color:#8e8e99;
+ font-size:.82rem;
+}
+.foot{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+/* RESPONSIVE */
+@media(max-width:760px){
+ .links{display:none}
+ .intro-grid{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr}
+ .gallery{
+  grid-template-rows:130px 130px;
+ }
+ .hero{min-height:420px}
+}
+@media(max-width:480px){
+ .cards,.tips{grid-template-columns:1fr}
+ .gallery{
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:180px 120px 120px;
+ }
+ .photo:first-child{
+  grid-column:span 2;
+  grid-row:auto;
+ }
+ .hero h1{font-size:2.7rem}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap nav">
+ <a class="brand" href="index.html">VYR<span>O</span></a>
+
+ <nav class="links">
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="trip-planner.html">Trip Planner</a>
+ </nav>
+
+ <a class="btn" href="trip-planner.html">Plan a trip</a>
+</div>
+</header>
+
+<div id="page"></div>
+
+<footer>
+<div class="wrap foot">
+ <span>© 2026 VYRO Travel · Explore the world thoughtfully.</span>
+ <span>
+  <a href="destinations.html">Explore destinations</a> ·
+  <a href="trip-planner.html">Trip planner</a>
+ </span>
+</div>
+</footer>
+
+<!-- IMAGE VIEWER -->
+<div class="lightbox" id="lightbox">
+ <button class="close" id="closeLightbox">×</button>
+ <img id="lightboxImage" alt="Expanded destination photograph">
+</div>
+
+<script>
+
+/* ======================================
+   VYRO DESTINATION DATABASE
+====================================== */
+
+const places={
+
+bali:{
+ name:"Bali",
+ country:"Indonesia",
+ region:"Southeast Asia",
+ type:"Island · Beaches · Culture",
+ best:"April – October",
+ duration:"5–8 days",
+ about:"Bali is an Indonesian island known for its green landscapes, temples, coastal scenery and distinctive arts and culture. Visitors can combine relaxed beach time with village, nature and cultural experiences.",
+ highlights:[
+  "Ubud and its arts scene",
+  "Coastal viewpoints and beaches",
+  "Traditional temples and local crafts",
+  "Rice terraces and nature walks"
+ ],
+ experiences:[
+  ["🌿","Nature & landscapes","Explore green countryside, rice terraces and scenic viewpoints."],
+  ["🏛️","Culture","Learn about local customs, crafts and temple etiquette."],
+  ["🏖️","Coast","Discover beaches and coastal villages."]
+ ],
+ tips:[
+  ["Respect local customs","Dress appropriately when visiting religious sites and follow posted visitor guidance."],
+  ["Plan transfers","Travel times can vary with traffic; allow extra time between areas."],
+  ["Check local guidance","Review current entry requirements and local advisories before departure."]
+ ],
+ photos:[
+  "photo-1537996194471-e657df975ab4",
+  "photo-1518548419970-58e3b4079ab2",
+  "photo-1512100356356-de1b84283e18",
+  "photo-1530789253388-582c481c54b0",
+  "photo-1544644181-1484b3fdfc62"
+ ]
+},
+
+paris:{
+ name:"Paris",
+ country:"France",
+ region:"Europe",
+ type:"City · Culture · Food",
+ best:"April – June, September – October",
+ duration:"3–5 days",
+ about:"Paris is the capital of France, celebrated for its museums, architecture, neighbourhoods, cafés and riverside landmarks.",
+ highlights:[
+  "Eiffel Tower area",
+  "Louvre and museum district",
+  "Seine riverfront",
+  "Historic neighbourhoods and gardens"
+ ],
+ experiences:[
+  ["🎨","Art & museums","Explore major collections and smaller galleries."],
+  ["🏙️","City walks","Discover historic streets and architecture."],
+  ["🥐","Food culture","Try local bakeries and regional French dishes."]
+ ],
+ tips:[
+  ["Book popular attractions early","Check official attraction websites for current entry arrangements."],
+  ["Use public transport","Review current metro and transit information."],
+  ["Watch your belongings","Stay aware in crowded visitor areas."]
+ ],
+ photos:[
+  "photo-1502602898657-3e91760cbb34",
+  "photo-1499856871958-5b9627545d1a",
+  "photo-1511739001486-6bfe10ce785f",
+  "photo-1500313830540-6a5a0f3f1e5c",
+  "photo-1494587416117-f102a2ac0a8d"
+ ]
+},
+
+kyoto:{
+ name:"Kyoto",
+ country:"Japan",
+ region:"East Asia",
+ type:"Culture · History · Nature",
+ best:"March – May, October – November",
+ duration:"3–5 days",
+ about:"Kyoto is known for historic temples, traditional streets, gardens and seasonal scenery.",
+ highlights:[
+  "Historic temple districts",
+  "Traditional streets and craft shops",
+  "Japanese gardens",
+  "Seasonal foliage and blossoms"
+ ],
+ experiences:[
+  ["⛩️","Heritage","Discover historic sites and Japanese architecture."],
+  ["🍵","Traditions","Learn about tea, crafts and local customs."],
+  ["🍁","Seasonal nature","Enjoy gardens and changing landscapes."]
+ ],
+ tips:[
+  ["Be considerate","Respect private lanes and residential areas."],
+  ["Check seasonal crowds","Popular viewing periods can be busy."],
+  ["Follow site rules","Photography and access rules differ between attractions."]
+ ],
+ photos:[
+  "photo-1493976040374-85c8e12f0c0e",
+  "photo-1492571350019-22de08371fd3",
+  "photo-1478436127897-769e1b3f0f36",
+  "photo-1528360983277-13d401cdc186",
+  "photo-1528360983277-13d401cdc186"
+ ]
+},
+
+"swiss-alps":{
+ name:"Swiss Alps",
+ country:"Switzerland",
+ region:"Europe",
+ type:"Mountains · Nature · Scenic rail",
+ best:"June – September for many hikes",
+ duration:"5–8 days",
+ about:"The Swiss Alps offer dramatic mountain landscapes, lakes, villages and scenic rail journeys.",
+ highlights:[
+  "Mountain villages and viewpoints",
+  "Alpine lakes",
+  "Scenic train journeys",
+  "Marked walking routes"
+ ],
+ experiences:[
+  ["🏔️","Mountain scenery","Enjoy viewpoints and well-marked visitor areas."],
+  ["🚞","Rail journeys","Explore the region by scenic public transport."],
+  ["🌲","Outdoor nature","Choose walks suitable for local conditions."]
+ ],
+ tips:[
+  ["Check mountain conditions","Weather and lifts can change."],
+  ["Pack layers","Mountain weather can be cooler."],
+  ["Use marked routes","Follow signage and local safety guidance."]
+ ],
+ photos:[
+  "photo-1531366936337-7c912a4589a7",
+  "photo-1500530855697-b586d89ba3ee",
+  "photo-1464822759023-fed622ff2c3b",
+  "photo-1506905925346-21bda4d32df4",
+  "photo-1519681393784-d120267933ba"
+ ]
+},
+
+manali:{
+ name:"Manali",
+ country:"India",
+ region:"South Asia",
+ type:"Mountains · Nature · Culture",
+ best:"March – June and October – February",
+ duration:"3–6 days",
+ about:"Manali is a Himalayan town in Himachal Pradesh surrounded by mountain scenery, rivers and forested slopes.",
+ highlights:[
+  "Old Manali and local cafés",
+  "Hadimba Temple area",
+  "Solang Valley viewpoints",
+  "Beas river and nearby villages"
+ ],
+ experiences:[
+  ["🏞️","Himalayan scenery","Explore viewpoints and nature areas in suitable conditions."],
+  ["🛕","Local culture","Visit heritage sites and learn about regional traditions."],
+  ["🧺","Markets","Browse local crafts and regional products."]
+ ],
+ tips:[
+  ["Check road conditions","Mountain roads can be affected by weather."],
+  ["Avoid rushed schedules","Allow extra time for traffic."],
+  ["Choose safe operators","Use properly authorised providers for outdoor activities."]
+ ],
+ photos:[
+  "photo-1626621341517-bbf3d9990a23",
+  "photo-1605649487212-47bdab064df7",
+  "photo-1597074866923-dc0589150358",
+  "photo-1519904981063-b0cf448d479e",
+  "photo-1500534623283-312aade485b7"
+ ]
+},
+
+dubai:{
+ name:"Dubai",
+ country:"United Arab Emirates",
+ region:"Middle East",
+ type:"City · Architecture · Culture",
+ best:"November – March",
+ duration:"3–5 days",
+ about:"Dubai is a modern city in the United Arab Emirates with prominent architecture, waterfront areas, museums and diverse dining.",
+ highlights:[
+  "Downtown Dubai skyline",
+  "Dubai Creek and historic districts",
+  "Waterfront promenades",
+  "Museums and cultural spaces"
+ ],
+ experiences:[
+  ["🏙️","Architecture","See modern landmarks and city viewpoints."],
+  ["🕌","Heritage","Explore historic districts respectfully."],
+  ["🌊","Waterfront","Visit public waterfront areas."]
+ ],
+ tips:[
+  ["Consider the climate","Outdoor plans are more comfortable in cooler months."],
+  ["Respect local laws","Learn local rules and customs."],
+  ["Plan distances","Check journey times between districts."]
+ ],
+ photos:[
+  "photo-1512453979798-5ea266f8880c",
+  "photo-1518684079-3c830d",
+  "photo-1512632578888-169bbbc64f33",
+  "photo-1519501025264-65ba15a82390",
+  "photo-1518684079-3c830d"
+ ]
+},
+
+rome:{
+ name:"Rome",
+ country:"Italy",
+ region:"Europe",
+ type:"History · Architecture · Food",
+ best:"April – June, September – October",
+ duration:"3–5 days",
+ about:"Rome brings together ancient landmarks, churches, piazzas, museums and a celebrated food culture.",
+ highlights:[
+  "Colosseum and Roman Forum area",
+  "Vatican Museums area",
+  "Historic piazzas and fountains",
+  "Traditional Roman food"
+ ],
+ experiences:[
+  ["🏛️","Ancient history","Discover archaeological sites and historic architecture."],
+  ["⛪","Art & heritage","Explore important cultural landmarks."],
+  ["🍝","Food","Experience local cuisine and neighbourhood cafés."]
+ ],
+ tips:[
+  ["Check entry arrangements","Some major sites use timed entry."],
+  ["Wear comfortable shoes","Historic streets can include uneven paving."],
+  ["Stay hydrated","Carry water and take breaks."]
+ ],
+ photos:[
+  "photo-1552832230-c0197dd311b5",
+  "photo-1515542622106-78bda8ba0e5b",
+  "photo-1525874684015-58379d421a52",
+  "photo-1531572753322-ad063cecc140",
+  "photo-1529260830199-42c24126f198"
+ ]
+},
+
+maldives:{
+ name:"Maldives",
+ country:"Maldives",
+ region:"South Asia",
+ type:"Islands · Beaches · Marine nature",
+ best:"December – April",
+ duration:"4–7 days",
+ about:"The Maldives is an Indian Ocean nation made up of coral islands and atolls. Visitors can learn about island communities and explore marine environments through responsible experiences.",
+ highlights:[
+  "Local island communities",
+  "Lagoon and beach scenery",
+  "Marine conservation experiences",
+  "Traditional island culture"
+ ],
+ experiences:[
+  ["🐠","Marine nature","Learn about reef ecosystems through responsible operators."],
+  ["🏝️","Island life","Discover local island communities and customs."],
+  ["🌅","Coastal scenery","Enjoy beaches and waterfront views."]
+ ],
+ tips:[
+  ["Understand island rules","Local islands and resort islands may have different customs."],
+  ["Choose responsible operators","Look for conservation-minded experiences."],
+  ["Check transfers","Boat schedules may depend on weather."]
+ ],
+ photos:[
+  "photo-1514282401047-d79a71a590e8",
+  "photo-1519046904884-53103b34b206",
+  "photo-1500375592092-40eb2168fd21",
+  "photo-1510414842594-a61c69b5ae57",
+  "photo-1507525428034-b723cf961d3e"
+ ]
+}
+
+};
+
+/* ======================================
+   LOAD DESTINATION FROM URL
+====================================== */
+
+const id = new URLSearchParams(location.search).get("id") || "";
+const data = places[id];
+
+const page = document.getElementById("page");
+
+if(!data){
+
+ page.innerHTML=`
+ <div class="wrap" style="text-align:center;padding:100px 0">
+  <h1>Destination not found</h1>
+  <p style="color:#aaa">This destination is not available in the current guide database.</p>
+  <a class="btn" href="destinations.html">Explore destinations</a>
+ </div>`;
+
+}else{
+
+ document.title = data.name+" Travel Guide | VYRO";
+
+ const photoUrl = photo =>
+  "https://images.unsplash.com/"+photo+
+  "?auto=format&fit=crop&w=1200&q=85";
+
+ page.innerHTML=`
+
+ <section class="hero">
+
+  <img src="${photoUrl(data.photos[0])}"
+       alt="${data.name} destination landscape">
+
+  <div class="hero-content wrap">
+
+   <div class="eyebrow">
+    ${data.region.toUpperCase()} · VYRO DESTINATION GUIDE
+   </div>
+
+   <h1>${data.name}</h1>
+
+   <p>${data.country} · ${data.type}</p>
+
+   <div class="hero-actions">
+    <a class="btn" href="trip-planner.html">Plan a trip here</a>
+    <a class="outline" href="destinations.html">← All destinations</a>
+   </div>
+
+  </div>
+ </section>
+
+ <main class="wrap">
+
+  <div class="intro-grid">
+
+   <article class="panel">
+    <h2>Discover ${data.name}</h2>
+    <p>${data.about}</p>
+   </article>
+
+   <aside class="panel">
+    <h2>At a glance</h2>
+
+    <div class="quickfacts">
+
+     <div class="fact">
+      <small>Country</small>
+      <strong>${data.country}</strong>
+     </div>
+
+     <div class="fact">
+      <small>Region</small>
+      <strong>${data.region}</strong>
+     </div>
+
+     <div class="fact">
+      <small>Suggested season</small>
+      <strong>${data.best}</strong>
+     </div>
+
+     <div class="fact">
+      <small>Trip duration idea</small>
+      <strong>${data.duration}</strong>
+     </div>
+
+    </div>
+   </aside>
+
+  </div>
+
+  <section class="section">
+
+   <div class="section-head">
+    <h2 class="section-title">Photo gallery</h2>
+    <p>Tap a photo to view it larger inside VYRO.</p>
+   </div>
+
+   <div class="gallery">
+
+    ${data.photos.map((p,i)=>`
+     <button class="photo"
+      data-photo="${photoUrl(p)}"
+      aria-label="Open destination photo ${i+1}">
+
+      <img src="${photoUrl(p)}"
+       alt="${data.name} scenery ${i+1}"
+       loading="${i?'lazy':'eager'}">
+
+      <span>View photo ↗</span>
+
+     </button>
+    `).join("")}
+
+   </div>
+
+  </section>
+
+  <section class="section">
+
+   <h2 class="section-title">Places and highlights</h2>
+
+   <div class="cards">
+
+    ${data.highlights.map((h,i)=>`
+     <article class="info-card">
+      <div class="emoji">${["📍","✨","🏞️","🧭"][i%4]}</div>
+      <h3>${h}</h3>
+      <p>Explore this highlight and check current visitor information before travelling.</p>
+     </article>
+    `).join("")}
+
+   </div>
+
+  </section>
+
+  <section class="section">
+
+   <h2 class="section-title">Experiences to explore</h2>
+
+   <div class="cards">
+
+    ${data.experiences.map(x=>`
+     <article class="info-card">
+      <div class="emoji">${x[0]}</div>
+      <h3>${x[1]}</h3>
+      <p>${x[2]}</p>
+     </article>
+    `).join("")}
+
+   </div>
+
+  </section>
+
+  <section class="section">
+
+   <h2 class="section-title">Helpful travel tips</h2>
+
+   <div class="tips">
+
+    ${data.tips.map(x=>`
+     <article class="tip">
+      <b>${x[0]}</b>
+      <span>${x[1]}</span>
+     </article>
+    `).join("")}
+
+   </div>
+
+  </section>
+
+  <div class="notice">
+   <strong>Travel information note:</strong>
+   This is a general destination overview, not a live travel advisory.
+   Before travelling, verify entry requirements, safety advice,
+   transport schedules, opening times and local conditions through official sources.
+  </div>
+
+ </main>
+ `;
+
+ /* ======================================
+    INTERNAL PHOTO VIEWER
+ ====================================== */
+
+ document.querySelectorAll(".photo").forEach(btn=>{
+
+  btn.addEventListener("click",()=>{
+
+   document.getElementById("lightboxImage").src =
+    btn.dataset.photo;
+
+   document.getElementById("lightbox").classList.add("open");
+
+  });
+
+ });
+
+}
+
+/* CLOSE PHOTO VIEWER */
+
+const lightbox=document.getElementById("lightbox");
+
+function closeViewer(){
+ lightbox.classList.remove("open");
+}
+
+document.getElementById("closeLightbox")
+.addEventListener("click",closeViewer);
+
+lightbox.addEventListener("click",e=>{
+ if(e.target===lightbox)closeViewer();
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeViewer();
+});
+
+</script>
+
+</body>
+</html>
+destination-details.html
