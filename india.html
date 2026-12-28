@@ -426,7 +426,11 @@ function renderStates(){
    <strong>${escapeHTML(s[0])}</strong><small>${escapeHTML(s[1])} India · ${escapeHTML(s[2])}</small>
    <span class="state-status">${hp?"Explore now":"Database coming soon"}</span></div>`;
  }).join("");
- $("stateGrid").querySelectorAll("[data-hp]").forEach(c=>c.onclick=()=>$("places").scrollIntoView({behavior:"smooth"}));
+$("stateGrid").querySelectorAll("[data-hp]").forEach(c=>{
+  c.onclick=()=>{
+    window.location.href="state-details.html?state=Himachal%20Pradesh";
+  };
+});
  $("stateGrid").querySelectorAll(".state-card:not([data-hp])").forEach(c=>c.onclick=()=>alert("This state's detailed database will be added in a future VYRO update."));
 }
 $("stateSearch").addEventListener("input",renderStates);
