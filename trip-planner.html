@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plan a smarter trip with VYRO. Build a travel budget, estimate accommodation and daily costs, and organise your journey in one place.">
+<meta name="theme-color" content="#09090d">
+<title>Smart Trip Planner | VYRO Travel</title>
+<style>
+:root{--bg:#08080c;--panel:#121218;--panel2:#181820;--line:#292932;--text:#f5f5f7;--muted:#a4a4af;--red:#ed1c24;--red2:#ff4249;--good:#71d6a2;--gold:#f0c674;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,rgba(237,28,36,.13),transparent 28rem),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{height:76px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;position:sticky;top:0;background:rgba(8,8,12,.9);backdrop-filter:blur(16px);z-index:10}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.55rem;font-weight:900;letter-spacing:2px}.brand span{color:var(--red)}.navlinks{display:flex;gap:25px;color:#c5c5ce;font-size:.92rem}.navlinks a:hover{color:#fff}.nav-cta,.primary{background:var(--red);color:white;border:0;border-radius:10px;padding:11px 17px;font-weight:750;cursor:pointer;transition:.2s}.nav-cta:hover,.primary:hover{background:var(--red2);transform:translateY(-1px)}
+.hero{padding:58px 0 34px;text-align:center}.eyebrow{color:#ff6b70;font-size:.75rem;font-weight:800;letter-spacing:2.2px}.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.08;margin:12px 0}.hero h1 span{color:var(--red)}.hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:1.04rem}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start;padding:20px 0 70px}.panel{background:linear-gradient(145deg,rgba(24,24,32,.96),rgba(15,15,21,.98));border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:0 18px 55px rgba(0,0,0,.2)}.panel h2{font-size:1.25rem;margin:0 0 5px}.sub{color:var(--muted);font-size:.88rem;margin:0 0 22px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field.full{grid-column:1/-1}label{display:block;font-size:.83rem;color:#d9d9df;font-weight:650;margin-bottom:7px}input,select{width:100%;background:#0c0c12;border:1px solid #34343e;color:#fff;border-radius:10px;padding:12px 13px;outline:none;min-height:46px}input:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(237,28,36,.12)}.hint{color:#858591;font-size:.75rem;margin-top:5px}.form-actions{display:flex;gap:12px;align-items:center;margin-top:20px}.primary{padding:13px 20px}.secondary{background:transparent;color:#ddd;border:1px solid #3a3a45;border-radius:10px;padding:12px 17px;cursor:pointer}.secondary:hover{border-color:#777}
+.results{position:sticky;top:96px}.empty{border:1px dashed #41414c;border-radius:14px;padding:28px 20px;text-align:center;color:var(--muted);background:rgba(0,0,0,.12)}.empty .symbol{font-size:2rem;margin-bottom:8px}.result-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.tag{display:inline-block;background:rgba(237,28,36,.13);border:1px solid rgba(237,28,36,.3);color:#ff8589;border-radius:30px;padding:5px 10px;font-size:.72rem;font-weight:750}.total{font-size:2rem;font-weight:850;margin:8px 0 0}.muted{color:var(--muted);font-size:.82rem}.breakdown{margin:20px 0}.cost-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid #292932;font-size:.9rem}.cost-row span:first-child{color:#d4d4db}.cost-row strong{font-variant-numeric:tabular-nums}.bar{height:6px;background:#292932;border-radius:8px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ff777b);border-radius:8px}.callout{background:rgba(240,198,116,.08);border:1px solid rgba(240,198,116,.2);border-radius:12px;padding:13px;color:#e8d8b3;font-size:.82rem;margin-top:16px}.good{color:var(--good)}.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.result-actions button{flex:1}
+.extra{padding:0 0 65px}.extra-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.mini{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.mini b{display:block;margin-bottom:5px}.mini p{margin:0;color:var(--muted);font-size:.83rem}
+.notice{border-top:1px solid var(--line);padding:22px 0 32px;color:#888894;font-size:.78rem;text-align:center}footer{border-top:1px solid var(--line);padding:22px 0;color:#858591;font-size:.82rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.hidden{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.results{position:static}.navlinks{display:none}.hero{padding-top:42px}.extra-grid{grid-template-columns:1fr}.panel{padding:20px}}
+@media(max-width:480px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{font-size:2.35rem}.form-actions{flex-direction:column;align-items:stretch}.form-actions button{width:100%}.total{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">VYR<span>O</span></a><nav class="navlinks"><a href="index.html">Home</a><a href="destinations.html">Destinations</a><a href="trip-planner.html">Trip Planner</a></nav><a class="nav-cta" href="#planner">Plan a Trip</a></div></header>
+<main>
+<section class="hero wrap"><div class="eyebrow">TRAVEL SMARTER · EXPLORE MORE</div><h1>Your journey, <span>planned better.</span></h1><p>Set your destination and budget. VYRO will organise an indicative trip budget so you can understand where your travel money may go before making plans.</p></section>
+<section class="wrap layout" id="planner">
+<div class="panel">
+<h2>Build your trip plan</h2><p class="sub">Add the basics below. You can adjust the details and calculate again anytime.</p>
+<form id="tripForm">
+<div class="fields">
+<div class="field"><label for="from">Starting city</label><input id="from" name="from" placeholder="e.g. Palampur" required maxlength="70"></div>
+<div class="field"><label for="destination">Destination</label><input id="destination" name="destination" placeholder="City or country" required maxlength="70"></div>
+<div class="field"><label for="budget">Total trip budget</label><input id="budget" type="number" min="1" max="100000000" placeholder="e.g. 50000" required></div>
+<div class="field"><label for="currency">Currency</label><select id="currency"><option value="INR">INR — Indian Rupee</option><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound Sterling</option><option value="AED">AED — UAE Dirham</option></select></div>
+<div class="field"><label for="travellers">Number of travellers</label><input id="travellers" type="number" min="1" max="20" value="2" required></div>
+<div class="field"><label for="days">Trip duration (days)</label><input id="days" type="number" min="1" max="90" value="5" required></div>
+<div class="field"><label for="style">Travel style</label><select id="style"><option value="budget">Budget-conscious</option><option value="comfort" selected>Comfort</option><option value="premium">Premium</option></select></div>
+<div class="field"><label for="transport">Main transport preference</label><select id="transport"><option value="mixed">Suggest a mix</option><option value="flight">Flight / long-distance</option><option value="train">Train</option><option value="road">Road trip</option></select></div>
+<div class="field full"><label for="interests">What would you like to experience? (optional)</label><input id="interests" placeholder="e.g. nature, history, beaches, food" maxlength="120"></div>
+</div>
+<div class="form-actions"><button class="primary" type="submit">Calculate my trip budget</button><button class="secondary" type="reset">Reset</button></div>
+</form>
+</div>
+<div class="panel results" aria-live="polite">
+<div id="empty" class="empty"><div class="symbol">✈</div><strong>Your trip overview will appear here</strong><p class="muted">Fill in your trip details and select “Calculate my trip budget”.</p></div>
+<div id="result" class="hidden">
+<div class="result-head"><div><span class="tag">INDICATIVE PLAN · NOT A QUOTE</span><h2 id="routeTitle" style="margin-top:12px">Your trip</h2><div class="muted" id="tripMeta"></div></div></div>
+<div class="total" id="totalText"></div><div class="muted" id="perPerson"></div>
+<div class="breakdown" id="breakdown"></div>
+<div class="callout" id="budgetNote"></div>
+<div class="result-actions"><button class="secondary" id="copyBtn" type="button">Copy trip summary</button><button class="primary" id="printBtn" type="button">Print / Save PDF</button></div>
+</div>
+</div>
+</section>
+<section class="wrap extra"><div class="extra-grid">
+<div class="mini"><b>Accommodation planning</b><p>Use the accommodation allowance in your estimate to compare room prices, occupancy, taxes and facilities before choosing a stay.</p></div>
+<div class="mini"><b>Keep a safety buffer</b><p>Unexpected transport changes, local fees and other costs can happen. Keep some budget uncommitted.</p></div>
+<div class="mini"><b>Check before you go</b><p>Verify entry rules, travel advisories, transport schedules and accommodation details with official providers.</p></div>
+</div></section>
+</main>
+<div class="notice"><div class="wrap">VYRO estimates are planning guidance only. This demo does not search live flights, hotels, room availability or booking prices.</div></div>
+<footer><div class="wrap foot"><span>© 2026 VYRO Travel. Explore the world thoughtfully.</span><span><a href="index.html">Home</a> · <a href="destinations.html">Explore destinations</a></span></div></footer>
+<script>
+const form=document.getElementById('tripForm');
+const money=(n,c)=>new Intl.NumberFormat('en',{style:'currency',currency:c,maximumFractionDigits:0}).format(n);
+let latestSummary='';
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const from=document.getElementById('from').value.trim(), destination=document.getElementById('destination').value.trim();
+ const budget=Number(document.getElementById('budget').value), people=Number(document.getElementById('travellers').value), days=Number(document.getElementById('days').value);
+ const currency=document.getElementById('currency').value, style=document.getElementById('style').value, transport=document.getElementById('transport').value, interests=document.getElementById('interests').value.trim();
+ if(!from||!destination||!Number.isFinite(budget)||budget<=0||people<1||days<1){alert('Please enter valid trip details.');return;}
+ // Transparent planning allocation only; not market prices or live provider data.
+ let weights=style==='budget'?[.30,.32,.17,.10,.06,.05]:style==='premium'?[.38,.30,.13,.08,.07,.04]:[.34,.30,.15,.10,.07,.04];
+ if(transport==='train'||transport==='road'){weights[0]*=.78;weights[1]+=.075;weights[2]+=.075;const s=weights.reduce((a,b)=>a+b,0);weights=weights.map(v=>v/s);}
+ const labels=['Long-distance transport','Accommodation','Meals','Local transport','Activities & entry fees','Contingency'];
+ const values=weights.map(w=>budget*w);
+ const fmt=v=>money(v,currency);
+ document.getElementById('empty').classList.add('hidden');document.getElementById('result').classList.remove('hidden');
+ document.getElementById('routeTitle').textContent=from+' → '+destination;
+ document.getElementById('tripMeta').textContent=days+' days · '+people+' traveller'+(people===1?'':'s')+' · '+style.charAt(0).toUpperCase()+style.slice(1)+' style';
+ document.getElementById('totalText').textContent=fmt(budget);
+ document.getElementById('perPerson').textContent=fmt(budget/people)+' per traveller · '+fmt(budget/(people*days))+' per traveller / day';
+ document.getElementById('breakdown').innerHTML=labels.map((label,i)=>`<div class="cost-row"><div><span>${label}</span><div class="bar"><i style="width:${weights[i]*100}%"></i></div></div><strong>${fmt(values[i])}</strong></div>`).join('');
+ const accommodation=values[1], perRoomNight=accommodation/(days*Math.max(1,Math.ceil(people/2)));
+ document.getElementById('budgetNote').innerHTML='<strong>Accommodation planning allowance:</strong> '+fmt(accommodation)+' total. As a rough planning ceiling, that is about '+fmt(perRoomNight)+' per room per night, assuming up to 2 people per room. Actual hotel rates, taxes, room capacity and availability must be checked separately. <br><br><strong>Important:</strong> These amounts are percentage-based budget allocations, not destination-specific market research or confirmed costs.';
+ latestSummary=`VYRO trip budget plan\nRoute: ${from} to ${destination}\nDuration: ${days} days\nTravellers: ${people}\nTravel style: ${style}\nBudget: ${fmt(budget)}\n`+labels.map((l,i)=>`${l}: ${fmt(values[i])}`).join('\n')+`\nInterests: ${interests||'Not specified'}\nNote: Indicative percentage-based planning estimate only; not live prices or availability.`;
+});
+document.getElementById('copyBtn').addEventListener('click',async()=>{if(!latestSummary)return;try{await navigator.clipboard.writeText(latestSummary);document.getElementById('copyBtn').textContent='Copied!';setTimeout(()=>document.getElementById('copyBtn').textContent='Copy trip summary',1600)}catch(e){alert('Copy is not available in this browser. You can use Print / Save PDF instead.')}});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+form.addEventListener('reset',()=>{document.getElementById('result').classList.add('hidden');document.getElementById('empty').classList.remove('hidden');latestSummary='';});
+</script>
+<style media="print">
+header,.hero,.extra,.notice,footer,.form-actions{display:none!important}body{background:#fff;color:#111}.panel{background:#fff;color:#111;border:1px solid #ccc;box-shadow:none}.muted,.cost-row span:first-child{color:#444}.callout{color:#333;background:#fff;border:1px solid #aaa}.bar{background:#ddd}.bar i{background:#555}
+</style>
+</body></html>
