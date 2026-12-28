@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Explore Country | VYRO Travel</title>
+<meta name="description" content="Explore countries around the world with VYRO. Discover destinations, attractions, travel inspiration and country guides.">
+<meta name="theme-color" content="#090909">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#090909;
+  --surface:#151515;
+  --surface2:#202020;
+  --red:#e50914;
+  --text:#fff;
+  --muted:#aaa;
+  --border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.navbar{
+  height:75px;padding:0 7%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(8,8,8,.94);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(15px);
+}
+.logo{font-size:29px;font-weight:800;letter-spacing:3px}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:28px;color:#ccc;font-size:14px}
+.nav-links a:hover{color:white}
+.nav-btn{
+  background:var(--red);border:0;color:white;
+  padding:11px 19px;border-radius:5px;font-weight:700;
+}
+.hero{
+  min-height:540px;
+  display:flex;align-items:end;
+  padding:70px 8%;
+  position:relative;
+  background-size:cover;
+  background-position:center;
+}
+.hero:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#090909 0%,rgba(0,0,0,.55) 48%,rgba(0,0,0,.12));
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.eyebrow{
+  color:#ff5a60;font-size:12px;letter-spacing:3px;
+  font-weight:800;text-transform:uppercase;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,8vw,88px);
+  line-height:1.05;margin:15px 0;
+}
+.hero p{color:#ddd;max-width:620px;font-size:17px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.primary-btn,.secondary-btn{
+  display:inline-block;padding:13px 21px;
+  border-radius:5px;font-weight:700;
+}
+.primary-btn{background:var(--red)}
+.secondary-btn{background:rgba(255,255,255,.13);border:1px solid #777}
+.container{width:min(1180px,88%);margin:auto}
+.section{padding:65px 0}
+.section-heading{margin-bottom:28px}
+.section-heading small{color:#ff5a60;letter-spacing:2px;font-weight:800}
+.section-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,42px);margin:7px 0;
+}
+.section-heading p{color:var(--muted)}
+.info-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.info-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:22px;
+}
+.info-card span{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.info-card strong{font-size:17px}
+.intro-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;
+}
+.intro-image{width:100%;height:350px;object-fit:cover;border-radius:12px}
+.intro-text p{color:#bbb;margin-top:14px}
+.destination-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.destination-card{
+  overflow:hidden;background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;
+  transition:.25s;
+}
+.destination-card:hover{transform:translateY(-5px);border-color:#555}
+.destination-card img{width:100%;height:220px;object-fit:cover;display:block}
+.destination-card-content{padding:18px}
+.destination-card h3{font-size:19px;margin-bottom:5px}
+.destination-card p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.card-link{color:#ff6268;font-weight:700;font-size:13px}
+.gallery{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:180px;gap:12px;
+}
+.gallery img{
+  width:100%;height:100%;object-fit:cover;
+  border-radius:8px;cursor:pointer;
+}
+.gallery img:first-child{grid-column:span 2;grid-row:span 2}
+.gallery img:nth-child(4){grid-column:span 2}
+.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tip{
+  padding:22px;background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;
+}
+.tip h3{font-size:16px;margin-bottom:8px}
+.tip p{font-size:13px;color:var(--muted)}
+.notice{
+  padding:18px;background:#171313;
+  border-left:3px solid var(--red);
+  color:#ccc;border-radius:5px;margin-top:25px;font-size:13px;
+}
+.footer{
+  padding:35px 7%;border-top:1px solid var(--border);
+  color:#888;text-align:center;font-size:13px;
+}
+.lightbox{
+  display:none;position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,.95);align-items:center;justify-content:center;
+  padding:25px;
+}
+.lightbox img{max-width:95%;max-height:85vh;object-fit:contain}
+.lightbox button{
+  position:absolute;top:20px;right:25px;
+  background:var(--red);color:white;border:0;
+  border-radius:5px;padding:10px 16px;
+}
+.not-found{text-align:center;padding:100px 20px}
+.not-found h1{font-size:38px;margin-bottom:12px}
+.not-found p{color:var(--muted);margin-bottom:22px}
+
+@media(max-width:800px){
+  .nav-links{display:none}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .destination-grid{grid-template-columns:repeat(2,1fr)}
+  .intro-grid{grid-template-columns:1fr}
+  .tips-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .navbar{padding:0 5%;height:65px}
+  .logo{font-size:24px}
+  .nav-btn{padding:9px 12px;font-size:12px}
+  .hero{min-height:480px;padding:45px 6%}
+  .container{width:90%}
+  .info-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .info-card{padding:14px}
+  .info-card strong{font-size:14px}
+  .destination-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}
+  .gallery img:first-child{grid-column:span 2;grid-row:span 2}
+  .gallery img:nth-child(4){grid-column:span 1}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">VYRO<span>.</span></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="countries.html">Countries</a>
+    <a href="trip-planner.html">Trip Planner</a>
+  </nav>
+  <a class="nav-btn" href="trip-planner.html">Plan a Trip</a>
+</header>
+
+<main id="pageContent"></main>
+
+<div class="lightbox" id="lightbox" onclick="closeGallery()">
+  <button onclick="closeGallery()">Close ✕</button>
+  <img id="lightboxImage" alt="Selected travel photograph">
+</div>
+
+<footer class="footer">
+  <p>© 2026 VYRO Travel. Discover the world, one destination at a time.</p>
+  <p style="margin-top:7px">Travel information is for inspiration. Confirm current entry requirements and local information before travelling.</p>
+</footer>
+
+<script>
+const countries = {
+  india:{
+    name:"India",
+    region:"South Asia",
+    capital:"New Delhi",
+    currency:"Indian Rupee (INR)",
+    language:"Hindi and English, plus many regional languages",
+    description:"Discover India's diverse landscapes, historic cities, mountain escapes, beaches and rich cultural traditions.",
+    hero:"https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1800&q=85",
+    intro:"India offers a wide range of travel experiences, from Himalayan landscapes and historic architecture to coastal destinations, wildlife and vibrant cities.",
+    introImage:"https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85",
+    places:[
+      ["Manali","Mountain landscapes and scenic valleys.","manali","photo-1626621341517-bbf3d9990a23"],
+      ["Jaipur","Historic architecture and colourful markets.","jaipur","photo-1599661046827-dacff0c0f09a"],
+      ["Agra","Home to the famous Taj Mahal.","agra","photo-1564507592333-c60657eea523"]
+    ],
+    gallery:["photo-1524492412937-b28074a5d7da","photo-1548013146-72479768bada","photo-1599661046827-dacff0c0f09a","photo-1564507592333-c60657eea523"]
+  },
+  japan:{
+    name:"Japan",
+    region:"East Asia",
+    capital:"Tokyo",
+    currency:"Japanese Yen (JPY)",
+    language:"Japanese",
+    description:"Explore Japan's blend of modern cities, traditional culture, beautiful gardens and mountain scenery.",
+    hero:"https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=85",
+    intro:"Japan brings together historic temples, contemporary architecture, seasonal landscapes, traditional neighbourhoods and modern urban experiences.",
+    introImage:"https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=1000&q=85",
+    places:[
+      ["Kyoto","Traditional streets, temples and gardens.","kyoto","photo-1493976040374-85c8e12f0c0e"],
+      ["Tokyo","A dynamic city with modern and traditional districts.","tokyo","photo-1540959733332-eab4deabeeaf"],
+      ["Mount Fuji","An iconic mountain and surrounding scenery.","mount-fuji","photo-1490806843957-31f4c9a91c65"]
+    ],
+    gallery:["photo-1493976040374-85c8e12f0c0e","photo-1528360983277-13d401cdc186","photo-1540959733332-eab4deabeeaf","photo-1490806843957-31f4c9a91c65"]
+  },
+  indonesia:{
+    name:"Indonesia",
+    region:"Southeast Asia",
+    capital:"Jakarta",
+    currency:"Indonesian Rupiah (IDR)",
+    language:"Indonesian",
+    description:"Discover tropical islands, cultural heritage, volcanic landscapes and beautiful coastal scenery.",
+    hero:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1800&q=85",
+    intro:"Indonesia is an archipelago with thousands of islands and a variety of landscapes, cultures and travel experiences.",
+    introImage:"https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=85",
+    places:[
+      ["Bali","Island scenery, temples and cultural experiences.","bali","photo-1537996194471-e657df975ab4"],
+      ["Jakarta","A large city with museums and urban attractions.","jakarta","photo-1555899434-94d1368aa7af"],
+      ["Yogyakarta","Cultural heritage and historic landmarks.","yogyakarta","photo-1566552881560-0be862a7c445"]
+    ],
+    gallery:["photo-1537996194471-e657df975ab4","photo-1518548419970-58e3b4079ab2","photo-1555899434-94d1368aa7af","photo-1566552881560-0be862a7c445"]
+  },
+  maldives:{
+    name:"Maldives",
+    region:"South Asia",
+    capital:"Malé",
+    currency:"Maldivian Rufiyaa (MVR)",
+    language:"Dhivehi",
+    description:"Explore tropical islands, turquoise waters and peaceful coastal landscapes.",
+    hero:"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1800&q=85",
+    intro:"The Maldives is an island country in the Indian Ocean, known for its coral islands, clear waters and marine environments.",
+    introImage:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85",
+    places:[
+      ["Malé","The country's capital and main urban centre.","male","photo-1514282401047-d79a71a590e8"],
+      ["Maafushi","An inhabited island with local visitor experiences.","maafushi","photo-1519046904884-53103b34b206"],
+      ["Ari Atoll","An atoll known for its marine environment.","ari-atoll","photo-1500375592092-40eb2168fd21"]
+    ],
+    gallery:["photo-1514282401047-d79a71a590e8","photo-1500375592092-40eb2168fd21","photo-1519046904884-53103b34b206","photo-1499793983690-e29da59ef1c2"]
+  },
+  uae:{
+    name:"United Arab Emirates",
+    region:"Middle East",
+    capital:"Abu Dhabi",
+    currency:"UAE Dirham (AED)",
+    language:"Arabic",
+    description:"Explore modern skylines, desert landscapes, cultural landmarks and coastal destinations.",
+    hero:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85",
+    intro:"The UAE combines modern city districts, desert environments, museums, cultural attractions and coastal experiences.",
+    introImage:"https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1000&q=85",
+    places:[
+      ["Dubai","Modern architecture and urban attractions.","dubai","photo-1512453979798-5ea266f8880c"],
+      ["Abu Dhabi","Cultural landmarks and waterfront areas.","abu-dhabi","photo-1512632578888-169bbbc64f33"],
+      ["Sharjah","Museums, heritage and cultural spaces.","sharjah","photo-1518684079-3c830dcef090"]
+    ],
+    gallery:["photo-1512453979798-5ea266f8880c","photo-1512632578888-169bbbc64f33","photo-1518684079-3c830dcef090","photo-1518684079-3c830dcef090"]
+  },
+  france:{
+    name:"France",
+    region:"Western Europe",
+    capital:"Paris",
+    currency:"Euro (EUR)",
+    language:"French",
+    description:"Discover art, architecture, historic towns, countryside and celebrated city landmarks.",
+    hero:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1800&q=85",
+    intro:"France offers a variety of experiences, including historic cities, museums, countryside landscapes, coastal areas and architectural landmarks.",
+    introImage:"https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1000&q=85",
+    places:[
+      ["Paris","Museums, architecture and famous landmarks.","paris","photo-1502602898657-3e91760cbb34"],
+      ["Nice","Mediterranean coast and city scenery.","nice","photo-1498307833015-e7b400441eb8"],
+      ["Lyon","Historic streets and cultural attractions.","lyon","photo-1524396309943-e03f5249f002"]
+    ],
+    gallery:["photo-1502602898657-3e91760cbb34","photo-1499856871958-5b9627545d1a","photo-1498307833015-e7b400441eb8","photo-1524396309943-e03f5249f002"]
+  },
+  switzerland:{
+    name:"Switzerland",
+    region:"Central Europe",
+    capital:"Bern",
+    currency:"Swiss Franc (CHF)",
+    language:"German, French, Italian and Romansh",
+    description:"Explore alpine scenery, lakes, mountain villages and beautiful European cities.",
+    hero:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1800&q=85",
+    intro:"Switzerland is known for its alpine landscapes, lakes, mountain communities and well-known city destinations.",
+    introImage:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1000&q=85",
+    places:[
+      ["Swiss Alps","Mountain landscapes and alpine scenery.","swiss-alps","photo-1531366936337-7c912a4589a7"],
+      ["Lucerne","Lake views and historic city streets.","lucerne","photo-1533104816931-20fa691ff6ca"],
+      ["Interlaken","A town between two lakes and mountain areas.","interlaken","photo-1506905925346-21bda4d32df4"]
+    ],
+    gallery:["photo-1531366936337-7c912a4589a7","photo-1506905925346-21bda4d32df4","photo-1533104816931-20fa691ff6ca","photo-1519681393784-d120267933ba"]
+  },
+  italy:{
+    name:"Italy",
+    region:"Southern Europe",
+    capital:"Rome",
+    currency:"Euro (EUR)",
+    language:"Italian",
+    description:"Discover historic cities, art, architecture, coastal scenery and regional culture.",
+    hero:"https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=1800&q=85",
+    intro:"Italy features historic landmarks, celebrated art, distinctive regional food traditions, coastal towns and varied landscapes.",
+    introImage:"https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=1000&q=85",
+    places:[
+      ["Rome","Ancient landmarks and historic neighbourhoods.","rome","photo-1515542622106-78bda8ba0e5b"],
+      ["Venice","Canals, bridges and historic architecture.","venice","photo-1514890547357-a9ee288728e0"],
+      ["Florence","Renaissance art and historic city streets.","florence","photo-1543429257-4c3f5e2f3a8b"]
+    ],
+    gallery:["photo-1515542622106-78bda8ba0e5b","photo-1514890547357-a9ee288728e0","photo-1533104816931-20fa691ff6ca","photo-1543429257-4c3f5e2f3a8b"]
+  }
+};
+
+const params = new URLSearchParams(location.search);
+const countryId = params.get("id") || "india";
+const country = countries[countryId];
+const root = document.getElementById("pageContent");
+
+function photo(id,width=900){
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
+}
+
+function render(){
+  if(!country){
+    root.innerHTML=`
+      <section class="not-found">
+        <h1>Country not found</h1>
+        <p>This country guide is not available in the current VYRO sample collection.</p>
+        <a class="primary-btn" href="countries.html">Explore Countries</a>
+      </section>`;
+    return;
+  }
+
+  document.title=`Explore ${country.name} | VYRO Travel`;
+
+  root.innerHTML=`
+    <section class="hero" style="background-image:url('${country.hero}')">
+      <div class="hero-content">
+        <div class="eyebrow">VYRO COUNTRY GUIDE · ${country.region}</div>
+        <h1>${country.name}</h1>
+        <p>${country.description}</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#destinations">Explore Destinations</a>
+          <a class="secondary-btn" href="trip-planner.html">Plan Your Trip</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <small>COUNTRY OVERVIEW</small>
+          <h2>Discover ${country.name}</h2>
+          <p>Basic country information and travel inspiration.</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card"><span>Region</span><strong>${country.region}</strong></div>
+          <div class="info-card"><span>Capital</span><strong>${country.capital}</strong></div>
+          <div class="info-card"><span>Currency</span><strong>${country.currency}</strong></div>
+          <div class="info-card"><span>Language</span><strong>${country.language}</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#101010">
+      <div class="container intro-grid">
+        <img class="intro-image" src="${country.introImage}" alt="${country.name} scenery" loading="lazy">
+        <div class="intro-text">
+          <div class="section-heading">
+            <small>ABOUT THE COUNTRY</small>
+            <h2>A world to discover</h2>
+          </div>
+          <p>${country.intro}</p>
+          <p>Explore the destinations below to discover more travel inspiration and individual place guides.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="destinations">
+      <div class="container">
+        <div class="section-heading">
+          <small>PLACES TO EXPLORE</small>
+          <h2>Popular Destinations</h2>
+          <p>Explore selected destination guides in ${country.name}.</p>
+        </div>
+        <div class="destination-grid">
+          ${country.places.map(place=>`
+            <article class="destination-card">
+              <img src="${photo(place[3],700)}" alt="${place[0]}" loading="lazy">
+              <div class="destination-card-content">
+                <h3>${place[0]}</h3>
+                <p>${place[1]}</p>
+                <a class="card-link" href="destination-details.html?id=${encodeURIComponent(place[2])}">Explore Destination →</a>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#101010">
+      <div class="container">
+        <div class="section-heading">
+          <small>COUNTRY GALLERY</small>
+          <h2>Explore Through Photos</h2>
+          <p>Open a photograph to view it inside VYRO.</p>
+        </div>
+        <div class="gallery">
+          ${country.gallery.map((id,i)=>`
+            <img src="${photo(id,900)}" alt="${country.name} travel photo ${i+1}" loading="lazy"
+            onclick="openGallery('${photo(id,1600)}')">
+          `).join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <small>TRAVEL SMART</small>
+          <h2>Before You Travel</h2>
+          <p>Useful reminders when researching a trip.</p>
+        </div>
+        <div class="tips-grid">
+          <article class="tip">
+            <h3>Entry Requirements</h3>
+            <p>Check current visa, passport and entry requirements through official government sources.</p>
+          </article>
+          <article class="tip">
+            <h3>Local Information</h3>
+            <p>Research local customs, transport options, weather conditions and regional guidance.</p>
+          </article>
+          <article class="tip">
+            <h3>Plan Your Budget</h3>
+            <p>Consider transport, accommodation, meals, activities and an emergency allowance.</p>
+          </article>
+        </div>
+        <div class="notice">
+          <strong>Important:</strong> This is a sample country guide, not a live travel service. Prices, accommodation availability, entry rules and transport details are not verified or provided here. Involve a parent or guardian when planning actual travel and bookings.
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function openGallery(src){
+  document.getElementById("lightboxImage").src=src;
+  document.getElementById("lightbox").style.display="flex";
+}
+function closeGallery(){
+  document.getElementById("lightbox").style.display="none";
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") closeGallery();
+});
+
+render();
+</script>
+</body>
+</html>
