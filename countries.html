@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080c">
+<meta name="description" content="Explore countries around the world with VYRO. Discover travel inspiration, destinations, landscapes and cultures.">
+<title>Explore Countries Worldwide | VYRO Travel</title>
+
+<style>
+:root{
+ --bg:#08080c;
+ --panel:#15151c;
+ --line:#292932;
+ --text:#f5f5f7;
+ --muted:#aaaab4;
+ --red:#ed1c24;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(circle at 80% 0,rgba(237,28,36,.12),transparent 30rem),var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.wrap{width:min(1150px,92%);margin:auto}
+
+header{
+ height:72px;
+ border-bottom:1px solid var(--line);
+ background:#08080cf2;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.nav{
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.logo{
+ font-size:1.6rem;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.logo span{color:var(--red)}
+.nav-links{
+ display:flex;
+ gap:24px;
+ color:#c8c8d0;
+ font-size:.9rem;
+}
+.nav-links a:hover{color:white}
+.nav-btn{
+ background:var(--red);
+ padding:10px 16px;
+ border-radius:9px;
+ font-weight:700;
+ color:white;
+}
+
+.hero{
+ padding:75px 0 55px;
+ text-align:center;
+}
+.eyebrow{
+ color:#ff7278;
+ font-size:.75rem;
+ letter-spacing:2px;
+ font-weight:800;
+}
+.hero h1{
+ font-size:clamp(2.5rem,6vw,4.5rem);
+ line-height:1.1;
+ margin:13px 0;
+}
+.hero h1 span{color:var(--red)}
+.hero p{
+ max-width:650px;
+ color:var(--muted);
+ margin:auto;
+}
+.search-box{
+ display:flex;
+ max-width:620px;
+ margin:28px auto 0;
+ gap:10px;
+}
+.search-box input{
+ flex:1;
+ min-width:0;
+ background:#15151c;
+ color:white;
+ border:1px solid #34343e;
+ border-radius:10px;
+ padding:14px;
+ outline:none;
+}
+.search-box input:focus{border-color:var(--red)}
+.search-box button{
+ background:var(--red);
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:0 20px;
+ font-weight:750;
+ cursor:pointer;
+}
+
+.filters{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:9px;
+ margin:15px 0 38px;
+}
+.filter{
+ background:#15151c;
+ border:1px solid #34343e;
+ color:#c9c9d0;
+ border-radius:30px;
+ padding:9px 16px;
+ cursor:pointer;
+}
+.filter.active,.filter:hover{
+ background:var(--red);
+ border-color:var(--red);
+ color:white;
+}
+
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:15px;
+ margin-bottom:18px;
+}
+.section-heading h2{
+ margin:0;
+ font-size:1.6rem;
+}
+.section-heading p{
+ margin:3px 0 0;
+ color:var(--muted);
+ font-size:.85rem;
+}
+
+.country-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.country-card{
+ border:1px solid var(--line);
+ background:var(--panel);
+ border-radius:15px;
+ overflow:hidden;
+ transition:.25s;
+}
+.country-card:hover{
+ transform:translateY(-5px);
+ border-color:#6b3034;
+ box-shadow:0 15px 35px #0005;
+}
+.country-image{
+ height:190px;
+ position:relative;
+ overflow:hidden;
+}
+.country-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.35s;
+}
+.country-card:hover img{transform:scale(1.06)}
+.country-image:after{
+ content:"";
+ position:absolute;
+ inset:40% 0 0;
+ background:linear-gradient(transparent,#000a);
+}
+.region-tag{
+ position:absolute;
+ z-index:1;
+ top:12px;
+ left:12px;
+ background:#08080dcc;
+ border:1px solid #ffffff30;
+ border-radius:20px;
+ padding:5px 10px;
+ font-size:.7rem;
+}
+.country-info{padding:17px}
+.country-info h3{
+ margin:0;
+ font-size:1.2rem;
+}
+.country-info p{
+ color:var(--muted);
+ font-size:.83rem;
+ margin:6px 0 14px;
+}
+.explore-link{
+ display:inline-block;
+ color:#ff777c;
+ font-size:.85rem;
+ font-weight:750;
+}
+.explore-link:hover{color:white}
+
+.empty{
+ display:none;
+ text-align:center;
+ padding:45px 15px;
+ color:var(--muted);
+ background:var(--panel);
+ border:1px dashed #444;
+ border-radius:14px;
+}
+
+.info-section{
+ margin:60px 0;
+}
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.info-card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ padding:20px;
+ border-radius:13px;
+}
+.info-card .icon{font-size:1.6rem}
+.info-card h3{margin:8px 0 4px}
+.info-card p{
+ color:var(--muted);
+ font-size:.84rem;
+ margin:0;
+}
+.notice{
+ background:#17150f;
+ border:1px solid #51452b;
+ color:#d9cba9;
+ border-radius:12px;
+ padding:15px;
+ font-size:.82rem;
+ margin:35px 0;
+}
+footer{
+ border-top:1px solid var(--line);
+ padding:25px 0;
+ color:#888894;
+ font-size:.82rem;
+}
+.footer-inner{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.no-results{display:none;text-align:center;padding:40px;color:var(--muted)}
+
+@media(max-width:800px){
+ .country-grid{grid-template-columns:repeat(2,1fr)}
+ .info-grid{grid-template-columns:1fr 1fr}
+ .nav-links{display:none}
+}
+@media(max-width:500px){
+ .country-grid,.info-grid{grid-template-columns:1fr}
+ .hero{padding:55px 0 35px}
+ .search-box{flex-direction:column}
+ .search-box button{padding:13px}
+ .country-image{height:210px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap nav">
+ <a class="logo" href="index.html">VYR<span>O</span></a>
+
+ <nav class="nav-links">
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="countries.html">Countries</a>
+  <a href="trip-planner.html">Trip Planner</a>
+ </nav>
+
+ <a class="nav-btn" href="trip-planner.html">Plan Trip</a>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+ <div class="eyebrow">DISCOVER THE WORLD WITH VYRO</div>
+
+ <h1>Explore <span>Countries.</span><br>Discover More.</h1>
+
+ <p>
+ Discover countries, landscapes, cultures and travel inspiration
+ from different parts of the world.
+ </p>
+
+ <div class="search-box">
+  <input
+   id="searchInput"
+   type="search"
+   placeholder="Search a country..."
+   autocomplete="off"
+  >
+  <button id="searchButton">Search</button>
+ </div>
+</section>
+
+<div class="filters">
+ <button class="filter active" data-region="all">All Countries</button>
+ <button class="filter" data-region="Asia">Asia</button>
+ <button class="filter" data-region="Europe">Europe</button>
+ <button class="filter" data-region="Africa">Africa</button>
+ <button class="filter" data-region="North America">North America</button>
+ <button class="filter" data-region="South America">South America</button>
+ <button class="filter" data-region="Oceania">Oceania</button>
+</div>
+
+<section>
+ <div class="section-heading">
+  <div>
+   <h2>Explore Countries</h2>
+   <p>Browse our currently available sample country guides.</p>
+  </div>
+ </div>
+
+ <div class="country-grid" id="countryGrid">
+
+  <!-- ASIA -->
+
+  <article class="country-card" data-region="Asia" data-name="India">
+   <div class="country-image">
+    <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80" alt="India landscape" loading="lazy">
+    <span class="region-tag">Asia</span>
+   </div>
+   <div class="country-info">
+    <h3>India 🇮🇳</h3>
+    <p>Mountains, heritage, beaches and diverse cultures.</p>
+    <a class="explore-link" href="destination-details.html?id=manali">Explore Manali →</a>
+   </div>
+  </article>
+
+  <article class="country-card" data-region="Asia" data-name="Japan">
+   <div class="country-image">
+    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80" alt="Japan traditional street" loading="lazy">
+    <span class="region-tag">Asia</span>
+   </div>
+   <div class="country-info">
+    <h3>Japan 🇯🇵</h3>
+    <p>Traditional culture, modern cities and nature.</p>
+    <a class="explore-link" href="destination-details.html?id=kyoto">Explore Kyoto →</a>
+   </div>
+  </article>
+
+  <article class="country-card" data-region="Asia" data-name="Indonesia">
+   <div class="country-image">
+    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80" alt="Bali Indonesia" loading="lazy">
+    <span class="region-tag">Asia</span>
+   </div>
+   <div class="country-info">
+    <h3>Indonesia 🇮🇩</h3>
+    <p>Island landscapes, beaches and cultural heritage.</p>
+    <a class="explore-link" href="destination-details.html?id=bali">Explore Bali →</a>
+   </div>
+  </article>
+
+  <article class="country-card" data-region="Asia" data-name="Maldives">
+   <div class="country-image">
+    <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80" alt="Maldives islands" loading="lazy">
+    <span class="region-tag">Asia</span>
+   </div>
+   <div class="country-info">
+    <h3>Maldives 🇲🇻</h3>
+    <p>Coral islands, lagoons and coastal scenery.</p>
+    <a class="explore-link" href="destination-details.html?id=maldives">Explore Maldives →</a>
+   </div>
+  </article>
+
+  <article class="country-card" data-region="Asia" data-name="United Arab Emirates">
+   <div class="country-image">
+    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" alt="Dubai skyline" loading="lazy">
+    <span class="region-tag">Asia</span>
+   </div>
+   <div class="country-info">
+    <h3>United Arab Emirates 🇦🇪</h3>
+    <p>Modern architecture, culture and city experiences.</p>
+    <a class="explore-link" href="destination-details.html?id=dubai">Explore Dubai →</a>
+   </div>
+  </article>
+
+  <!-- EUROPE -->
+
+  <article class="country-card" data-region="Europe" data-name="France">
+   <div class="country-image">
+    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80" alt="Paris France" loading="lazy">
+    <span class="region-tag">Europe</span>
+   </div>
+   <div class="country-info">
+    <h3>France 🇫🇷</h3>
+    <p>Art, architecture, historic cities and food.</p>
+    <a class="explore-link" href="destination-details.html?id=paris">Explore Paris →</a>
+   </div>
+  </article>
+
+  <article class="country-card" data-region="Europe" data-name="Switzerland">
+   <div class="country-image">
+    <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=80" alt="Swiss mountain landscape" loading="lazy">
+    <span class="region-tag">Europe</span>
+   </div>
+   <div class="country-info">
+    <h3>Switzerland 🇨🇭</h3>
+    <p>Alpine landscapes, lakes and scenic railways.</p>
+    <a class="explore-link" href="destination-details.html?id=swiss-alps">Explore Swiss Alps →</a>
+   </div>
+  </article>
+
+  <article class="country-card" data-region="Europe" data-name="Italy">
+   <div class="country-image">
+    <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=900&q=80" alt="Rome Italy" loading="lazy">
+    <span class="region-tag">Europe</span>
+   </div>
+   <div class="country-info">
+    <h3>Italy 🇮🇹</h3>
+    <p>Ancient history, architecture and cuisine.</p>
+    <a class="explore-link" href="destination-details.html?id=rome">Explore Rome →</a>
+   </div>
+  </article>
+
+ </div>
+
+ <div class="no-results" id="noResults">
+  <h3>No matching countries found</h3>
+  <p>Try another country name or select a different region.</p>
+ </div>
+
+</section>
+
+<section class="info-section">
+ <div class="section-heading">
+  <div>
+   <h2>Explore by travel interest</h2>
+   <p>Find inspiration for the kind of journey you enjoy.</p>
+  </div>
+ </div>
+
+ <div class="info-grid">
+  <article class="info-card">
+   <div class="icon">🏔️</div>
+   <h3>Mountains</h3>
+   <p>Discover mountain scenery, valleys and alpine destinations.</p>
+  </article>
+
+  <article class="info-card">
+   <div class="icon">🏖️</div>
+   <h3>Beaches</h3>
+   <p>Explore islands, coastal towns and beautiful shorelines.</p>
+  </article>
+
+  <article class="info-card">
+   <div class="icon">🏛️</div>
+   <h3>Culture & History</h3>
+   <p>Learn about historic places, heritage and local traditions.</p>
+  </article>
+ </div>
+</section>
+
+<div class="notice">
+ <strong>VYRO information:</strong>
+ This page currently contains a small sample collection, not a complete
+ worldwide country database. Destination links open available VYRO guides.
+ More verified country and destination information can be added as the platform grows.
+</div>
+
+</main>
+
+<footer>
+<div class="wrap footer-inner">
+ <span>© 2026 VYRO Travel. Explore the world thoughtfully.</span>
+ <span>
+  <a href="index.html">Home</a> ·
+  <a href="destinations.html">Destinations</a> ·
+  <a href="trip-planner.html">Trip Planner</a>
+ </span>
+</div>
+</footer>
+
+<script>
+const searchInput=document.getElementById("searchInput");
+const cards=[...document.querySelectorAll(".country-card")];
+const filters=[...document.querySelectorAll(".filter")];
+const noResults=document.getElementById("noResults");
+
+let activeRegion="all";
+
+function filterCountries(){
+
+ const query=searchInput.value.toLowerCase().trim();
+ let visible=0;
+
+ cards.forEach(card=>{
+
+  const name=card.dataset.name.toLowerCase();
+  const region=card.dataset.region;
+
+  const matchesName=name.includes(query);
+  const matchesRegion=
+   activeRegion==="all" || region===activeRegion;
+
+  const show=matchesName && matchesRegion;
+
+  card.style.display=show?"":"none";
+
+  if(show)visible++;
+
+ });
+
+ noResults.style.display=visible===0?"block":"none";
+
+}
+
+filters.forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  filters.forEach(item=>item.classList.remove("active"));
+
+  button.classList.add("active");
+
+  activeRegion=button.dataset.region;
+
+  filterCountries();
+
+ });
+
+});
+
+searchInput.addEventListener("input",filterCountries);
+
+document.getElementById("searchButton")
+.addEventListener("click",filterCountries);
+
+</script>
+
+</body>
+</html>
