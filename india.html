@@ -1011,14 +1011,17 @@ async function fetchPlacePhoto(element){
     element.dataset.credit =
       info.extmetadata?.Artist?.value || "Wikimedia Commons contributor";
 
-    element.addEventListener("click", () => {
-      openLightbox(
-        info.url,
-        placeName,
-        element.dataset.credit,
-        info.descriptionurl || ""
-      );
-    },{once:true});
+ element.addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+
+  openLightbox(
+    info.url,
+    placeName,
+    element.dataset.credit,
+    info.descriptionurl || ""
+  );
+});
 
   }catch(error){
     element.innerHTML = '<div class="photo-label">Photo not available</div>';
