@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Travel Experiences Around the World | VYRO</title>
+<meta name="description" content="Discover travel experiences around the world with VYRO. Explore mountains, beaches, nature, adventure, historic destinations and beautiful cities.">
+<meta name="keywords" content="travel experiences, mountain destinations, beach holidays, adventure travel, nature destinations, historical places">
+<meta name="theme-color" content="#090909">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#090909;
+ --surface:#151515;
+ --red:#e50914;
+ --text:#fff;
+ --muted:#aaa;
+ --border:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.navbar{
+ height:75px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:rgba(8,8,8,.95);
+ border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:20;
+ backdrop-filter:blur(15px);
+}
+.logo{font-size:29px;font-weight:800;letter-spacing:3px}
+.logo span{color:var(--red)}
+.nav-links{display:flex;gap:28px;color:#ccc;font-size:14px}
+.nav-links a:hover{color:white}
+.nav-btn{
+ background:var(--red);padding:11px 19px;
+ border-radius:5px;font-size:13px;font-weight:700;
+}
+.hero{
+ min-height:520px;
+ display:flex;align-items:center;
+ padding:70px 8%;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.25)),
+ linear-gradient(0deg,#090909,transparent 45%),
+ url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content{max-width:750px}
+.eyebrow{
+ color:#ff6268;letter-spacing:3px;
+ font-size:12px;font-weight:800;
+}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(46px,7vw,78px);
+ line-height:1.08;margin:17px 0;
+}
+.hero p{font-size:17px;color:#ddd;max-width:580px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.primary,.secondary{
+ padding:13px 21px;border-radius:5px;font-weight:700;
+}
+.primary{background:var(--red)}
+.secondary{border:1px solid #888;background:#222}
+.container{width:min(1180px,88%);margin:auto}
+.section{padding:65px 0}
+.heading{margin-bottom:28px}
+.heading small{color:#ff6268;letter-spacing:2px;font-weight:800}
+.heading h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(29px,4vw,42px);margin:5px 0;
+}
+.heading p{color:var(--muted)}
+.search-wrap{margin:25px 0}
+.search-wrap input{
+ width:100%;background:#171717;
+ border:1px solid #393939;border-radius:7px;
+ padding:16px;color:white;outline:none;
+}
+.search-wrap input:focus{border-color:var(--red)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filter{
+ background:#1b1b1b;border:1px solid #393939;
+ padding:9px 16px;border-radius:30px;
+ color:#ddd;font-size:13px;cursor:pointer;
+}
+.filter.active,.filter:hover{
+ background:var(--red);border-color:var(--red);color:white;
+}
+.experience-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.experience-card{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:10px;overflow:hidden;transition:.25s;
+}
+.experience-card:hover{
+ transform:translateY(-5px);border-color:#666;
+}
+.experience-card img{
+ width:100%;height:225px;object-fit:cover;display:block;
+}
+.card-body{padding:19px}
+.card-body .tag{
+ color:#ff686e;font-size:11px;
+ font-weight:800;letter-spacing:1px;
+ text-transform:uppercase;
+}
+.card-body h3{font-size:21px;margin:7px 0}
+.card-body p{color:var(--muted);font-size:13px;min-height:43px}
+.card-footer{
+ display:flex;align-items:center;justify-content:space-between;
+ margin-top:17px;
+}
+.card-footer a{color:#ff686e;font-size:13px;font-weight:700}
+.card-footer span{font-size:11px;color:#888}
+.feature{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:35px;align-items:center;
+}
+.feature img{width:100%;height:360px;object-fit:cover;border-radius:10px}
+.feature p{color:#bbb;margin-top:13px}
+.feature .primary{display:inline-block;margin-top:20px}
+.banner{
+ padding:40px;
+ border-radius:12px;
+ background:linear-gradient(110deg,#4b090d,#171010 70%);
+ border:1px solid rgba(255,255,255,.1);
+ display:flex;align-items:center;justify-content:space-between;
+ gap:25px;
+}
+.banner h2{font-family:'Playfair Display',serif;font-size:32px}
+.banner p{color:#ccc;margin-top:7px}
+.footer{
+ padding:35px 7%;border-top:1px solid var(--border);
+ text-align:center;color:#888;font-size:13px;
+}
+.empty{
+ display:none;text-align:center;padding:50px 15px;color:#aaa;
+}
+@media(max-width:800px){
+ .nav-links{display:none}
+ .experience-grid{grid-template-columns:repeat(2,1fr)}
+ .feature{grid-template-columns:1fr}
+ .banner{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:520px){
+ .navbar{height:65px;padding:0 5%}
+ .logo{font-size:24px}
+ .nav-btn{font-size:11px;padding:9px 12px}
+ .hero{min-height:470px;padding:45px 6%}
+ .container{width:90%}
+ .experience-grid{grid-template-columns:1fr}
+ .experience-card img{height:215px}
+ .feature img{height:260px}
+ .banner{padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+ <a href="index.html" class="logo">VYRO<span>.</span></a>
+
+ <nav class="nav-links">
+  <a href="index.html">Home</a>
+  <a href="destinations.html">Destinations</a>
+  <a href="countries.html">Countries</a>
+  <a href="experiences.html">Experiences</a>
+  <a href="trip-planner.html">Trip Planner</a>
+ </nav>
+
+ <a href="trip-planner.html" class="nav-btn">Plan a Trip</a>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">EXPERIENCE THE WORLD · VYRO</div>
+  <h1>Find Your Kind<br>of Adventure.</h1>
+  <p>
+   From peaceful mountain escapes to tropical beaches,
+   discover destinations that match the experience you are looking for.
+  </p>
+  <div class="hero-actions">
+   <a href="#explore" class="primary">Explore Experiences</a>
+   <a href="destinations.html" class="secondary">All Destinations</a>
+  </div>
+ </div>
+</section>
+
+<main>
+
+<section class="section" id="explore">
+ <div class="container">
+
+  <div class="heading">
+   <small>DISCOVER YOUR INTEREST</small>
+   <h2>Explore by Experience</h2>
+   <p>Choose an experience or search for a travel destination.</p>
+  </div>
+
+  <div class="search-wrap">
+   <input id="searchInput" type="search"
+    placeholder="Search mountains, beaches, adventure, cities..."
+    aria-label="Search travel experiences">
+  </div>
+
+  <div class="filters">
+   <button class="filter active" data-filter="all">All Experiences</button>
+   <button class="filter" data-filter="mountains">Mountains</button>
+   <button class="filter" data-filter="beaches">Beaches</button>
+   <button class="filter" data-filter="nature">Nature</button>
+   <button class="filter" data-filter="adventure">Adventure</button>
+   <button class="filter" data-filter="culture">Culture & History</button>
+   <button class="filter" data-filter="cities">City Life</button>
+  </div>
+
+  <div class="experience-grid" id="experienceGrid">
+
+   <article class="experience-card" data-category="mountains" data-search="mountains swiss alps switzerland scenic snow">
+    <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=850&q=85" alt="Swiss Alps mountain scenery" loading="lazy">
+    <div class="card-body">
+     <span class="tag">Mountain Escape</span>
+     <h3>Mountain Adventures</h3>
+     <p>Explore alpine landscapes, scenic valleys and beautiful mountain destinations.</p>
+     <div class="card-footer">
+      <a href="destination-details.html?id=swiss-alps">Explore Places →</a>
+      <span>SWITZERLAND</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="experience-card" data-category="beaches" data-search="beach tropical island bali maldives sea ocean">
+    <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=850&q=85" alt="Tropical ocean" loading="lazy">
+    <div class="card-body">
+     <span class="tag">Coastal Escape</span>
+     <h3>Beaches & Islands</h3>
+     <p>Discover coastal scenery, island landscapes and beautiful beaches.</p>
+     <div class="card-footer">
+      <a href="destination-details.html?id=maldives">Explore Places →</a>
+      <span>MALDIVES</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="experience-card" data-category="nature" data-search="nature forest green landscapes bali indonesia">
+    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=850&q=85" alt="Green forest landscape" loading="lazy">
+    <div class="card-body">
+     <span class="tag">Nature</span>
+     <h3>Nature & Green Escapes</h3>
+     <p>Explore forests, natural scenery and peaceful outdoor landscapes.</p>
+     <div class="card-footer">
+      <a href="destination-details.html?id=bali">Explore Places →</a>
+      <span>INDONESIA</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="experience-card" data-category="adventure" data-search="adventure mountains manali outdoor exploration">
+    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=850&q=85" alt="Mountain adventure landscape" loading="lazy">
+    <div class="card-body">
+     <span class="tag">Outdoor Exploration</span>
+     <h3>Adventure Destinations</h3>
+     <p>Discover destinations known for outdoor scenery and exploration.</p>
+     <div class="card-footer">
+      <a href="destination-details.html?id=manali">Explore Places →</a>
+      <span>INDIA</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="experience-card" data-category="culture" data-search="culture history temples kyoto japan traditional">
+    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=850&q=85" alt="Traditional Kyoto architecture" loading="lazy">
+    <div class="card-body">
+     <span class="tag">Heritage & Culture</span>
+     <h3>Culture & History</h3>
+     <p>Discover historic architecture, cultural traditions and heritage sites.</p>
+     <div class="card-footer">
+      <a href="destination-details.html?id=kyoto">Explore Places →</a>
+      <span>JAPAN</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="experience-card" data-category="cities" data-search="city life paris france architecture urban">
+    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=850&q=85" alt="Paris city scenery" loading="lazy">
+    <div class="card-body">
+     <span class="tag">Urban Discovery</span>
+     <h3>Beautiful Cities</h3>
+     <p>Explore famous city streets, architecture and urban attractions.</p>
+     <div class="card-footer">
+      <a href="destination-details.html?id=paris">Explore Places →</a>
+      <span>FRANCE</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="experience-card" data-category="culture" data-search="historic italy rome architecture ancient">
+    <img src="https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=850&q=85" alt="Historic Rome architecture" loading="lazy">
+    <div class="card-body">
+     <span class="tag">Historic Discovery</span>
+     <h3>Ancient Landmarks</h3>
+     <p>Explore historic places, architecture and important cultural landmarks.</p>
+     <div class="card-footer">
+      <a href="destination-details.html?id=rome">Explore Places →</a>
+      <span>ITALY</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="experience-card" data-category="cities" data-search="modern city dubai uae skyline architecture">
+    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=850&q=85" alt="Dubai skyline" loading="lazy">
+    <div class="card-body">
+     <span class="tag">Modern City</span>
+     <h3>Modern Skylines</h3>
+     <p>Discover contemporary architecture and impressive city landscapes.</p>
+     <div class="card-footer">
+      <a href="destination-details.html?id=dubai">Explore Places →</a>
+      <span>UAE</span>
+     </div>
+    </div>
+   </article>
+
+   <article class="experience-card" data-category="nature" data-search="scenic lakes mountains switzerland interlaken">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=850&q=85" alt="Mountain and lake scenery" loading="lazy">
+    <div class="card-body">
+     <span class="tag">Scenic Landscapes</span>
+     <h3>Lakes & Valleys</h3>
+     <p>Discover beautiful lakes, mountain valleys and scenic viewpoints.</p>
+     <div class="card-footer">
+      <a href="destination-details.html?id=swiss-alps">Explore Places →</a>
+      <span>SWITZERLAND</span>
+     </div>
+    </div>
+   </article>
+
+  </div>
+
+  <div class="empty" id="emptyState">
+   <h3>No experiences found</h3>
+   <p>Try another search or select a different category.</p>
+  </div>
+
+ </div>
+</section>
+
+<section class="section" style="background:#101010">
+ <div class="container feature">
+  <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1100&q=85" alt="Beautiful mountain destination" loading="lazy">
+  <div>
+   <div class="heading">
+    <small>YOUR NEXT JOURNEY</small>
+    <h2>Discover Somewhere New</h2>
+   </div>
+   <p>
+    Every destination has something different to offer.
+    Explore countries, discover places and create a trip plan
+    around your interests and budget.
+   </p>
+   <a href="countries.html" class="primary">Explore Countries</a>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="banner">
+   <div>
+    <h2>Ready to Plan Your Journey?</h2>
+    <p>Start building a travel budget with the VYRO trip planner.</p>
+   </div>
+   <a href="trip-planner.html" class="primary">Open Trip Planner →</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="footer">
+ <p>© 2026 VYRO Travel. Discover the world, one destination at a time.</p>
+ <p style="margin-top:6px">Travel inspiration and destination discovery.</p>
+</footer>
+
+<script>
+const cards=[...document.querySelectorAll(".experience-card")];
+const filters=[...document.querySelectorAll(".filter")];
+const searchInput=document.getElementById("searchInput");
+const emptyState=document.getElementById("emptyState");
+
+let activeFilter="all";
+
+function filterExperiences(){
+ const query=searchInput.value.toLowerCase().trim();
+ let visible=0;
+
+ cards.forEach(card=>{
+  const category=card.dataset.category;
+  const searchText=card.dataset.search.toLowerCase();
+  const title=card.querySelector("h3").textContent.toLowerCase();
+  const matchesCategory=activeFilter==="all"||category===activeFilter;
+  const matchesSearch=searchText.includes(query)||title.includes(query);
+  const show=matchesCategory&&matchesSearch;
+
+  card.style.display=show?"block":"none";
+  if(show)visible++;
+ });
+
+ emptyState.style.display=visible?"none":"block";
+}
+
+filters.forEach(button=>{
+ button.addEventListener("click",()=>{
+  filters.forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");
+  activeFilter=button.dataset.filter;
+  filterExperiences();
+ });
+});
+
+searchInput.addEventListener("input",filterExperiences);
+</script>
+
+</body>
+</html>
